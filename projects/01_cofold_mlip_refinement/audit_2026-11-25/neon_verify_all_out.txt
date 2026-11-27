@@ -1,0 +1,807 @@
+========================================================================
+CHECK A: INDEPENDENT RECOMPUTATION (TEST_86_LOCKED & DEV_310)
+========================================================================
+test_86_locked rows: 1204, unique poses: 172, arms: ['classical_mm', 'classical_mm_pocket', 'classical_mm_pocket_tethered', 'mlmm_aimnet2_pocket', 'pocket_aimnet2', 'pocket_aimnet2_tethered', 'untouched']
+dev_310 rows: 4340, unique poses: 620, arms: ['classical_mm', 'classical_mm_pocket', 'classical_mm_pocket_tethered', 'mlmm_aimnet2_pocket', 'pocket_aimnet2', 'pocket_aimnet2_tethered', 'untouched']
+Max mmff_global_strain_kcal untouched: test_86= 217.79 dev_310= 218.672
+Any untouched mmff_global_strain_kcal >= 999.0? test_86= 0 dev_310= 0
+
+--- A1. FROZEN GATE (pocket_aimnet2_tethered, PB-fail) vs CLASSICAL-TETHERED GATE (classical_mm_pocket_tethered, PB-fail) ON TEST_86_LOCKED ---
+
+Arm = pocket_aimnet2_tethered (PB-fail gate, ITT):
+  all                N=172 K=52 trig=67(fail=1) | Joint 67/172 (38.95%) -> 76/172 (44.19%) [+9/-0] | PW=+5.23%[+0.60,+11.26] EqC=+2.74%[+0.24,+5.87] | comp+4/-0 p_sign=0.1250 p_wilc=0.0656 p_mcn=0.0039 | RawAcc 54.07%->52.91% (+0/-2)
+  clean              N=113 K=36 trig=39(fail=1) | Joint 50/113 (44.25%) -> 53/113 (46.90%) [+3/-0] | PW=+2.65%[+0.00,+5.97] EqC=+3.12%[+0.00,+7.64] | comp+3/-0 p_sign=0.2500 p_wilc=0.1025 p_mcn=0.2500 | RawAcc 55.75%->55.75% (+0/-0)
+  cofactor           N= 59 K=19 trig=28(fail=0) | Joint 17/59 (28.81%) -> 23/59 (38.98%) [+6/-0] | PW=+10.17%[+0.00,+19.57] EqC=+1.58%[+0.00,+4.74] | comp+1/-0 p_sign=1.0000 p_wilc=0.3173 p_mcn=0.0312 | RawAcc 50.85%->47.46% (+0/-2)
+  boltz2             N= 86 K=52 trig=30(fail=0) | Joint 37/86 (43.02%) -> 40/86 (46.51%) [+3/-0] | PW=+3.49%[+0.00,+7.14] EqC=+2.60%[+0.00,+7.02] | comp+3/-0 p_sign=0.2500 p_wilc=0.1088 p_mcn=0.2500 | RawAcc 56.98%->55.81% (+0/-1)
+  protenix           N= 86 K=52 trig=37(fail=1) | Joint 30/86 (34.88%) -> 36/86 (41.86%) [+6/-0] | PW=+6.98%[+0.00,+17.20] EqC=+2.88%[+0.00,+7.69] | comp+2/-0 p_sign=0.5000 p_wilc=0.1797 p_mcn=0.0312 | RawAcc 51.16%->50.00% (+0/-1)
+  clean_boltz2       N= 57 K=36 trig=19(fail=0) | Joint 26/57 (45.61%) -> 28/57 (49.12%) [+2/-0] | PW=+3.51%[+0.00,+8.77] EqC=+3.47%[+0.00,+9.72] | comp+2/-0 p_sign=0.5000 p_wilc=0.1797 p_mcn=0.5000 | RawAcc 57.89%->57.89% (+0/-0)
+  clean_protenix     N= 56 K=36 trig=20(fail=1) | Joint 24/56 (42.86%) -> 25/56 (44.64%) [+1/-0] | PW=+1.79%[+0.00,+6.25] EqC=+2.78%[+0.00,+8.33] | comp+1/-0 p_sign=1.0000 p_wilc=0.3173 p_mcn=1.0000 | RawAcc 53.57%->53.57% (+0/-0)
+  cofactor_boltz2    N= 29 K=18 trig=11(fail=0) | Joint 11/29 (37.93%) -> 12/29 (41.38%) [+1/-0] | PW=+3.45%[+0.00,+6.67] EqC=+0.56%[+0.00,+1.67] | comp+1/-0 p_sign=1.0000 p_wilc=0.3173 p_mcn=1.0000 | RawAcc 55.17%->51.72% (+0/-1)
+  cofactor_protenix  N= 30 K=19 trig=17(fail=0) | Joint  6/30 (20.00%) -> 11/30 (36.67%) [+5/-0] | PW=+16.67%[+0.00,+32.61] EqC=+2.63%[+0.00,+7.89] | comp+1/-0 p_sign=1.0000 p_wilc=0.3173 p_mcn=0.0625 | RawAcc 46.67%->43.33% (+0/-1)
+
+Arm = classical_mm_pocket_tethered (PB-fail gate, ITT):
+  all                N=172 K=52 trig=67(fail=1) | Joint 67/172 (38.95%) -> 77/172 (44.77%) [+10/-0] | PW=+5.81%[+0.75,+11.11] EqC=+4.57%[+0.72,+9.86] | comp+5/-0 p_sign=0.0625 p_wilc=0.0422 p_mcn=0.0020 | RawAcc 54.07%->53.49% (+0/-1)
+  clean              N=113 K=36 trig=39(fail=0) | Joint 50/113 (44.25%) -> 53/113 (46.90%) [+3/-0] | PW=+2.65%[+0.00,+5.97] EqC=+3.12%[+0.00,+7.64] | comp+3/-0 p_sign=0.2500 p_wilc=0.1025 p_mcn=0.2500 | RawAcc 55.75%->55.75% (+0/-0)
+  cofactor           N= 59 K=19 trig=28(fail=1) | Joint 17/59 (28.81%) -> 24/59 (40.68%) [+7/-0] | PW=+11.86%[+0.00,+20.51] EqC=+6.58%[+0.00,+18.42] | comp+2/-0 p_sign=0.5000 p_wilc=0.1797 p_mcn=0.0156 | RawAcc 50.85%->49.15% (+0/-1)
+  boltz2             N= 86 K=52 trig=30(fail=0) | Joint 37/86 (43.02%) -> 41/86 (47.67%) [+4/-0] | PW=+4.65%[+1.15,+8.99] EqC=+4.52%[+0.19,+10.58] | comp+4/-0 p_sign=0.1250 p_wilc=0.0656 p_mcn=0.1250 | RawAcc 56.98%->56.98% (+0/-0)
+  protenix           N= 86 K=52 trig=37(fail=1) | Joint 30/86 (34.88%) -> 36/86 (41.86%) [+6/-0] | PW=+6.98%[+0.00,+15.38] EqC=+4.62%[+0.00,+11.15] | comp+3/-0 p_sign=0.2500 p_wilc=0.1025 p_mcn=0.0312 | RawAcc 51.16%->50.00% (+0/-1)
+  clean_boltz2       N= 57 K=36 trig=19(fail=0) | Joint 26/57 (45.61%) -> 28/57 (49.12%) [+2/-0] | PW=+3.51%[+0.00,+8.77] EqC=+3.47%[+0.00,+9.72] | comp+2/-0 p_sign=0.5000 p_wilc=0.1797 p_mcn=0.5000 | RawAcc 57.89%->57.89% (+0/-0)
+  clean_protenix     N= 56 K=36 trig=20(fail=0) | Joint 24/56 (42.86%) -> 25/56 (44.64%) [+1/-0] | PW=+1.79%[+0.00,+6.25] EqC=+2.78%[+0.00,+8.33] | comp+1/-0 p_sign=1.0000 p_wilc=0.3173 p_mcn=1.0000 | RawAcc 53.57%->53.57% (+0/-0)
+  cofactor_boltz2    N= 29 K=18 trig=11(fail=0) | Joint 11/29 (37.93%) -> 13/29 (44.83%) [+2/-0] | PW=+6.90%[+0.00,+15.23] EqC=+6.11%[+0.00,+17.78] | comp+2/-0 p_sign=0.5000 p_wilc=0.1797 p_mcn=0.5000 | RawAcc 55.17%->55.17% (+0/-0)
+  cofactor_protenix  N= 30 K=19 trig=17(fail=1) | Joint  6/30 (20.00%) -> 11/30 (36.67%) [+5/-0] | PW=+16.67%[+0.00,+29.17] EqC=+7.37%[+0.00,+20.00] | comp+2/-0 p_sign=0.5000 p_wilc=0.1797 p_mcn=0.0625 | RawAcc 46.67%->43.33% (+0/-1)
+
+Arm = pocket_aimnet2 (PB-fail gate, ITT):
+  all                N=172 K=52 trig=67(fail=2) | Joint 67/172 (38.95%) -> 73/172 (42.44%) [+6/-0] | PW=+3.49%[+0.68,+6.19] EqC=+3.32%[+0.43,+6.92] | comp+5/-0 p_sign=0.0625 p_wilc=0.0394 p_mcn=0.0312 | RawAcc 54.07%->51.74% (+1/-5)
+  clean              N=113 K=36 trig=39(fail=2) | Joint 50/113 (44.25%) -> 53/113 (46.90%) [+3/-0] | PW=+2.65%[+0.00,+5.97] EqC=+3.12%[+0.00,+7.64] | comp+3/-0 p_sign=0.2500 p_wilc=0.1025 p_mcn=0.2500 | RawAcc 55.75%->54.87% (+0/-1)
+  cofactor           N= 59 K=19 trig=28(fail=0) | Joint 17/59 (28.81%) -> 20/59 (33.90%) [+3/-0] | PW=+5.08%[+0.00,+9.09] EqC=+3.16%[+0.00,+8.95] | comp+2/-0 p_sign=0.5000 p_wilc=0.1797 p_mcn=0.2500 | RawAcc 50.85%->45.76% (+1/-4)
+
+Arm = classical_mm_pocket (PB-fail gate, ITT):
+  all                N=172 K=52 trig=67(fail=2) | Joint 67/172 (38.95%) -> 72/172 (41.86%) [+5/-0] | PW=+2.91%[+0.65,+5.38] EqC=+3.22%[+0.34,+6.83] | comp+5/-0 p_sign=0.0625 p_wilc=0.0394 p_mcn=0.0625 | RawAcc 54.07%->51.16% (+2/-7)
+  clean              N=113 K=36 trig=39(fail=0) | Joint 50/113 (44.25%) -> 53/113 (46.90%) [+3/-0] | PW=+2.65%[+0.00,+5.97] EqC=+3.12%[+0.00,+7.64] | comp+3/-0 p_sign=0.2500 p_wilc=0.1025 p_mcn=0.2500 | RawAcc 55.75%->55.75% (+1/-1)
+  cofactor           N= 59 K=19 trig=28(fail=2) | Joint 17/59 (28.81%) -> 19/59 (32.20%) [+2/-0] | PW=+3.39%[+0.00,+7.50] EqC=+2.89%[+0.00,+8.42] | comp+2/-0 p_sign=0.5000 p_wilc=0.1797 p_mcn=0.5000 | RawAcc 50.85%->42.37% (+1/-6)
+
+Arm = mlmm_aimnet2_pocket (PB-fail gate, ITT):
+  all                N=172 K=52 trig=67(fail=2) | Joint 67/172 (38.95%) -> 73/172 (42.44%) [+6/-0] | PW=+3.49%[+0.68,+6.19] EqC=+3.32%[+0.43,+6.92] | comp+5/-0 p_sign=0.0625 p_wilc=0.0394 p_mcn=0.0312 | RawAcc 54.07%->52.91% (+2/-4)
+  clean              N=113 K=36 trig=39(fail=0) | Joint 50/113 (44.25%) -> 53/113 (46.90%) [+3/-0] | PW=+2.65%[+0.00,+5.97] EqC=+3.12%[+0.00,+7.64] | comp+3/-0 p_sign=0.2500 p_wilc=0.1025 p_mcn=0.2500 | RawAcc 55.75%->55.75% (+1/-1)
+  cofactor           N= 59 K=19 trig=28(fail=2) | Joint 17/59 (28.81%) -> 20/59 (33.90%) [+3/-0] | PW=+5.08%[+0.00,+9.09] EqC=+3.16%[+0.00,+8.95] | comp+2/-0 p_sign=0.5000 p_wilc=0.1797 p_mcn=0.2500 | RawAcc 50.85%->47.46% (+1/-3)
+
+Arm = classical_mm (PB-fail gate, ITT):
+  all                N=172 K=52 trig=67(fail=2) | Joint 67/172 (38.95%) -> 72/172 (41.86%) [+5/-0] | PW=+2.91%[+0.60,+5.36] EqC=+2.36%[+0.19,+5.29] | comp+4/-0 p_sign=0.1250 p_wilc=0.0656 p_mcn=0.0625 | RawAcc 54.07%->47.67% (+0/-11)
+  clean              N=113 K=36 trig=39(fail=1) | Joint 50/113 (44.25%) -> 53/113 (46.90%) [+3/-0] | PW=+2.65%[+0.00,+5.97] EqC=+3.12%[+0.00,+7.64] | comp+3/-0 p_sign=0.2500 p_wilc=0.1025 p_mcn=0.2500 | RawAcc 55.75%->53.10% (+0/-3)
+  cofactor           N= 59 K=19 trig=28(fail=1) | Joint 17/59 (28.81%) -> 19/59 (32.20%) [+2/-0] | PW=+3.39%[+0.00,+6.52] EqC=+0.53%[+0.00,+1.58] | comp+1/-0 p_sign=1.0000 p_wilc=0.3173 p_mcn=0.5000 | RawAcc 50.85%->37.29% (+0/-8)
+
+--- A1b. FROZEN GATE PP vs ITT on TEST_86_LOCKED clean pockets ---
+  clean itt=False: n_eval=112, final_joint=47.32%, final_acc=56.25%, eq_comp=0.03125, resc=3, regr=0
+  clean itt=True: n_eval=113, final_joint=46.90%, final_acc=55.75%, eq_comp=0.03125, resc=3, regr=0
+
+--- A2. GATED COMPARISON ON DEV_310 (PB-fail gate, ITT & PP) ---
+  pocket_aimnet2_tethered      itt=False clean     N=408/408 K=27 trig=129(fail=0) | Joint 37.01%->44.12% (+29/-0) EqC=+7.094%[+2.78,+12.34] comp+8/-0 | RawAcc +1/-8
+  pocket_aimnet2_tethered      itt=False cofactor  N=210/212 K=16 trig= 53(fail=0) | Joint 46.67%->53.33% (+14/-0) EqC=+13.970%[+2.94,+28.98] comp+5/-0 | RawAcc +2/-2
+  pocket_aimnet2_tethered      itt=False all       N=618/620 K=34 trig=182(fail=0) | Joint 40.29%->47.25% (+43/-0) EqC=+8.499%[+3.80,+13.71] comp+12/-0 | RawAcc +3/-10
+  pocket_aimnet2_tethered      itt=True  clean     N=408/408 K=27 trig=129(fail=0) | Joint 37.01%->44.12% (+29/-0) EqC=+7.094%[+2.78,+12.34] comp+8/-0 | RawAcc +1/-8
+  pocket_aimnet2_tethered      itt=True  cofactor  N=210/212 K=16 trig= 53(fail=0) | Joint 46.67%->53.33% (+14/-0) EqC=+13.970%[+2.94,+28.98] comp+5/-0 | RawAcc +2/-2
+  pocket_aimnet2_tethered      itt=True  all       N=618/620 K=34 trig=182(fail=0) | Joint 40.29%->47.25% (+43/-0) EqC=+8.499%[+3.80,+13.71] comp+12/-0 | RawAcc +3/-10
+  classical_mm_pocket_tethered itt=False clean     N=406/408 K=27 trig=129(fail=2) | Joint 37.19%->44.83% (+31/-0) EqC=+6.924%[+2.84,+12.04] comp+9/-0 | RawAcc +0/-4
+  classical_mm_pocket_tethered itt=False cofactor  N=210/212 K=16 trig= 53(fail=0) | Joint 46.67%->53.33% (+14/-0) EqC=+13.970%[+2.94,+28.98] comp+5/-0 | RawAcc +2/-3
+  classical_mm_pocket_tethered itt=False all       N=616/620 K=34 trig=182(fail=2) | Joint 40.42%->47.73% (+45/-0) EqC=+8.495%[+3.79,+13.76] comp+12/-0 | RawAcc +2/-7
+  classical_mm_pocket_tethered itt=True  clean     N=408/408 K=27 trig=129(fail=2) | Joint 37.01%->44.61% (+31/-0) EqC=+6.923%[+2.84,+12.04] comp+9/-0 | RawAcc +0/-4
+  classical_mm_pocket_tethered itt=True  cofactor  N=210/212 K=16 trig= 53(fail=0) | Joint 46.67%->53.33% (+14/-0) EqC=+13.970%[+2.94,+28.98] comp+5/-0 | RawAcc +2/-3
+  classical_mm_pocket_tethered itt=True  all       N=618/620 K=34 trig=182(fail=2) | Joint 40.29%->47.57% (+45/-0) EqC=+8.494%[+3.79,+13.76] comp+12/-0 | RawAcc +2/-7
+
+--- A3. UNCONDITIONAL PER-ARM RECOMPUTATION (TEST_86_LOCKED & DEV_310: ITT vs RAW_UNIMPUTED) ---
+
+[test_86_locked]
+  Cohort=all (N_all=172, N_ok_base=172):
+    untouched                    | OK=172/172 | RAW(N=172): Acc=54.07 PB=61.05 Joint=38.95 | ITT(N=172): Acc=54.07 Joint=38.95 (+0/-0)
+    classical_mm                 | OK=167/172 | RAW(N=172): Acc=36.05 PB=71.51 Joint=30.81 | ITT(N=172): Acc=38.37 Joint=32.56 (+6/-17)
+    classical_mm_pocket          | OK=169/172 | RAW(N=172): Acc=42.44 PB=72.67 Joint=34.30 | ITT(N=172): Acc=44.19 Joint=34.88 (+5/-12)
+    classical_mm_pocket_tethered | OK=170/172 | RAW(N=172): Acc=51.16 PB=73.26 Joint=43.02 | ITT(N=172): Acc=52.33 Joint=43.60 (+10/-2)
+    mlmm_aimnet2_pocket          | OK=169/172 | RAW(N=172): Acc=43.60 PB=68.60 Joint=33.14 | ITT(N=172): Acc=44.77 Joint=33.72 (+6/-15)
+    pocket_aimnet2               | OK=169/172 | RAW(N=172): Acc=45.93 PB=70.35 Joint=37.21 | ITT(N=172): Acc=46.51 Joint=37.21 (+6/-9)
+    pocket_aimnet2_tethered      | OK=170/172 | RAW(N=172): Acc=51.16 PB=72.09 Joint=42.44 | ITT(N=172): Acc=51.16 Joint=42.44 (+9/-3)
+  Cohort=clean (N_all=113, N_ok_base=113):
+    untouched                    | OK=113/113 | RAW(N=113): Acc=55.75 PB=65.49 Joint=44.25 | ITT(N=113): Acc=55.75 Joint=44.25 (+0/-0)
+    classical_mm                 | OK=111/113 | RAW(N=113): Acc=46.02 PB=72.57 Joint=39.82 | ITT(N=113): Acc=46.90 Joint=40.71 (+4/-8)
+    classical_mm_pocket          | OK=113/113 | RAW(N=113): Acc=51.33 PB=73.45 Joint=42.48 | ITT(N=113): Acc=51.33 Joint=42.48 (+3/-5)
+    classical_mm_pocket_tethered | OK=113/113 | RAW(N=113): Acc=54.87 PB=73.45 Joint=46.02 | ITT(N=113): Acc=54.87 Joint=46.02 (+3/-1)
+    mlmm_aimnet2_pocket          | OK=113/113 | RAW(N=113): Acc=49.56 PB=72.57 Joint=40.71 | ITT(N=113): Acc=49.56 Joint=40.71 (+3/-7)
+    pocket_aimnet2               | OK=110/113 | RAW(N=113): Acc=49.56 PB=72.57 Joint=42.48 | ITT(N=113): Acc=50.44 Joint=42.48 (+3/-5)
+    pocket_aimnet2_tethered      | OK=111/113 | RAW(N=113): Acc=53.98 PB=72.57 Joint=45.13 | ITT(N=113): Acc=53.98 Joint=45.13 (+3/-2)
+  Cohort=cofactor (N_all=59, N_ok_base=59):
+    untouched                    | OK= 59/59 | RAW(N=59): Acc=50.85 PB=52.54 Joint=28.81 | ITT(N=59): Acc=50.85 Joint=28.81 (+0/-0)
+    classical_mm                 | OK= 56/59 | RAW(N=59): Acc=16.95 PB=69.49 Joint=13.56 | ITT(N=59): Acc=22.03 Joint=16.95 (+2/-9)
+    classical_mm_pocket          | OK= 56/59 | RAW(N=59): Acc=25.42 PB=71.19 Joint=18.64 | ITT(N=59): Acc=30.51 Joint=20.34 (+2/-7)
+    classical_mm_pocket_tethered | OK= 57/59 | RAW(N=59): Acc=44.07 PB=72.88 Joint=37.29 | ITT(N=59): Acc=47.46 Joint=38.98 (+7/-1)
+    mlmm_aimnet2_pocket          | OK= 56/59 | RAW(N=59): Acc=32.20 PB=61.02 Joint=18.64 | ITT(N=59): Acc=35.59 Joint=20.34 (+3/-8)
+    pocket_aimnet2               | OK= 59/59 | RAW(N=59): Acc=38.98 PB=66.10 Joint=27.12 | ITT(N=59): Acc=38.98 Joint=27.12 (+3/-4)
+    pocket_aimnet2_tethered      | OK= 59/59 | RAW(N=59): Acc=45.76 PB=71.19 Joint=37.29 | ITT(N=59): Acc=45.76 Joint=37.29 (+6/-1)
+
+[dev_310]
+  Cohort=all (N_all=620, N_ok_base=618):
+    untouched                    | OK=618/620 | RAW(N=620): Acc=54.68 PB=70.32 Joint=40.16 | ITT(N=618): Acc=54.85 Joint=40.29 (+0/-0)
+    classical_mm                 | OK=607/620 | RAW(N=620): Acc=36.61 PB=77.26 Joint=31.77 | ITT(N=618): Acc=37.54 Joint=32.36 (+37/-86)
+    classical_mm_pocket          | OK=605/620 | RAW(N=620): Acc=47.58 PB=81.45 Joint=40.81 | ITT(N=618): Acc=49.03 Joint=41.91 (+42/-32)
+    classical_mm_pocket_tethered | OK=613/620 | RAW(N=620): Acc=52.26 PB=82.74 Joint=44.19 | ITT(N=618): Acc=52.91 Joint=44.66 (+49/-22)
+    mlmm_aimnet2_pocket          | OK=597/620 | RAW(N=620): Acc=48.23 PB=80.16 Joint=41.77 | ITT(N=618): Acc=49.84 Joint=43.04 (+42/-25)
+    pocket_aimnet2               | OK=617/620 | RAW(N=620): Acc=48.23 PB=84.52 Joint=42.26 | ITT(N=618): Acc=48.38 Joint=42.39 (+42/-29)
+    pocket_aimnet2_tethered      | OK=617/620 | RAW(N=620): Acc=51.94 PB=83.87 Joint=45.16 | ITT(N=618): Acc=52.10 Joint=45.31 (+47/-16)
+  Cohort=clean (N_all=408, N_ok_base=408):
+    untouched                    | OK=408/408 | RAW(N=408): Acc=53.68 PB=68.38 Joint=37.01 | ITT(N=408): Acc=53.68 Joint=37.01 (+0/-0)
+    classical_mm                 | OK=403/408 | RAW(N=408): Acc=43.87 PB=80.88 Joint=37.25 | ITT(N=408): Acc=44.36 Joint=37.50 (+31/-29)
+    classical_mm_pocket          | OK=402/408 | RAW(N=408): Acc=48.04 PB=82.11 Joint=41.18 | ITT(N=408): Acc=48.53 Joint=41.42 (+31/-13)
+    classical_mm_pocket_tethered | OK=404/408 | RAW(N=408): Acc=51.23 PB=82.84 Joint=43.14 | ITT(N=408): Acc=51.72 Joint=43.38 (+34/-8)
+    mlmm_aimnet2_pocket          | OK=401/408 | RAW(N=408): Acc=50.25 PB=81.13 Joint=41.67 | ITT(N=408): Acc=50.74 Joint=41.91 (+32/-12)
+    pocket_aimnet2               | OK=407/408 | RAW(N=408): Acc=47.30 PB=82.60 Joint=39.95 | ITT(N=408): Acc=47.30 Joint=39.95 (+26/-14)
+    pocket_aimnet2_tethered      | OK=407/408 | RAW(N=408): Acc=50.00 PB=82.35 Joint=41.91 | ITT(N=408): Acc=50.00 Joint=41.91 (+31/-11)
+  Cohort=cofactor (N_all=212, N_ok_base=210):
+    untouched                    | OK=210/212 | RAW(N=212): Acc=56.60 PB=74.06 Joint=46.23 | ITT(N=210): Acc=57.14 Joint=46.67 (+0/-0)
+    classical_mm                 | OK=204/212 | RAW(N=212): Acc=22.64 PB=70.28 Joint=21.23 | ITT(N=210): Acc=24.29 Joint=22.38 (+6/-57)
+    classical_mm_pocket          | OK=203/212 | RAW(N=212): Acc=46.70 PB=80.19 Joint=40.09 | ITT(N=210): Acc=50.00 Joint=42.86 (+11/-19)
+    classical_mm_pocket_tethered | OK=209/212 | RAW(N=212): Acc=54.25 PB=82.55 Joint=46.23 | ITT(N=210): Acc=55.24 Joint=47.14 (+15/-14)
+    mlmm_aimnet2_pocket          | OK=196/212 | RAW(N=212): Acc=44.34 PB=78.30 Joint=41.98 | ITT(N=210): Acc=48.10 Joint=45.24 (+10/-13)
+    pocket_aimnet2               | OK=210/212 | RAW(N=212): Acc=50.00 PB=88.21 Joint=46.70 | ITT(N=210): Acc=50.48 Joint=47.14 (+16/-15)
+    pocket_aimnet2_tethered      | OK=210/212 | RAW(N=212): Acc=55.66 PB=86.79 Joint=51.42 | ITT(N=210): Acc=56.19 Joint=51.90 (+16/-5)
+
+========================================================================
+CHECK B: LEAKAGE, CONTAMINATION, DATES, SIMILARITY, COMPONENTS
+========================================================================
+Split overlap targets: 0
+Split overlap components: 0
+Split overlap 4-char PDB IDs: 0 -> []
+annotations.csv columns: ['system_id', 'ligand_ccd_code', 'cluster', 'ligand_molecular_weight', 'ligand_instance_chain', 'ligand_num_rot_bonds', 'ligand_tpsa', 'ligand_num_unique_interactions', 'ligand_num_heavy_atoms', 'ligand_is_proper', 'entry_pdb_id', 'entry_keywords', 'ligand_num_rings', 'ligand_num_pocket_residues', 'ligand_smiles', 'num_training_systems_with_similar_ccds', 'group_key', 'query_system', 'target_system', 'pli_qcov', 'pli_unique_qcov', 'pocket_fident', 'pocket_fident_qcov', 'pocket_lddt', 'pocket_lddt_qcov', 'pocket_qcov', 'protein_fident_max', 'protein_fident_qcov_max', 'protein_fident_qcov_weighted_max', 'protein_fident_qcov_weighted_sum', 'protein_fident_weighted_max', 'protein_fident_weighted_sum', 'protein_lddt_max', 'protein_lddt_qcov_max', 'protein_lddt_qcov_weighted_max', 'protein_lddt_qcov_weighted_sum', 'protein_lddt_weighted_max', 'protein_lddt_weighted_sum', 'protein_qcov_max', 'protein_qcov_weighted_max', 'protein_qcov_weighted_sum', 'protein_seqsim_max', 'protein_seqsim_qcov_max', 'protein_seqsim_qcov_weighted_max', 'protein_seqsim_qcov_weighted_sum', 'protein_seqsim_weighted_max', 'protein_seqsim_weighted_sum', 'query_ligand_instance_chain', 'color', 'shape', 'sucos_protein', 'sucos_shape', 'sucos_protein_pocket_qcov', 'sucos_protein_pocket_lddt_qcov', 'sucos_shape_pocket_qcov', 'sucos_shape_pocket_lddt_qcov', 'shape_pocket_qcov', 'shape_pocket_lddt_qcov', 'color_pocket_qcov', 'color_pocket_lddt_qcov', 'target_release_date', 'release_date_before_cutoff', 'query_system_pli_qcov', 'target_system_pli_qcov', 'pli_qcov_pli_qcov', 'pli_unique_qcov_pli_qcov', 'pocket_fident_pli_qcov', 'pocket_fident_qcov_pli_qcov', 'pocket_lddt_pli_qcov', 'pocket_lddt_qcov_pli_qcov', 'pocket_qcov_pli_qcov', 'protein_fident_max_pli_qcov', 'protein_fident_qcov_max_pli_qcov', 'protein_fident_qcov_weighted_max_pli_qcov', 'protein_fident_qcov_weighted_sum_pli_qcov', 'protein_fident_weighted_max_pli_qcov', 'protein_fident_weighted_sum_pli_qcov', 'protein_lddt_max_pli_qcov', 'protein_lddt_qcov_max_pli_qcov', 'protein_lddt_qcov_weighted_max_pli_qcov', 'protein_lddt_qcov_weighted_sum_pli_qcov', 'protein_lddt_weighted_max_pli_qcov', 'protein_lddt_weighted_sum_pli_qcov', 'protein_qcov_max_pli_qcov', 'protein_qcov_weighted_max_pli_qcov', 'protein_qcov_weighted_sum_pli_qcov', 'protein_seqsim_max_pli_qcov', 'protein_seqsim_qcov_max_pli_qcov', 'protein_seqsim_qcov_weighted_max_pli_qcov', 'protein_seqsim_qcov_weighted_sum_pli_qcov', 'protein_seqsim_weighted_max_pli_qcov', 'protein_seqsim_weighted_sum_pli_qcov', 'query_ligand_instance_chain_pli_qcov', 'color_pli_qcov', 'shape_pli_qcov', 'sucos_protein_pli_qcov', 'sucos_shape_pli_qcov', 'tanimoto_pli_qcov', 'sucos_protein_pocket_qcov_pli_qcov', 'sucos_protein_pocket_lddt_qcov_pli_qcov', 'sucos_shape_pocket_qcov_pli_qcov', 'sucos_shape_pocket_lddt_qcov_pli_qcov', 'shape_pocket_qcov_pli_qcov', 'shape_pocket_lddt_qcov_pli_qcov', 'color_pocket_qcov_pli_qcov', 'color_pocket_lddt_qcov_pli_qcov', 'target_release_date_pli_qcov', 'release_date_before_cutoff_pli_qcov', 'num_ligand_chains', 'num_protein_chains', 'num_proper_ligand_chains', 'release_date', 'sucos_shape_pocket_qcov_2023', 'topological_tanimoto', 'morgan_tanimoto', 'pocket_qcov_alone']
+Matched annotations rows: 396 (dev=310, test=86)
+Overlap ligand_ccd_code: 0 []
+Overlap ligand_smiles: 0
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+[22:02:35] DEPRECATION WARNING: please use MorganGenerator
+Overlap Bemis-Murcko scaffolds: 0 -> set()
+Max cross-split Morgan Tanimoto (r=2,2048b): 0.6364 (('8ix9__1__2.A__2.D_2.E_2.F', '8c47__1__1.B__1.E_1.F')), pairs>=0.7: 0
+Date columns in annotations: ['target_release_date', 'release_date_before_cutoff', 'target_release_date_pli_qcov', 'release_date_before_cutoff_pli_qcov', 'release_date']
+
+[dev_310] Dates & Training-set Similarity:
+  target_release_date: min=1996-04-03 00:00:00, median=2017-08-23 00:00:00, max=2021-09-15 00:00:00, <=2023-06-01: 296, <=2023-09-30: 296, <=2024-05-01: 296
+C:\Users\priya\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1213: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+  release_date_before_cutoff: min=NaT, median=NaT, max=NaT, <=2023-06-01: 0, <=2023-09-30: 0, <=2024-05-01: 0
+  target_release_date_pli_qcov: min=1994-01-31 00:00:00, median=2016-08-13 12:00:00, max=2021-09-15 00:00:00, <=2023-06-01: 296, <=2023-09-30: 296, <=2024-05-01: 296
+C:\Users\priya\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1213: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+  release_date_before_cutoff_pli_qcov: min=NaT, median=NaT, max=NaT, <=2023-06-01: 0, <=2023-09-30: 0, <=2024-05-01: 0
+  release_date: min=2023-06-07 00:00:00, median=2023-11-22 00:00:00, max=2024-05-29 00:00:00, <=2023-06-01: 0, <=2023-09-30: 116, <=2024-05-01: 296
+  pocket_fident            : n=294 med=90.00 mean=81.79 | >=50: 262 (89.1%), >=80: 185 (62.9%), >=90: 148 (50.3%), >=95: 137 (46.6%)
+  morgan_tanimoto          : n=296 med=39.29 mean=48.17 | >=50: 128 (43.2%), >=80: 75 (25.3%), >=90: 59 (19.9%), >=95: 59 (19.9%)
+  sucos_shape_pocket_qcov  : n=296 med=63.00 mean=62.05 | >=50: 218 (73.6%), >=80: 77 (26.0%), >=90: 36 (12.2%), >=95: 16 (5.4%)
+  Combined: pocket>=80 & lig>=70: 52/310 (16.8%) | either high: 226/310 (72.9%) | true OOD (<50 & <30): 17/310 (5.5%)
+
+[test_86] Dates & Training-set Similarity:
+  target_release_date: min=1996-12-07 00:00:00, median=2018-02-28 00:00:00, max=2021-07-21 00:00:00, <=2023-06-01: 83, <=2023-09-30: 83, <=2024-05-01: 83
+C:\Users\priya\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1213: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+  release_date_before_cutoff: min=NaT, median=NaT, max=NaT, <=2023-06-01: 0, <=2023-09-30: 0, <=2024-05-01: 0
+  target_release_date_pli_qcov: min=1999-06-22 00:00:00, median=2016-01-06 00:00:00, max=2021-09-01 00:00:00, <=2023-06-01: 83, <=2023-09-30: 83, <=2024-05-01: 83
+C:\Users\priya\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1213: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+  release_date_before_cutoff_pli_qcov: min=NaT, median=NaT, max=NaT, <=2023-06-01: 0, <=2023-09-30: 0, <=2024-05-01: 0
+  release_date: min=2023-06-07 00:00:00, median=2023-12-13 00:00:00, max=2024-05-29 00:00:00, <=2023-06-01: 0, <=2023-09-30: 25, <=2024-05-01: 81
+  pocket_fident            : n=83 med=100.00 mean=81.31 | >=50: 72 (86.7%), >=80: 55 (66.3%), >=90: 48 (57.8%), >=95: 47 (56.6%)
+  morgan_tanimoto          : n=83 med=29.63 mean=39.50 | >=50: 24 (28.9%), >=80: 10 (12.0%), >=90: 9 (10.8%), >=95: 9 (10.8%)
+  sucos_shape_pocket_qcov  : n=83 med=65.75 mean=62.93 | >=50: 66 (79.5%), >=80: 11 (13.3%), >=90: 4 (4.8%), >=95: 2 (2.4%)
+  Combined: pocket>=80 & lig>=70: 9/86 (10.5%) | either high: 60/86 (69.8%) | true OOD (<50 & <30): 6/86 (7.0%)
+
+Component size distributions:
+  dev_310: 34 components, top-10 sizes: {'7fw3__1__1.A__1.B': 202, '7fti__1__1.A__1.C': 11, '8j5x__1__1.A__1.B': 8, '8fz1__1__1.A__1.G_1.I_1.K': 8, '7ya4__1__1.A__1.E_1.F': 6, '8aw1__1__1.A__1.C': 6, '8cp7__1__1.A__1.B': 6, '8a2p__1__1.A__1.B': 5, '8cji__1__1.A__1.B_1.C': 4, '8gpc__1__1.A__1.C_1.D_1.E': 4}
+    Kish effective N (targets): 2.32 out of 310
+  test_86: 52 components, top-10 sizes: {'8gwd__1__2.A__2.B_2.C': 10, '7z9t__1__1.A__1.C': 5, '8atb__1__1.A__1.C': 4, '8fwz__1__1.B__1.E': 4, '8uob__1__1.A__1.B': 4, '8gcz__1__1.A__1.N': 2, '8a34__1__1.A__1.C_1.D': 2, '8chc__1__1.A__1.B': 2, '8crj__1__1.A__1.B': 2, '8q0t__1__1.A__1.C': 2}
+    Kish effective N (targets): 28.89 out of 86
+
+inputs.json type=dict, len=2600
+Exact sequence overlap in inputs.json: dev_seqs=0, tst_seqs=0, exact_overlap=0
+
+========================================================================
+CHECK C: FREEZE INTEGRITY, TIMESTAMPS, HASHES
+========================================================================
+frozen_gate_config.json SHA-256: recorded=21db0cf5ed172e207aeb07ff454dbef2b099f81d8f8e7d3ca879a617655d392b recomputed=21db0cf5ed172e207aeb07ff454dbef2b099f81d8f8e7d3ca879a617655d392b match=True
+split.csv SHA-256 match: True
+dev scored_results.csv SHA-256 match: True
+dev untouched_parity.csv SHA-256 match: True
+
+Source file SHA-256 comparison (disk vs frozen_gate_config.json vs p1_test86_bundle.tar.gz):
+  extract_runs_n_poses.py        | disk==frozen: True  | bundle==frozen: True  | frozen=18b142729779 disk=18b142729779 bundle=18b142729779
+  refine_poses.py                | disk==frozen: True  | bundle==frozen: True  | frozen=9ba4a08d432a disk=9ba4a08d432a bundle=9ba4a08d432a
+  score_poses.py                 | disk==frozen: True  | bundle==frozen: True  | frozen=7d890b425d47 disk=7d890b425d47 bundle=7d890b425d47
+  analyze_pilot.py               | disk==frozen: True  | bundle==frozen: True  | frozen=213d2e8003ac disk=213d2e8003ac bundle=213d2e8003ac
+  gate_and_figures.py            | disk==frozen: True  | bundle==frozen: True  | frozen=5203b15ceb79 disk=5203b15ceb79 bundle=5203b15ceb79
+  preflight_chemistry.py         | disk==frozen: True  | bundle==frozen: True  | frozen=c2c191108f2d disk=c2c191108f2d bundle=c2c191108f2d
+  verify_dev310_readiness.py     | disk==frozen: True  | bundle==frozen: True  | frozen=f76b0474897a disk=f76b0474897a bundle=f76b0474897a
+  dev_310 refinement_log.jsonl code_sha256 counts: {(6, '9ba4a08d432a653e'): 4383}
+  test_86_locked refinement_log.jsonl code_sha256 counts: {(6, '9ba4a08d432a653e'): 3612}
+
+========================================================================
+CHECK D: ENDPOINT VALIDITY, CIRCULARITY, RESCUES, STRIPPED COFACTORS, POCKET_CLASS DISCORDANCE
+========================================================================
+
+--- pocket_aimnet2_tethered on test_86_locked: Joint Rescues=9, Uncond Joint Regr=3, Gated Raw-Acc Regr=2 ---
+  RESCUE boltz2   8hx2__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=organic_cofactor | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 0.361->0.511 (+0.149) | lDDT 0.949->0.904 (-0.044) | shift=0.437A(max=1.159) | pfid=97 tan=44 | strippedHets=['LIG1(C):1.95->2.23A']
+  RESCUE boltz2   8br5__1__1.A__1.E          comp=8atb__1__1.A__1.C      pcls=clean_organic    | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=['pb_internal_energy'] | RMSD 0.335->0.317 (-0.018) | lDDT 0.966->0.961 (-0.005) | shift=0.193A(max=0.423) | pfid=100 tan=23 | strippedHets=[]
+  RESCUE boltz2   8wjy__1__1.A__1.B          comp=8wjy__1__1.A__1.B      pcls=clean_organic    | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=['pb_no_clashes'] | RMSD 1.147->1.164 (+0.017) | lDDT 0.898->0.883 (-0.015) | shift=0.276A(max=0.586) | pfid=43 tan=15 | strippedHets=[]
+  RESCUE protenix 8i2u__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 1.069->1.108 (+0.040) | lDDT 0.873->0.823 (-0.050) | shift=0.353A(max=0.620) | pfid=96 tan=30 | strippedHets=['L01(C0):2.05->2.33A']
+  RESCUE protenix 8j3c__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 0.559->0.550 (-0.009) | lDDT 0.953->0.898 (-0.055) | shift=0.656A(max=1.529) | pfid=100 tan=29 | strippedHets=['L03(E0):1.94->2.18A']
+  RESCUE protenix 8hym__1__2.A__2.B_2.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 0.515->0.522 (+0.007) | lDDT 0.962->0.907 (-0.055) | shift=0.323A(max=0.656) | pfid=100 tan=66 | strippedHets=['L03(E0):1.94->2.08A']
+  RESCUE protenix 8hxh__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 0.408->0.512 (+0.105) | lDDT 0.910->0.857 (-0.053) | shift=0.397A(max=1.106) | pfid=96 tan=72 | strippedHets=['L03(E0):2.05->2.25A']
+  RESCUE protenix 8hyp__1__2.A__2.B_2.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 1.847->1.836 (-0.011) | lDDT 0.880->0.832 (-0.048) | shift=0.352A(max=0.775) | pfid=100 tan=66 | strippedHets=['L01(C0):1.94->2.20A']
+  RESCUE protenix 8qel__1__1.B__1.C          comp=8qel__1__1.B__1.C      pcls=clean_organic    | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 1.328->1.359 (+0.031) | lDDT 0.874->0.872 (-0.002) | shift=0.363A(max=0.762) | pfid=50 tan=39 | strippedHets=[]
+  Rescues by component (4 unique components): {'8gwd__1__2.A__2.B_2.C': 6, '8atb__1__1.A__1.C': 1, '8wjy__1__1.A__1.B': 1, '8qel__1__1.B__1.C': 1}
+  GATED_RAW_REGR boltz2   8ix9__1__2.A__2.D_2.E_2.F  comp=8ix9__1__2.A__2.D_2.E_2.F pcls=organic_cofactor | pb_cnt=25.0/27.0->27.0/27.0 fails=['pb_no_clashes'] | RMSD 1.577->1.593 | lDDT 0.8134->0.7948
+  GATED_RAW_REGR protenix 8hx4__1__2.A__2.B_2.C_2.D  comp=8gwd__1__2.A__2.B_2.C pcls=metal_cofactor | pb_cnt=25.0/27.0->26.0/27.0 fails=['pb_chirality'] | RMSD 1.377->1.371 | lDDT 0.8376->0.7819
+
+--- classical_mm_pocket_tethered on test_86_locked: Joint Rescues=10, Uncond Joint Regr=2, Gated Raw-Acc Regr=1 ---
+  RESCUE boltz2   8hx2__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=organic_cofactor | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 0.361->0.518 (+0.157) | lDDT 0.949->0.904 (-0.045) | shift=0.396A(max=0.853) | pfid=97 tan=44 | strippedHets=['LIG1(C):1.95->2.35A']
+  RESCUE boltz2   8ix9__1__2.A__2.D_2.E_2.F  comp=8ix9__1__2.A__2.D_2.E_2.F pcls=organic_cofactor | base_acc=True pb_cnt=25.0/27.0->27.0/27.0 fails=['pb_no_clashes'] | RMSD 1.577->1.596 (+0.019) | lDDT 0.813->0.806 (-0.008) | shift=0.322A(max=0.834) | pfid=46 tan=58 | strippedHets=['LIG2(E):3.68->3.45A']
+  RESCUE boltz2   8br5__1__1.A__1.E          comp=8atb__1__1.A__1.C      pcls=clean_organic    | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=['pb_internal_energy'] | RMSD 0.335->0.333 (-0.001) | lDDT 0.966->0.965 (-0.002) | shift=0.309A(max=0.632) | pfid=100 tan=23 | strippedHets=[]
+  RESCUE boltz2   8wjy__1__1.A__1.B          comp=8wjy__1__1.A__1.B      pcls=clean_organic    | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=['pb_no_clashes'] | RMSD 1.147->1.213 (+0.066) | lDDT 0.898->0.881 (-0.017) | shift=0.333A(max=0.684) | pfid=43 tan=15 | strippedHets=[]
+  RESCUE protenix 8j3c__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 0.559->0.709 (+0.149) | lDDT 0.953->0.886 (-0.067) | shift=0.658A(max=1.660) | pfid=100 tan=29 | strippedHets=['L03(E0):1.94->2.19A']
+  RESCUE protenix 8hym__1__2.A__2.B_2.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 0.515->0.738 (+0.223) | lDDT 0.962->0.889 (-0.073) | shift=0.607A(max=1.739) | pfid=100 tan=66 | strippedHets=['L03(E0):1.94->2.03A']
+  RESCUE protenix 8hxh__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 0.408->0.701 (+0.294) | lDDT 0.910->0.839 (-0.071) | shift=0.576A(max=1.414) | pfid=96 tan=72 | strippedHets=['L03(E0):2.05->2.25A']
+  RESCUE protenix 8hyp__1__2.A__2.B_2.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 1.847->1.829 (-0.017) | lDDT 0.880->0.856 (-0.024) | shift=0.427A(max=0.771) | pfid=100 tan=66 | strippedHets=['L01(C0):1.94->2.41A']
+  RESCUE protenix 8ix9__1__2.A__2.D_2.E_2.F  comp=8ix9__1__2.A__2.D_2.E_2.F pcls=organic_cofactor | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 0.694->0.740 (+0.046) | lDDT 0.883->0.876 (-0.006) | shift=0.316A(max=0.822) | pfid=46 tan=58 | strippedHets=['L02(D0):3.22->2.82A']
+  RESCUE protenix 8qel__1__1.B__1.C          comp=8qel__1__1.B__1.C      pcls=clean_organic    | base_acc=True pb_cnt=26.0/27.0->27.0/27.0 fails=[] | RMSD 1.328->1.331 (+0.003) | lDDT 0.874->0.875 (+0.001) | shift=0.332A(max=0.582) | pfid=50 tan=39 | strippedHets=[]
+  Rescues by component (5 unique components): {'8gwd__1__2.A__2.B_2.C': 5, '8ix9__1__2.A__2.D_2.E_2.F': 2, '8atb__1__1.A__1.C': 1, '8wjy__1__1.A__1.B': 1, '8qel__1__1.B__1.C': 1}
+  GATED_RAW_REGR protenix 8hx4__1__2.A__2.B_2.C_2.D  comp=8gwd__1__2.A__2.B_2.C pcls=metal_cofactor | pb_cnt=25.0/27.0->26.0/27.0 fails=['pb_chirality'] | RMSD 1.377->1.381 | lDDT 0.8376->0.7895
+
+--- D2. POCKET_CLASS DISCORDANCE BETWEEN BOLTZ-2 AND PROTENIX ON THE EXACT SAME TARGET ---
+  test_86_locked: 18/86 targets have DIFFERENT pocket_class between Boltz-2 and Protenix!
+    8fwz__1__1.B__1.E             : boltz2=clean_organic      vs protenix=organic_cofactor  
+    8fx1__1__1.A__1.C             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8fx2__1__1.B__1.D             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8fx3__1__1.B__1.D             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8gwd__1__2.A__2.B_2.C         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8hx2__1__1.A__1.B_1.C         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8hx4__1__2.A__2.B_2.C_2.D     : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8hxh__1__1.A__1.B_1.C         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8hym__1__2.A__2.B_2.C         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8hyp__1__2.A__2.B_2.C         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8hz7__1__1.A__1.B_1.C         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8i2u__1__1.A__1.B_1.C         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8im2__1__1.E__1.S_1.T_1.U     : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8im3__1__2.C__2.K_2.L         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8j3c__1__1.A__1.B_1.C         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8j8x__1__1.A__1.B_1.C         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8q0t__1__1.A__1.C             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8wr2__1__1.A__1.E_1.F         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+  dev_310: 27/310 targets have DIFFERENT pocket_class between Boltz-2 and Protenix!
+    7ggd__1__1.A__1.E             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    7ysx__1__1.B__1.J             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8b5s__1__1.B__1.D             : boltz2=clean_organic      vs protenix=organic_cofactor  
+    8bjd__1__1.A__1.B             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8bst__1__1.A__1.R             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8c3i__1__1.B__1.D             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8c47__1__1.B__1.E_1.F         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8cou__1__1.A__1.V             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8cov__1__1.A__1.D             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8egz__1__1.B__1.I             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8f4q__1__1.A__1.F             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8ftr__1__2.A__2.B             : boltz2=clean_organic      vs protenix=metal_cofactor    
+    8g8x__1__1.A__1.C             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8hch__1__1.C__1.J             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8hf8__1__1.A__1.C             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8huu__1__1.A__1.C             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8i1o__1__1.A__1.F             : boltz2=clean_organic      vs protenix=organic_cofactor  
+    8j5e__1__1.A__1.B             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8ooj__1__1.B__1.H             : boltz2=clean_organic      vs protenix=organic_cofactor  
+    8p1p__1__1.A__1.E             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8qk2__1__1.A__1.D             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8qka__1__1.A__1.D             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8r42__1__1.B__1.Q             : boltz2=clean_organic      vs protenix=organic_cofactor  
+    8sam__1__1.A__1.C_1.D         : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    8sxy__1__1.A__1.C             : boltz2=clean_organic      vs protenix=homomultimer_clean
+    8tc8__1__1.A__1.E_1.H_1.L     : boltz2=organic_cofactor   vs protenix=metal_cofactor    
+    9eun__1__1.A__1.E             : boltz2=clean_organic      vs protenix=organic_cofactor  
+
+--- D3. RECEPTOR STRIPPING OF COFACTORS/METALS IN TEST_86_LOCKED ---
+  Cofactor receptor PDBs retaining any non-protein residue: 0/59
+  Cofactor poses with stripped het <5A: 43/59; AIMNet2 moved >0.05A closer into stripped het: 9/43
+  Ligand-to-stripped-het <2.0A: untouched=15, aimnet2_teth=5, mm_teth=1
+
+--- D4. CRYSTAL-DEPENDENT POSEBUSTERS (REDOCK) TRIGGERS & ORIGINAL RUNS N' POSES PB ---
+  [test_86_locked] Total PB-fail triggers=67 (pb_config values: {'redock': 172}, pb_total_checks: {27.0: 172})
+    pb_no_clashes           :  20 fails ( 4 already crystal-accurate)
+    pb_bond_lengths         :   0 fails ( 0 already crystal-accurate)
+    pb_bond_angles          :   0 fails ( 0 already crystal-accurate)
+    pb_internal_energy      :   1 fails ( 1 already crystal-accurate)
+    pb_chirality            :  40 fails (15 already crystal-accurate)
+    pb_double_bond_stereo   :   3 fails ( 0 already crystal-accurate)
+    EXACTLY ONLY crystal stereo failed (proven by pb_pass_count): 28/67 (41.8%)
+    Failed ONLY unlogged PB checks (none of the 6 logged cols failed!): 14/67 (20.9%)
+  [dev_310] Total PB-fail triggers=182 (pb_config values: {'redock': 618}, pb_total_checks: {27.0: 618})
+    pb_no_clashes           : 107 fails (50 already crystal-accurate)
+    pb_bond_lengths         :   0 fails ( 0 already crystal-accurate)
+    pb_bond_angles          :   0 fails ( 0 already crystal-accurate)
+    pb_internal_energy      :   0 fails ( 0 already crystal-accurate)
+    pb_chirality            :  83 fails (39 already crystal-accurate)
+    pb_double_bond_stereo   :   0 fails ( 0 already crystal-accurate)
+    EXACTLY ONLY crystal stereo failed (proven by pb_pass_count): 55/182 (30.2%)
+    Failed ONLY unlogged PB checks (none of the 6 logged cols failed!): 15/182 (8.2%)
+
+--- D5. COMPARISON WITH ORIGINAL RUNS N' POSES POSEBUSTERS RESULTS (posebusters_results.tar.gz) ---
+  Archive members: ['posebusters_results', 'posebusters_results/boltz1x.csv', 'posebusters_results/boltz.csv', 'posebusters_results/rfaa.csv', 'posebusters_results/af3.csv', 'posebusters_results/af3_no_templ.csv', 'posebusters_results/chai.csv', 'posebusters_results/protenix.csv']
+  No CSV for boltz2 in posebusters_results.tar.gz
+  posebusters_results/protenix.csv: shape=(2607, 33), cols[:12]=['molecule', 'position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality']
+    Matched protenix test_86 poses: 21/86 | PB check cols (26): ['mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality', 'bond_lengths', 'bond_angles', 'internal_steric_clash', 'aromatic_ring_flatness', 'non-aromatic_ring_non-flatness', 'double_bond_flatness', 'internal_energy', 'protein-ligand_maximum_distance', 'minimum_distance_to_protein', 'minimum_distance_to_organic_cofactors', 'minimum_distance_to_inorganic_cofactors', 'minimum_distance_to_waters', 'volume_overlap_with_protein', 'volume_overlap_with_organic_cofactors', 'volume_overlap_with_inorganic_cofactors', 'volume_overlap_with_waters']
+    RESCUE protenix 8hxh__1__1.A__1.B_1.C      not exact-matched (rows for sys=1)
+    RESCUE protenix 8hym__1__2.A__2.B_2.C      not exact-matched (rows for sys=1)
+    RESCUE protenix 8hyp__1__2.A__2.B_2.C      not exact-matched (rows for sys=1)
+    RESCUE protenix 8i2u__1__1.A__1.B_1.C      ORIGINAL RnP PB fails: ['non-aromatic_ring_non-flatness']
+    RESCUE protenix 8ix9__1__2.A__2.D_2.E_2.F  not exact-matched (rows for sys=1)
+    RESCUE protenix 8j3c__1__1.A__1.B_1.C      not exact-matched (rows for sys=1)
+    RESCUE protenix 8qel__1__1.B__1.C          ORIGINAL RnP PB fails: []
+
+========================================================================
+CHECK E: DENOMINATORS, FAILURES, PARITY, UNSCORED POSES
+========================================================================
+  dev_310 untouched_parity.csv: 613/620 pass (7 fails)
+   model                    target            ost_status  released_rmsd     rmsd  released_lddt_pli  lddt_pli
+  boltz2         8pp8__1__1.A__1.D                    ok       0.618585 0.618607           0.813648  0.928144
+  boltz2         8ppf__1__1.A__1.D                    ok       0.782910 0.782911           0.769385  0.890867
+  boltz2 8t1q__1__1.A__1.B_1.F_1.G skipped_refine_failed       0.731467      NaN           0.891170       NaN
+  boltz2         8u7x__1__1.A__1.C                    ok       0.811223 0.628076           0.895856  0.946486
+protenix         8pp8__1__1.A__1.D                    ok       0.909214 0.909214           0.808933  0.881081
+protenix 8t1q__1__1.A__1.B_1.F_1.G skipped_refine_failed       2.931701      NaN           0.570791       NaN
+protenix         8u7x__1__1.A__1.C                    ok       1.098068 0.727544           0.887240  0.935692
+  dev_310 non-ok / non-converged rows (66):
+arm                           status                                                                                                                                                                                                                                                                                                   ost_status           
+classical_mm                  arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1, 3, 4): names and elements (O1 O), (S1 S), (O3 O), (C1 C), \n- Topology indices (2, 1, 3, 4): names and elements (O2 O), (S1 S), (O3 O), (C1 C), \n  skipped_refine_failed     2
+                              arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (5, 7, 8, 9): names and elements (C5 C), (N2 N), (N3 N), (C6 C), \n                                                                                        skipped_refine_failed     2
+                              non_converged                                                                                                                                                                                                                                                                                            skipped_non_converged     7
+                              prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed                                                                                                                                                                                                                skipped_refine_failed     2
+classical_mm_pocket           arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1, 3, 4): names and elements (O1 O), (S1 S), (O3 O), (C1 C), \n- Topology indices (2, 1, 3, 4): names and elements (O2 O), (S1 S), (O3 O), (C1 C), \n  skipped_refine_failed     2
+                              arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (5, 7, 8, 9): names and elements (C5 C), (N2 N), (N3 N), (C6 C), \n                                                                                        skipped_refine_failed     2
+                              non_converged                                                                                                                                                                                                                                                                                            skipped_non_converged     9
+                              prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed                                                                                                                                                                                                                skipped_refine_failed     2
+classical_mm_pocket_tethered  arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1, 3, 4): names and elements (O1 O), (S1 S), (O3 O), (C1 C), \n- Topology indices (2, 1, 3, 4): names and elements (O2 O), (S1 S), (O3 O), (C1 C), \n  skipped_refine_failed     2
+                              arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (5, 7, 8, 9): names and elements (C5 C), (N2 N), (N3 N), (C6 C), \n                                                                                        skipped_refine_failed     2
+                              non_converged                                                                                                                                                                                                                                                                                            skipped_non_converged     1
+                              prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed                                                                                                                                                                                                                skipped_refine_failed     2
+mlmm_aimnet2_pocket           arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1, 3, 4): names and elements (O1 O), (S1 S), (O3 O), (C1 C), \n- Topology indices (2, 1, 3, 4): names and elements (O2 O), (S1 S), (O3 O), (C1 C), \n  skipped_refine_failed     2
+                              arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (5, 7, 8, 9): names and elements (C5 C), (N2 N), (N3 N), (C6 C), \n                                                                                        skipped_refine_failed     2
+                              non_converged                                                                                                                                                                                                                                                                                            skipped_non_converged    17
+                              prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed                                                                                                                                                                                                                skipped_refine_failed     2
+pocket_aimnet2                non_converged                                                                                                                                                                                                                                                                                            skipped_non_converged     1
+                              prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed                                                                                                                                                                                                                skipped_refine_failed     2
+pocket_aimnet2_tethered       non_converged                                                                                                                                                                                                                                                                                            skipped_non_converged     1
+                              prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed                                                                                                                                                                                                                skipped_refine_failed     2
+untouched                     prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed                                                                                                                                                                                                                skipped_refine_failed     2
+  test_86_locked untouched_parity.csv: 172/172 pass (0 fails)
+  test_86_locked non-ok / non-converged rows (18):
+arm                           status                                                                                                                                                                                                                                                                                                                                                                                   ost_status           
+classical_mm                  arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n  skipped_refine_failed    2
+                              non_converged                                                                                                                                                                                                                                                                                                                                                                            skipped_non_converged    3
+classical_mm_pocket           arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n  skipped_refine_failed    2
+                              non_converged                                                                                                                                                                                                                                                                                                                                                                            skipped_non_converged    1
+classical_mm_pocket_tethered  arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n  skipped_refine_failed    2
+mlmm_aimnet2_pocket           arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n  skipped_refine_failed    2
+                              non_converged                                                                                                                                                                                                                                                                                                                                                                            skipped_non_converged    1
+pocket_aimnet2                non_converged                                                                                                                                                                                                                                                                                                                                                                            skipped_non_converged    3
+pocket_aimnet2_tethered       non_converged                                                                                                                                                                                                                                                                                                                                                                            skipped_non_converged    2
+
+  test_86_locked/itt_parity_clean_sensitivity.csv bytes=1, repr=b'\n'
+
+========================================================================
+CHECK G: MISSING BASELINE — 5-POSE ORACLE / POSEBUSTERS-FILTERED RERANKING
+========================================================================
+  boltz2   development: top1_acc=177/310 (57.10%) | best-of-5 oracle=199/310 (64.19%) | extra_cols=[]
+  boltz2   test       : top1_acc=49/86 (56.98%) | best-of-5 oracle=57/86 (66.28%) | extra_cols=[]
+    predictions/boltz2.csv columns: ['Unnamed: 0', 'target', 'method', 'seed', 'sample', 'ranking_score', 'prot_lig_chain_iptm_average_lddt_pli', 'prot_lig_chain_iptm_min_lddt_pli', 'prot_lig_chain_iptm_max_lddt_pli', 'lig_prot_chain_iptm_average_lddt_pli', 'lig_prot_chain_iptm_min_lddt_pli', 'lig_prot_chain_iptm_max_lddt_pli', 'lddt_pli', 'model_ligand_chain_lddt_pli', 'model_ligand_ccd_code', 'model_ligand_smiles', 'system_id_lddt_pli', 'ligand_instance_chain_lddt_pli', 'ligand_ccd_code', 'prot_lig_chain_iptm_average_rmsd', 'prot_lig_chain_iptm_min_rmsd', 'prot_lig_chain_iptm_max_rmsd', 'lig_prot_chain_iptm_average_rmsd', 'lig_prot_chain_iptm_min_rmsd', 'lig_prot_chain_iptm_max_rmsd', 'rmsd', 'lddt_lp', 'bb_rmsd', 'model_ligand_chain_rmsd', 'system_id_rmsd', 'ligand_instance_chain_rmsd', 'ligand_instance_chain', 'ligand_is_proper']
+E:\JCIM\projects\01_cofold_mlip_refinement\audit_2026-11-25\neon_verify_all.py:649: DtypeWarning: Columns (32) have mixed types. Specify dtype option on import or set low_memory=False.
+  p_df = pd.read_csv(tf.extractfile(f"predictions/{model}.csv"))
+  protenix development: top1_acc=162/310 (52.26%) | best-of-5 oracle=188/310 (60.65%) | extra_cols=[]
+  protenix test       : top1_acc=44/86 (51.16%) | best-of-5 oracle=50/86 (58.14%) | extra_cols=[]
+
+========================================================================
+CHECK H: REPRODUCIBILITY — DUPLICATE LOG ENTRIES / NONDETERMINISM
+========================================================================
+  dev_310 refinement_log.jsonl: lines=4383, unique=4340, repeated=26, status_diffs=7, energy_diffs(>0.01kJ)=15
+    (('boltz2', '8jjt__1__1.A__1.D', 'classical_mm'), 17.67, [(996, 'non_converged', -56002.423), (1262, 'ok', -56020.09)])
+    (('boltz2', '8jkp__1__2.A__2.B_2.C_2.D_2.E', 'mlmm_aimnet2_pocket'), 7423.14, [(1090, 'non_converged', -3644598.549), (1263, 'non_converged', -3649113.987), (1335, 'non_converged', -3652021.693), (1594, 'non_converged', -3649979.81)])
+    (('boltz2', '8jjk__1__1.A__1.B_1.F_1.G_1.H', 'classical_mm_pocket'), 9933.78, [(1116, 'non_converged', 146256.339), (1264, 'non_converged', 138195.518), (1336, 'non_converged', 148129.295), (1595, 'ok', 145952.316)])
+    (('boltz2', '8jjk__1__1.A__1.B_1.F_1.G_1.H', 'mlmm_aimnet2_pocket'), 9919.78, [(1118, 'non_converged', -5361566.157), (1265, 'non_converged', -5369641.536), (1337, 'non_converged', -5359721.754), (1596, 'non_converged', -5362078.953)])
+    (('boltz2', '8qc5__1__1.B__1.E_1.F', 'classical_mm'), 292.68, [(1241, 'non_converged', -56298.347), (1270, 'non_converged', -56281.398), (1342, 'ok', -56005.666)])
+    (('boltz2', '7fu7__1__1.A__1.C', 'pocket_aimnet2'), 1131.22, [(1296, 'non_converged', -24061006.197), (1343, 'ok', -24062137.418)])
+    (('boltz2', '7fu7__1__1.A__1.C', 'pocket_aimnet2_tethered'), 1090.25, [(1297, 'non_converged', -24061035.785), (1344, 'ok', -24062126.037)])
+    (('boltz2', '7yqf__1__1.B__1.J_1.K', 'classical_mm_pocket'), 755.88, [(1307, 'non_converged', 96883.028), (1345, 'non_converged', 97638.91), (1601, 'non_converged', 97527.234)])
+    (('boltz2', '7yqf__1__1.B__1.J_1.K', 'mlmm_aimnet2_pocket'), 651.44, [(1309, 'non_converged', -3113408.313), (1346, 'non_converged', -3112756.87), (1602, 'non_converged', -3112950.328)])
+    (('boltz2', '8jkr__1__1.A__1.B_1.G_1.H_1.I', 'classical_mm_pocket'), 1742.06, [(1431, 'non_converged', 143539.41), (1603, 'ok', 141797.352)])
+  test_86_locked refinement_log.jsonl: lines=3612, unique=1204, repeated=1204, status_diffs=1204, energy_diffs(>0.01kJ)=0
+    (('boltz2', '8qq4__1__1.A__1.B_1.I', 'untouched'), 0.0, [(1, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1205, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2409, 'ok', None)])
+    (('boltz2', '8qq4__1__1.A__1.B_1.I', 'classical_mm'), 0.0, [(2, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1206, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2410, 'ok', -82750.715)])
+    (('boltz2', '8qq4__1__1.A__1.B_1.I', 'classical_mm_pocket'), 0.0, [(3, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1207, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2411, 'ok', 154289.309)])
+    (('boltz2', '8qq4__1__1.A__1.B_1.I', 'classical_mm_pocket_tethered'), 0.0, [(4, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1208, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2412, 'ok', 154350.703)])
+    (('boltz2', '8qq4__1__1.A__1.B_1.I', 'mlmm_aimnet2_pocket'), 0.0, [(5, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1209, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2413, 'ok', -4098724.712)])
+    (('boltz2', '8qq4__1__1.A__1.B_1.I', 'pocket_aimnet2'), 0.0, [(6, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1210, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2414, 'ok', -30539823.822)])
+    (('boltz2', '8qq4__1__1.A__1.B_1.I', 'pocket_aimnet2_tethered'), 0.0, [(7, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1211, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2415, 'ok', -30539865.608)])
+    (('boltz2', '8qpn__1__1.A__1.B_1.I', 'untouched'), 0.0, [(8, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1212, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2416, 'ok', None)])
+    (('boltz2', '8qpn__1__1.A__1.B_1.I', 'classical_mm'), 0.0, [(9, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1213, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2417, 'ok', -82666.512)])
+    (('boltz2', '8qpn__1__1.A__1.B_1.I', 'classical_mm_pocket'), 0.0, [(10, "prep_failed:ModuleNotFoundError:No module named 'openmm'", None), (1214, "prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']", None), (2418, 'ok', 346162.641)])
+
+--- CONTINUOUS DELTAS ON TRIGGERED & RESCUED POSES ---
+  test_86_locked pocket_aimnet2_tethered      | Trig&OK= 66: med dRMSD=+0.0169A (worse=40/66=60.6%), med dLDDT=-0.0120 (worse=49/66=74.2%) | Resc= 9: med dRMSD=+0.0175A (worse=6/9), med dLDDT=-0.0481 (worse=9/9)
+  test_86_locked classical_mm_pocket_tethered | Trig&OK= 66: med dRMSD=+0.0362A (worse=42/66=63.6%), med dLDDT=-0.0074 (worse=47/66=71.2%) | Resc=10: med dRMSD=+0.0562A (worse=8/10), med dLDDT=-0.0207 (worse=9/10)
+  dev_310        pocket_aimnet2_tethered      | Trig&OK=182: med dRMSD=+0.0219A (worse=112/182=61.5%), med dLDDT=-0.0117 (worse=141/182=77.5%) | Resc=43: med dRMSD=+0.0386A (worse=31/43), med dLDDT=-0.0189 (worse=37/43)
+  dev_310        classical_mm_pocket_tethered | Trig&OK=180: med dRMSD=+0.0121A (worse=104/180=57.8%), med dLDDT=-0.0058 (worse=121/180=67.2%) | Resc=45: med dRMSD=+0.0111A (worse=25/45), med dLDDT=-0.0049 (worse=29/45)
+
+--- RESCUES BY TRAINING-SET SIMILARITY (TEST_86_LOCKED) ---
+  pocket_aimnet2_tethered: 9 rescues -> pocket_fident >=80: 7/9, <50 OOD: 1/9; morgan >=70: 1/9, <30 Novel: 4/9
+  classical_mm_pocket_tethered: 10 rescues -> pocket_fident >=80: 6/10, <50 OOD: 3/10; morgan >=70: 1/10, <30 Novel: 3/10

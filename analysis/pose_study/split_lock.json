@@ -1,0 +1,31 @@
+{
+  "archive": "10.5281/zenodo.18366081",
+  "source_md5": {
+    "predictions.tar.gz": "58648b836ff9434bc929b7fad25cd9bb",
+    "annotations.csv": "793c711638ba20ae40518ed0e36b0a56",
+    "inputs.json": "553f1723fee7f9f51de5764d66a6bbfa"
+  },
+  "annotation_eligible": 505,
+  "models_with_complete_seed_metadata": {
+    "boltz2": 419,
+    "protenix": 438
+  },
+  "paired_before_scaffold_filter": 403,
+  "prior_pilot_rows_in_grouping": 112,
+  "prior_pilot_rows_outside_paired_cohort": 23,
+  "components": 86,
+  "largest_component": 202,
+  "previous_development_components": 34,
+  "counts": {
+    "development": 310,
+    "test": 86
+  },
+  "components_by_split": {
+    "development": 34,
+    "test": 52
+  },
+  "minimum_protein_identity": 0.4,
+  "minimum_shorter_chain_coverage": 0.8,
+  "minimum_ligand_morgan_similarity": 0.85,
+  "split_sha256": "e293f37d7656487946719d7203d97b691e9e4647d606304a56fd8ff22c4cd3ba"
+}

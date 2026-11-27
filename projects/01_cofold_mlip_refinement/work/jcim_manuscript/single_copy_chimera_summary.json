@@ -1,0 +1,143 @@
+{
+  "protocol_id": "Protocol_v6.2_SingleCopy_Paired_Endpoint",
+  "selection_rule": "rmsd_min_paired_copy: argmin_c (rmsd_c, -lddt_pli_c, copy_idx) with 1e-9 A tie bucket",
+  "phases": {
+    "dev_310": {
+      "total_rows": 4340,
+      "multicopy_scored_rows": 498,
+      "chimeric_rows_detected": 120,
+      "copy_idx_changes_vs_v61": 0,
+      "raw_correct_flips_vs_v61": 3,
+      "joint_redock_flips_vs_v61": 3,
+      "output_csv": "scored_results_dev_310_v62_single_copy_paired.csv"
+    },
+    "test_86_locked": {
+      "total_rows": 1204,
+      "multicopy_scored_rows": 253,
+      "chimeric_rows_detected": 47,
+      "copy_idx_changes_vs_v61": 0,
+      "raw_correct_flips_vs_v61": 1,
+      "joint_redock_flips_vs_v61": 0,
+      "output_csv": "scored_results_test_86_locked_v62_single_copy_paired.csv"
+    },
+    "test_86_locked_cpu": {
+      "total_rows": 516,
+      "chimeric_rows_detected": 18,
+      "raw_correct_flips_vs_v61": 0,
+      "output_csv": "cpu_baselines_ost_scores_v62_single_copy_paired.csv"
+    }
+  },
+  "dev_gate_selection_sensitivity_v62": {
+    "orig_clean_pb_gate_v61": {
+      "pocket_aimnet2_tethered": {
+        "n_poses": 408,
+        "rescues": 28,
+        "regressions": 0,
+        "pw_delta": 0.06863,
+        "eq_comp_delta": 0.07079
+      },
+      "classical_mm_pocket_tethered": {
+        "n_poses": 408,
+        "rescues": 31,
+        "regressions": 0,
+        "pw_delta": 0.07598,
+        "eq_comp_delta": 0.06923
+      }
+    },
+    "eq_comp_winner_v61": "pocket_aimnet2_tethered"
+  },
+  "raw_correct_flips_preview": [
+    {
+      "phase": "dev_310",
+      "arm": "classical_mm",
+      "model": "boltz2",
+      "target": "8ai1__1__1.B__1.M_1.O",
+      "ligand_instance_chain": "1.O",
+      "seed": 358822146,
+      "sample": 0,
+      "n_copies": 2,
+      "old_assigned_copy_idx": 0,
+      "new_paired_copy_idx": 0,
+      "old_rmsd": 1.43341,
+      "new_rmsd": 1.43341,
+      "old_lddt_pli": 0.801813,
+      "new_lddt_pli": 0.795161,
+      "old_correct": true,
+      "new_correct": false,
+      "any_single_copy_correct": true,
+      "best_correct_copy_idx": 1.0,
+      "old_pb_redock": true,
+      "correct_flipped": true,
+      "is_chimeric": true
+    },
+    {
+      "phase": "dev_310",
+      "arm": "classical_mm",
+      "model": "protenix",
+      "target": "8hf8__1__1.A__1.C",
+      "ligand_instance_chain": "1.C",
+      "seed": 1732952254,
+      "sample": 0,
+      "n_copies": 2,
+      "old_assigned_copy_idx": 1,
+      "new_paired_copy_idx": 1,
+      "old_rmsd": 1.491358,
+      "new_rmsd": 1.491358,
+      "old_lddt_pli": 0.803052,
+      "new_lddt_pli": 0.799661,
+      "old_correct": true,
+      "new_correct": false,
+      "any_single_copy_correct": true,
+      "best_correct_copy_idx": 0.0,
+      "old_pb_redock": true,
+      "correct_flipped": true,
+      "is_chimeric": true
+    },
+    {
+      "phase": "dev_310",
+      "arm": "pocket_aimnet2_tethered",
+      "model": "protenix",
+      "target": "8hf8__1__1.A__1.C",
+      "ligand_instance_chain": "1.C",
+      "seed": 1732952254,
+      "sample": 0,
+      "n_copies": 2,
+      "old_assigned_copy_idx": 1,
+      "new_paired_copy_idx": 1,
+      "old_rmsd": 1.685062,
+      "new_rmsd": 1.685062,
+      "old_lddt_pli": 0.801301,
+      "new_lddt_pli": 0.789423,
+      "old_correct": true,
+      "new_correct": false,
+      "any_single_copy_correct": true,
+      "best_correct_copy_idx": 0.0,
+      "old_pb_redock": true,
+      "correct_flipped": true,
+      "is_chimeric": true
+    },
+    {
+      "phase": "test_86_locked",
+      "arm": "mlmm_aimnet2_pocket",
+      "model": "protenix",
+      "target": "8hyp__1__2.A__2.B_2.C",
+      "ligand_instance_chain": "2.C",
+      "seed": 4237353398,
+      "sample": 0,
+      "n_copies": 2,
+      "old_assigned_copy_idx": 1,
+      "new_paired_copy_idx": 1,
+      "old_rmsd": 1.796563,
+      "new_rmsd": 1.796563,
+      "old_lddt_pli": 0.813314,
+      "new_lddt_pli": 0.796505,
+      "old_correct": true,
+      "new_correct": false,
+      "any_single_copy_correct": true,
+      "best_correct_copy_idx": 0.0,
+      "old_pb_redock": false,
+      "correct_flipped": true,
+      "is_chimeric": true
+    }
+  ]
+}

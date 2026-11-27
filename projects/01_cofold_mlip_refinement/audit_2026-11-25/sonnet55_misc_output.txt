@@ -1,0 +1,42 @@
+
+===== test_86_locked
+pb_total_checks by arm: {'classical_mm': {27.0: 167, nan: 5}, 'classical_mm_pocket': {27.0: 169, nan: 3}, 'classical_mm_pocket_tethered': {27.0: 170, nan: 2}, 'mlmm_aimnet2_pocket': {27.0: 169, nan: 3}, 'pocket_aimnet2': {27.0: 169, nan: 3}, 'pocket_aimnet2_tethered': {27.0: 170, nan: 2}, 'untouched': {27.0: 172}}
+  PB-trigger gate with classical_mm                  : joint 38.95->41.86  resc=5 regr=0
+  PB-trigger gate with classical_mm_pocket           : joint 38.95->41.86  resc=5 regr=0
+  PB-trigger gate with classical_mm_pocket_tethered  : joint 38.95->44.77  resc=10 regr=0
+  PB-trigger gate with mlmm_aimnet2_pocket           : joint 38.95->42.44  resc=6 regr=0
+  PB-trigger gate with pocket_aimnet2                : joint 38.95->42.44  resc=6 regr=0
+  PB-trigger gate with pocket_aimnet2_tethered       : joint 38.95->44.19  resc=9 regr=0
+  untouched chirality-fail poses: 40 / 172 (23.3%); of which raw-correct: 15
+  of chirality-fail untouched poses, number whose chirality passes in ANY refined arm: 0
+  untouched raw-correct poses: 93; of them PB-fail: 26; of those chirality-fail: 15
+  gatedAIMNet2 44.19% vs always-classical-tethered 43.60%: gate-only wins 3, classical-only wins 2
+  gatedAIMNet2 vs always-AIMNet2-tethered: gate-only wins 3, always-only wins 0
+  gatedClassicalTethered 44.77% vs gatedAIMNet2 44.19%: classical-only 2, aimnet-only 1
+  RAW ACC classical_mm                   38.37% vs untouched 54.07%  resc=1 regr=28
+  RAW ACC classical_mm_pocket            44.19% vs untouched 54.07%  resc=2 regr=19
+  RAW ACC classical_mm_pocket_tethered   52.33% vs untouched 54.07%  resc=0 regr=3
+  RAW ACC mlmm_aimnet2_pocket            44.77% vs untouched 54.07%  resc=2 regr=18
+  RAW ACC pocket_aimnet2                 46.51% vs untouched 54.07%  resc=1 regr=14
+  RAW ACC pocket_aimnet2_tethered        51.16% vs untouched 54.07%  resc=0 regr=5
+
+===== dev_310
+pb_total_checks by arm: {'classical_mm': {27.0: 607, nan: 13}, 'classical_mm_pocket': {27.0: 605, nan: 15}, 'classical_mm_pocket_tethered': {27.0: 613, nan: 7}, 'mlmm_aimnet2_pocket': {27.0: 597, nan: 23}, 'pocket_aimnet2': {27.0: 616, nan: 3, 26.0: 1}, 'pocket_aimnet2_tethered': {27.0: 616, nan: 3, 26.0: 1}, 'untouched': {27.0: 618, nan: 2}}
+  PB-trigger gate with classical_mm                  : joint 40.16->45.48  resc=33 regr=0
+  PB-trigger gate with classical_mm_pocket           : joint 40.16->46.13  resc=37 regr=0
+  PB-trigger gate with classical_mm_pocket_tethered  : joint 40.16->47.42  resc=45 regr=0
+  PB-trigger gate with mlmm_aimnet2_pocket           : joint 40.16->46.45  resc=39 regr=0
+  PB-trigger gate with pocket_aimnet2                : joint 40.16->46.45  resc=39 regr=0
+  PB-trigger gate with pocket_aimnet2_tethered       : joint 40.16->47.10  resc=43 regr=0
+  untouched chirality-fail poses: 83 / 620 (13.4%); of which raw-correct: 39
+  of chirality-fail untouched poses, number whose chirality passes in ANY refined arm: 0
+  untouched raw-correct poses: 339; of them PB-fail: 90; of those chirality-fail: 39
+  gatedAIMNet2 47.10% vs always-classical-tethered 44.52%: gate-only wins 26, classical-only wins 10
+  gatedAIMNet2 vs always-AIMNet2-tethered: gate-only wins 16, always-only wins 4
+  gatedClassicalTethered 47.42% vs gatedAIMNet2 47.10%: classical-only 6, aimnet-only 4
+  RAW ACC classical_mm                   37.42% vs untouched 54.68%  resc=8 regr=115
+  RAW ACC classical_mm_pocket            48.87% vs untouched 54.68%  resc=6 regr=42
+  RAW ACC classical_mm_pocket_tethered   52.74% vs untouched 54.68%  resc=7 regr=19
+  RAW ACC mlmm_aimnet2_pocket            49.68% vs untouched 54.68%  resc=5 regr=36
+  RAW ACC pocket_aimnet2                 48.23% vs untouched 54.68%  resc=5 regr=45
+  RAW ACC pocket_aimnet2_tethered        51.94% vs untouched 54.68%  resc=7 regr=24

@@ -1,0 +1,8 @@
+pb_dock_rerun      False  True 
+pb_redock_project              
+False                 39     28
+True                   0    105
+chirality-fail under redock (n) 40  ; of those dock passes: 27
+dock_fail
+    28
+Name: count, dtype: int64

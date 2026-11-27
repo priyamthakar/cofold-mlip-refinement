@@ -1,0 +1,199 @@
+=== CHECK B: RELEASE DATES, SIMILARITY, CROSS-SPLIT OVERLAP, COMPONENTS ===
+
+  Split=development (N_targets=310, N_comp=34):
+    release_date min=2023-06-07 max=2024-05-29
+      release_date <= 2021-09-30: 0/310
+      release_date <= 2023-06-01: 0/310
+      release_date <= 2023-09-30: 116/310
+      release_date <= 2024-05-01: 296/310
+      release_date <= 2024-12-31: 310/310
+    pocket_fident:  non-null=294, med=90.0, >=80=185 (59.7%), >=95=137 (44.2%), ==100=111, <50=32
+    morgan_tanimoto: non-null=296, med=39.3, >=70=93 (30.0%), >=85=67, ==100=59, <30=130
+    sucos_shape_pocket_qcov: non-null=296, med=63.0, >=50=218, >=80=77
+    Top 8 component sizes: {'7fw3__1__1.A__1.B': 202, '7fti__1__1.A__1.C': 11, '8j5x__1__1.A__1.B': 8, '8fz1__1__1.A__1.G_1.I_1.K': 8, '7ya4__1__1.A__1.E_1.F': 6, '8aw1__1__1.A__1.C': 6, '8cp7__1__1.A__1.B': 6, '8a2p__1__1.A__1.B': 5} | singletons=9/34
+
+  Split=test (N_targets=86, N_comp=52):
+    release_date min=2023-06-07 max=2024-05-29
+      release_date <= 2021-09-30: 0/86
+      release_date <= 2023-06-01: 0/86
+      release_date <= 2023-09-30: 25/86
+      release_date <= 2024-05-01: 81/86
+      release_date <= 2024-12-31: 86/86
+    pocket_fident:  non-null=83, med=100.0, >=80=55 (64.0%), >=95=47 (54.7%), ==100=42, <50=11
+    morgan_tanimoto: non-null=83, med=29.6, >=70=14 (16.3%), >=85=9, ==100=9, <30=44
+    sucos_shape_pocket_qcov: non-null=83, med=65.8, >=50=66, >=80=11
+    Top 8 component sizes: {'8gwd__1__2.A__2.B_2.C': 10, '7z9t__1__1.A__1.C': 5, '8atb__1__1.A__1.C': 4, '8fwz__1__1.B__1.E': 4, '8uob__1__1.A__1.B': 4, '8gcz__1__1.A__1.N': 2, '8a34__1__1.A__1.C_1.D': 2, '8chc__1__1.A__1.B': 2} | singletons=35/52
+
+  Cross-split max Morgan Tanimoto: 0.6364 (pair=('8ix9__1__2.A__2.D_2.E_2.F', '8c08__1__1.A__1.C_1.D', 0.6363636363636364)) | test targets with max sim >= 0.50: 5/86
+
+--- POCKET_CLASS DISCORDANCE BETWEEN MODELS ---
+  dev_310: 27 targets differ in pocket_class; 6 targets FLIP between Primary Clean and Secondary Cofactor cohorts!
+model                     boltz2          protenix  cohort_flip
+target                                                         
+8b5s__1__1.B__1.D  clean_organic  organic_cofactor         True
+8ftr__1__2.A__2.B  clean_organic    metal_cofactor         True
+8i1o__1__1.A__1.F  clean_organic  organic_cofactor         True
+8ooj__1__1.B__1.H  clean_organic  organic_cofactor         True
+8r42__1__1.B__1.Q  clean_organic  organic_cofactor         True
+9eun__1__1.A__1.E  clean_organic  organic_cofactor         True
+  test_86_locked: 18 targets differ in pocket_class; 1 targets FLIP between Primary Clean and Secondary Cofactor cohorts!
+model                     boltz2          protenix  cohort_flip
+target                                                         
+8fwz__1__1.B__1.E  clean_organic  organic_cofactor         True
+
+=== CHECK D: EXACT POSEBUSTERS FAILURES ON ALL RESCUES (TEST_86_LOCKED & DEV_310) ===
+
+  test_86_locked untouched OK=172: pb_config={'redock': 172}, pb_total_checks={27.0: 172}
+    RMSD>=2.0 & pb_all_pass==True: 28 (proves rmsd<=2A excluded from pb_all_pass)
+    Untouched PB fails=67 (of which correct==True: 26):
+      pb_no_clashes              == False:  20 (with correct==True:   4)
+      pb_bond_lengths            == False:   0 (with correct==True:   0)
+      pb_bond_angles             == False:   0 (with correct==True:   0)
+      pb_internal_energy         == False:   1 (with correct==True:   1)
+      pb_chirality               == False:  40 (with correct==True:  15)
+      pb_double_bond_stereo      == False:   3 (with correct==True:   0)
+      ONLY unlogged PB check(s) failed:  14 (with correct==True:   8)
+    Gated pocket_aimnet2_tethered      rescues=9 (already correct=9):
+      untouched failed pb_no_clashes           : 1
+      untouched failed pb_internal_energy      : 1
+      untouched failed ONLY unlogged PB check: 7
+        boltz2   8hx2__1__1.A__1.B_1.C      (organic_cofactor) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=0.361->0.511 u_lddt=0.949->0.904
+        boltz2   8br5__1__1.A__1.E          (clean_organic   ) | u_pb=26/27 -> ref=27/27 | u_fails=['pb_internal_energy'] | u_rmsd=0.335->0.317 u_lddt=0.966->0.961
+        boltz2   8wjy__1__1.A__1.B          (clean_organic   ) | u_pb=26/27 -> ref=27/27 | u_fails=['pb_no_clashes'] | u_rmsd=1.147->1.164 u_lddt=0.898->0.883
+        protenix 8i2u__1__1.A__1.B_1.C      (metal_cofactor  ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=1.069->1.108 u_lddt=0.873->0.823
+        protenix 8j3c__1__1.A__1.B_1.C      (metal_cofactor  ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=0.559->0.550 u_lddt=0.953->0.898
+        protenix 8hym__1__2.A__2.B_2.C      (metal_cofactor  ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=0.515->0.522 u_lddt=0.962->0.907
+        protenix 8hxh__1__1.A__1.B_1.C      (metal_cofactor  ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=0.408->0.512 u_lddt=0.910->0.857
+        protenix 8hyp__1__2.A__2.B_2.C      (metal_cofactor  ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=1.847->1.836 u_lddt=0.880->0.832
+        protenix 8qel__1__1.B__1.C          (clean_organic   ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=1.328->1.359 u_lddt=0.874->0.872
+    Gated classical_mm_pocket_tethered rescues=10 (already correct=10):
+      untouched failed pb_no_clashes           : 2
+      untouched failed pb_internal_energy      : 1
+      untouched failed ONLY unlogged PB check: 7
+        boltz2   8hx2__1__1.A__1.B_1.C      (organic_cofactor) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=0.361->0.518 u_lddt=0.949->0.904
+        boltz2   8ix9__1__2.A__2.D_2.E_2.F  (organic_cofactor) | u_pb=25/27 -> ref=27/27 | u_fails=['pb_no_clashes'] | u_rmsd=1.577->1.596 u_lddt=0.813->0.806
+        boltz2   8br5__1__1.A__1.E          (clean_organic   ) | u_pb=26/27 -> ref=27/27 | u_fails=['pb_internal_energy'] | u_rmsd=0.335->0.333 u_lddt=0.966->0.965
+        boltz2   8wjy__1__1.A__1.B          (clean_organic   ) | u_pb=26/27 -> ref=27/27 | u_fails=['pb_no_clashes'] | u_rmsd=1.147->1.213 u_lddt=0.898->0.881
+        protenix 8j3c__1__1.A__1.B_1.C      (metal_cofactor  ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=0.559->0.709 u_lddt=0.953->0.886
+        protenix 8hym__1__2.A__2.B_2.C      (metal_cofactor  ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=0.515->0.738 u_lddt=0.962->0.889
+        protenix 8hxh__1__1.A__1.B_1.C      (metal_cofactor  ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=0.408->0.701 u_lddt=0.910->0.839
+        protenix 8hyp__1__2.A__2.B_2.C      (metal_cofactor  ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=1.847->1.829 u_lddt=0.880->0.856
+        protenix 8ix9__1__2.A__2.D_2.E_2.F  (organic_cofactor) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=0.694->0.740 u_lddt=0.883->0.876
+        protenix 8qel__1__1.B__1.C          (clean_organic   ) | u_pb=26/27 -> ref=27/27 | u_fails=['UNLOGGED_PB_CHECK'] | u_rmsd=1.328->1.331 u_lddt=0.874->0.875
+    Untouched pb_chirality==False (40): fixed by pocket_aimnet2_tethered=0, classical_mm_pocket_tethered=0
+
+  dev_310 untouched OK=618: pb_config={'redock': 618}, pb_total_checks={27.0: 618}
+    RMSD>=2.0 & pb_all_pass==True: 139 (proves rmsd<=2A excluded from pb_all_pass)
+    Untouched PB fails=182 (of which correct==True: 90):
+      pb_no_clashes              == False: 107 (with correct==True:  50)
+      pb_bond_lengths            == False:   0 (with correct==True:   0)
+      pb_bond_angles             == False:   0 (with correct==True:   0)
+      pb_internal_energy         == False:   0 (with correct==True:   0)
+      pb_chirality               == False:  83 (with correct==True:  39)
+      pb_double_bond_stereo      == False:   0 (with correct==True:   0)
+      ONLY unlogged PB check(s) failed:  15 (with correct==True:  10)
+    Gated pocket_aimnet2_tethered      rescues=43 (already correct=42):
+      untouched failed pb_no_clashes           : 37
+      untouched failed ONLY unlogged PB check: 6
+    Gated classical_mm_pocket_tethered rescues=45 (already correct=44):
+      untouched failed pb_no_clashes           : 37
+      untouched failed ONLY unlogged PB check: 8
+    Untouched pb_chirality==False (83): fixed by pocket_aimnet2_tethered=0, classical_mm_pocket_tethered=0
+
+=== CHECK D2 & G: ORIGINAL RUNS N' POSES POSEBUSTERS + 5-SAMPLE BASELINE ===
+  posebusters_results.tar.gz members: ['posebusters_results', 'posebusters_results/boltz1x.csv', 'posebusters_results/boltz.csv', 'posebusters_results/rfaa.csv', 'posebusters_results/af3.csv', 'posebusters_results/af3_no_templ.csv', 'posebusters_results/chai.csv', 'posebusters_results/protenix.csv']
+    posebusters_results/boltz1x.csv: cols=['molecule', 'position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality'] (total 33)
+    posebusters_results/boltz.csv: cols=['molecule', 'position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality'] (total 33)
+    posebusters_results/rfaa.csv: cols=['molecule', 'position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality'] (total 33)
+    posebusters_results/af3.csv: cols=['molecule', 'position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality'] (total 33)
+    posebusters_results/af3_no_templ.csv: cols=['molecule', 'position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality'] (total 33)
+    posebusters_results/chai.csv: cols=['molecule', 'position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality'] (total 33)
+    posebusters_results/protenix.csv: cols=['molecule', 'position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality'] (total 33)
+  test_86_locked boltz2  : Top-1 Acc=49/86 (56.98%) | Oracle-5 Acc=57/86 (66.28%) | Ranking-fixable=8
+  test_86_locked protenix: Top-1 Acc=44/86 (51.16%) | Oracle-5 Acc=50/86 (58.14%) | Ranking-fixable=6
+  dev_310        boltz2  : Top-1 Acc=177/310 (57.10%) | Oracle-5 Acc=199/310 (64.19%) | Ranking-fixable=22
+  dev_310        protenix: Top-1 Acc=162/310 (52.26%) | Oracle-5 Acc=188/310 (60.65%) | Ranking-fixable=26
+
+  Loaded original Protenix PB (posebusters_results/protenix.csv): shape=(2607, 33), cols=['molecule', 'position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality', 'bond_lengths', 'bond_angles', 'internal_steric_clash', 'aromatic_ring_flatness', 'non-aromatic_ring_non-flatness', 'double_bond_flatness', 'internal_energy', 'protein-ligand_maximum_distance', 'minimum_distance_to_protein', 'minimum_distance_to_organic_cofactors', 'minimum_distance_to_inorganic_cofactors', 'minimum_distance_to_waters', 'volume_overlap_with_protein', 'volume_overlap_with_organic_cofactors', 'volume_overlap_with_inorganic_cofactors', 'volume_overlap_with_waters', 'system_id', 'seed', 'sample', 'ligand_chain', 'method']
+  Join keys for orig Protenix PB: ['target', 'seed', 'sample']
+  Orig Protenix PB bool cols (27): ['position', 'mol_pred_loaded', 'mol_true_loaded', 'mol_cond_loaded', 'sanitization', 'inchi_convertible', 'all_atoms_connected', 'molecular_formula', 'molecular_bonds', 'double_bond_stereochemistry', 'tetrahedral_chirality', 'bond_lengths', 'bond_angles', 'internal_steric_clash', 'aromatic_ring_flatness', 'non-aromatic_ring_non-flatness', 'double_bond_flatness', 'internal_energy', 'protein-ligand_maximum_distance', 'minimum_distance_to_protein', 'minimum_distance_to_organic_cofactors', 'minimum_distance_to_inorganic_cofactors', 'minimum_distance_to_waters', 'volume_overlap_with_protein', 'volume_overlap_with_organic_cofactors', 'volume_overlap_with_inorganic_cofactors', 'volume_overlap_with_waters']
+  Matched 21/86 test_86_locked Protenix rows
+  test_86_locked Protenix: Study untouched PB pass=49/86 (57.0%) vs Orig Runs N Poses PB pass=0/86 (0.0%)
+  Cross-tab: both_pass=0, study_fail_orig_pass=0, study_pass_orig_fail=49, both_fail=37
+    Orig Protenix PB fail 'position': 21
+    Orig Protenix PB fail 'tetrahedral_chirality': 4
+    Orig Protenix PB fail 'non-aromatic_ring_non-flatness': 5
+    Orig Protenix PB fail 'minimum_distance_to_protein': 2
+    PROTENIX RESCUE 8i2u__1__1.A__1.B_1.C      (metal_cofactor  ): study_u_PB=False | orig_PB_all=False | orig_fails=['position', 'non-aromatic_ring_non-flatness']
+    PROTENIX RESCUE 8j3c__1__1.A__1.B_1.C      (metal_cofactor  ): study_u_PB=False | orig_PB_all=True | orig_fails=[]
+    PROTENIX RESCUE 8hym__1__2.A__2.B_2.C      (metal_cofactor  ): study_u_PB=False | orig_PB_all=True | orig_fails=[]
+    PROTENIX RESCUE 8hxh__1__1.A__1.B_1.C      (metal_cofactor  ): study_u_PB=False | orig_PB_all=True | orig_fails=[]
+    PROTENIX RESCUE 8hyp__1__2.A__2.B_2.C      (metal_cofactor  ): study_u_PB=False | orig_PB_all=True | orig_fails=[]
+    PROTENIX RESCUE 8qel__1__1.B__1.C          (clean_organic   ): study_u_PB=False | orig_PB_all=False | orig_fails=['position']
+
+=== CHECK E & H: REFINEMENT LOG REPEATS & NONDETERMINISM ===
+
+  dev_310 refinement_log.jsonl: total=4383, unique=4340, repeat_dist={1: 4314, 2: 16, 4: 7, 3: 3}
+    Repeated keys: status_diff=7, e_final_kj_diff(>0.01)=15 (max_delta=9933.7770 kJ/mol), mmff_strain_diff(>0.01)=0
+
+  test_86_locked refinement_log.jsonl: total=3612, unique=1204, repeat_dist={3: 1204}
+    Repeated keys: status_diff=1204, e_final_kj_diff(>0.01)=0 (max_delta=0.0000 kJ/mol), mmff_strain_diff(>0.01)=0
+    Block 0: n=1204, first=boltz2/8qq4__1__1.A__1.B_1.I/untouched, last=protenix/8a34__1__1.A__1.C_1.D/pocket_aimnet2_tethered, statuses={"prep_failed:ModuleNotFoundError:No module named 'openmm'": 1204}
+    Block 1: n=1204, first=boltz2/8qq4__1__1.A__1.B_1.I/untouched, last=protenix/8a34__1__1.A__1.C_1.D/pocket_aimnet2_tethered, statuses={"prep_failed:ValueError:Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']": 1204}
+    Block 2: n=1204, first=boltz2/8qq4__1__1.A__1.B_1.I/untouched, last=protenix/8a34__1__1.A__1.C_1.D/pocket_aimnet2_tethered, statuses={'ok': 1186, 'arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n': 8, 'non_converged': 10}
+
+=== CHECK E: ALL NON-OK ROWS IN TEST_86_LOCKED & DEV_310 ===
+
+  test_86_locked status x arm:
+status                        arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n  non_converged   ok
+arm                                                                                                                                                                                                                                                                                                                                                                                                                                      
+classical_mm                                                                                                                                                                                                                                                                                                                                                                                                        2              3  167
+classical_mm_pocket                                                                                                                                                                                                                                                                                                                                                                                                 2              1  169
+classical_mm_pocket_tethered                                                                                                                                                                                                                                                                                                                                                                                        2              0  170
+mlmm_aimnet2_pocket                                                                                                                                                                                                                                                                                                                                                                                                 2              1  169
+pocket_aimnet2                                                                                                                                                                                                                                                                                                                                                                                                      0              3  169
+pocket_aimnet2_tethered                                                                                                                                                                                                                                                                                                                                                                                             0              2  170
+untouched                                                                                                                                                                                                                                                                                                                                                                                                           0              0  172
+
+  test_86_locked non-ok rows:
+   model                target       pocket_class                          arm                                                                                                                                                                                                                                                                                                                                                                                  status  converged  max_force_kj_mol_nm
+  boltz2 8i2u__1__1.A__1.B_1.C   organic_cofactor                 classical_mm arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n      False                  NaN
+  boltz2 8i2u__1__1.A__1.B_1.C   organic_cofactor          classical_mm_pocket arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n      False                  NaN
+  boltz2 8i2u__1__1.A__1.B_1.C   organic_cofactor classical_mm_pocket_tethered arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n      False                  NaN
+  boltz2 8i2u__1__1.A__1.B_1.C   organic_cofactor          mlmm_aimnet2_pocket arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n      False                  NaN
+  boltz2     8cju__1__1.A__1.B      clean_organic                 classical_mm                                                                                                                                                                                                                                                                                                                                                                           non_converged      False                91.67
+  boltz2     8fwz__1__1.B__1.E      clean_organic               pocket_aimnet2                                                                                                                                                                                                                                                                                                                                                                           non_converged      False                66.64
+protenix     8typ__1__1.A__1.C      clean_organic                 classical_mm                                                                                                                                                                                                                                                                                                                                                                           non_converged      False                59.00
+protenix     7g90__1__1.A__1.C      clean_organic               pocket_aimnet2                                                                                                                                                                                                                                                                                                                                                                           non_converged      False                71.85
+protenix     7g90__1__1.A__1.C      clean_organic      pocket_aimnet2_tethered                                                                                                                                                                                                                                                                                                                                                                           non_converged      False                90.96
+protenix     8fwz__1__1.B__1.E   organic_cofactor                 classical_mm                                                                                                                                                                                                                                                                                                                                                                           non_converged      False                57.45
+protenix 8i2u__1__1.A__1.B_1.C     metal_cofactor                 classical_mm arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n      False                  NaN
+protenix 8i2u__1__1.A__1.B_1.C     metal_cofactor          classical_mm_pocket arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n      False                  NaN
+protenix 8i2u__1__1.A__1.B_1.C     metal_cofactor classical_mm_pocket_tethered arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n      False                  NaN
+protenix 8i2u__1__1.A__1.B_1.C     metal_cofactor          mlmm_aimnet2_pocket arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), \n- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), \n- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), \n- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), \n      False                  NaN
+protenix 8qic__1__1.B__1.F_1.J     metal_cofactor          mlmm_aimnet2_pocket                                                                                                                                                                                                                                                                                                                                                                           non_converged      False               101.29
+protenix 8j3c__1__1.A__1.B_1.C     metal_cofactor          classical_mm_pocket                                                                                                                                                                                                                                                                                                                                                                           non_converged      False                71.21
+protenix     8q0t__1__1.A__1.C homomultimer_clean               pocket_aimnet2                                                                                                                                                                                                                                                                                                                                                                           non_converged      False               295.40
+protenix     8q0t__1__1.A__1.C homomultimer_clean      pocket_aimnet2_tethered                                                                                                                                                                                                                                                                                                                                                                           non_converged      False               255.56
+
+  dev_310 status x arm:
+status                        arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1, 3, 4): names and elements (O1 O), (S1 S), (O3 O), (C1 C), \n- Topology indices (2, 1, 3, 4): names and elements (O2 O), (S1 S), (O3 O), (C1 C), \n  arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (5, 7, 8, 9): names and elements (C5 C), (N2 N), (N3 N), (C6 C), \n  non_converged   ok  prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed
+arm                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+classical_mm                                                                                                                                                                                                                                                                                                                        2                                                                                                                                                                                                                  2              7  607                                                                                          2
+classical_mm_pocket                                                                                                                                                                                                                                                                                                                 2                                                                                                                                                                                                                  2              9  605                                                                                          2
+classical_mm_pocket_tethered                                                                                                                                                                                                                                                                                                        2                                                                                                                                                                                                                  2              1  613                                                                                          2
+mlmm_aimnet2_pocket                                                                                                                                                                                                                                                                                                                 2                                                                                                                                                                                                                  2             17  597                                                                                          2
+pocket_aimnet2                                                                                                                                                                                                                                                                                                                      0                                                                                                                                                                                                                  0              1  617                                                                                          2
+pocket_aimnet2_tethered                                                                                                                                                                                                                                                                                                             0                                                                                                                                                                                                                  0              1  617                                                                                          2
+untouched                                                                                                                                                                                                                                                                                                                           0                                                                                                                                                                                                                  0              0  618                                                                                          2
+
+=== CHECK E: DEV_310 PARITY FAILURES ===
+  dev_310 parity: 613/620 pass (7 fail)
+   model                    target  released_rmsd     rmsd  released_lddt_pli  lddt_pli            ost_status
+  boltz2         8pp8__1__1.A__1.D       0.618585 0.618607           0.813648  0.928144                    ok
+  boltz2         8ppf__1__1.A__1.D       0.782910 0.782911           0.769385  0.890867                    ok
+  boltz2 8t1q__1__1.A__1.B_1.F_1.G       0.731467      NaN           0.891170       NaN skipped_refine_failed
+  boltz2         8u7x__1__1.A__1.C       0.811223 0.628076           0.895856  0.946486                    ok
+protenix         8pp8__1__1.A__1.D       0.909214 0.909214           0.808933  0.881081                    ok
+protenix 8t1q__1__1.A__1.B_1.F_1.G       2.931701      NaN           0.570791       NaN skipped_refine_failed
+protenix         8u7x__1__1.A__1.C       1.098068 0.727544           0.887240  0.935692                    ok

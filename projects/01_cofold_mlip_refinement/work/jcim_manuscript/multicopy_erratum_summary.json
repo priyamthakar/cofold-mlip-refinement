@@ -1,0 +1,150 @@
+{
+  "erratum_id": "Protocol_v6.1_MultiCopy_AssignedCopy_Correction",
+  "root_cause": "src/refine_poses.py:814 writes _ligand_copy{k}.sdf (no underscore) while src/score_poses.py:65 matched r'copy_(\\d+)' (requiring underscore).",
+  "phases": {
+    "dev_310": {
+      "phase": "dev_310",
+      "total_rows": 4340,
+      "mismatched_rows_rescored": 277,
+      "pb_all_pass_flips": 1,
+      "joint_redock_flips": 1,
+      "max_abs_strain_diff_kcal": 132.007,
+      "output_csv": "scored_results_dev_310_v61_multicopy_fixed.csv"
+    },
+    "test_86_locked": {
+      "phase": "test_86_locked",
+      "total_rows": 1204,
+      "mismatched_rows_rescored": 120,
+      "pb_all_pass_flips": 4,
+      "joint_redock_flips": 2,
+      "max_abs_strain_diff_kcal": 142.865,
+      "output_csv": "scored_results_test_86_locked_v61_multicopy_fixed.csv"
+    }
+  },
+  "dev_gate_selection_sensitivity": {
+    "orig_clean_pb_gate_v61": {
+      "pocket_aimnet2_tethered": {
+        "n_poses": 408,
+        "rescues": 28,
+        "regressions": 0,
+        "pw_delta": 0.06863,
+        "eq_comp_delta": 0.07079
+      },
+      "classical_mm_pocket_tethered": {
+        "n_poses": 408,
+        "rescues": 31,
+        "regressions": 0,
+        "pw_delta": 0.07598,
+        "eq_comp_delta": 0.06923
+      }
+    },
+    "eq_comp_winner_v61": "pocket_aimnet2_tethered"
+  },
+  "flipped_rows_preview": [
+    {
+      "phase": "dev_310",
+      "arm": "untouched",
+      "model": "protenix",
+      "target": "8hf8__1__1.A__1.C",
+      "ligand_instance_chain": "1.C",
+      "seed": 1732952254,
+      "sample": 0,
+      "n_copies": 2,
+      "old_assigned_copy_idx": 0,
+      "true_assigned_copy_idx": 1,
+      "correct": true,
+      "old_pb_all_pass": false,
+      "new_pb_all_pass": true,
+      "pb_flipped": true,
+      "joint_flipped": true,
+      "new_pb_fails": "",
+      "old_strain_kcal": 17.333,
+      "new_strain_kcal": 17.4,
+      "abs_strain_diff_kcal": 0.067
+    },
+    {
+      "phase": "test_86_locked",
+      "arm": "classical_mm_pocket",
+      "model": "boltz2",
+      "target": "8hx2__1__1.A__1.B_1.C",
+      "ligand_instance_chain": "1.C",
+      "seed": 1262946824,
+      "sample": 0,
+      "n_copies": 2,
+      "old_assigned_copy_idx": 0,
+      "true_assigned_copy_idx": 1,
+      "correct": false,
+      "old_pb_all_pass": true,
+      "new_pb_all_pass": false,
+      "pb_flipped": true,
+      "joint_flipped": false,
+      "new_pb_fails": "non-aromatic_ring_non-flatness",
+      "old_strain_kcal": 27.689,
+      "new_strain_kcal": 25.451,
+      "abs_strain_diff_kcal": 2.238
+    },
+    {
+      "phase": "test_86_locked",
+      "arm": "pocket_aimnet2",
+      "model": "protenix",
+      "target": "8hxh__1__1.A__1.B_1.C",
+      "ligand_instance_chain": "1.C",
+      "seed": 3029942730,
+      "sample": 0,
+      "n_copies": 2,
+      "old_assigned_copy_idx": 0,
+      "true_assigned_copy_idx": 1,
+      "correct": true,
+      "old_pb_all_pass": false,
+      "new_pb_all_pass": true,
+      "pb_flipped": true,
+      "joint_flipped": true,
+      "new_pb_fails": "",
+      "old_strain_kcal": 11.878,
+      "new_strain_kcal": 11.602,
+      "abs_strain_diff_kcal": 0.276
+    },
+    {
+      "phase": "test_86_locked",
+      "arm": "pocket_aimnet2_tethered",
+      "model": "boltz2",
+      "target": "8im2__1__1.E__1.S_1.T_1.U",
+      "ligand_instance_chain": "1.T",
+      "seed": 3270352047,
+      "sample": 0,
+      "n_copies": 2,
+      "old_assigned_copy_idx": 0,
+      "true_assigned_copy_idx": 1,
+      "correct": false,
+      "old_pb_all_pass": false,
+      "new_pb_all_pass": true,
+      "pb_flipped": true,
+      "joint_flipped": false,
+      "new_pb_fails": "",
+      "old_strain_kcal": 8.399,
+      "new_strain_kcal": 8.515,
+      "abs_strain_diff_kcal": 0.116
+    },
+    {
+      "phase": "test_86_locked",
+      "arm": "pocket_aimnet2_tethered",
+      "model": "protenix",
+      "target": "8hyp__1__2.A__2.B_2.C",
+      "ligand_instance_chain": "2.C",
+      "seed": 4237353398,
+      "sample": 0,
+      "n_copies": 2,
+      "old_assigned_copy_idx": 0,
+      "true_assigned_copy_idx": 1,
+      "correct": true,
+      "old_pb_all_pass": true,
+      "new_pb_all_pass": false,
+      "pb_flipped": true,
+      "joint_flipped": true,
+      "new_pb_fails": "double_bond_flatness",
+      "old_strain_kcal": 12.041,
+      "new_strain_kcal": 11.801,
+      "abs_strain_diff_kcal": 0.24
+    }
+  ]
+}

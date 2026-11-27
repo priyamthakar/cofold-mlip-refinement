@@ -1,0 +1,14 @@
+{
+  "ost_version": "OpenStructure 2.12.0",
+  "ost_amc_flag": "--lddt-pli-add-mdl-contacts",
+  "n_tasks_total": 1836,
+  "n_single_copy_parity": 20,
+  "parity_all_ok": true,
+  "parity_exact_correct_match": true,
+  "parity_max_abs_drmsd": 0.0,
+  "parity_max_abs_dlddt": 0.0,
+  "n_multicopy_gpu_calls": 1656,
+  "n_multicopy_cpu_calls": 160,
+  "n_chimeric_single_sdf_mismatches": 0,
+  "elapsed_s": 2399.2
+}

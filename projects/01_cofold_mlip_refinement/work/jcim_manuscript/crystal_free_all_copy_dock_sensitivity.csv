@@ -1,0 +1,6 @@
+method,n_poses,n_crystal_free_triggered,all_copies_dock_pass_itt_pct,gated_paired_joint_dock_pct,gated_paired_joint_rescues,gated_paired_joint_regressions,gated_paired_joint_net,gated_paired_joint_comp_perm_p2,gated_raw_acc_net
+untouched,172,39,77.33,45.93,0,0,0,1.0,0
+cpu_h_only_mmff94s,172,39,79.07,46.51,1,0,1,1.0,0
+cpu_lig_only_tethered_mmff94s,172,39,74.42,50.58,8,0,8,0.25,-1
+gpu_classical_mm_pocket_tethered,172,39,98.84,52.91,12,0,12,0.015625,-1
+gpu_pocket_aimnet2_tethered,172,39,96.51,51.74,10,0,10,0.03125,-2

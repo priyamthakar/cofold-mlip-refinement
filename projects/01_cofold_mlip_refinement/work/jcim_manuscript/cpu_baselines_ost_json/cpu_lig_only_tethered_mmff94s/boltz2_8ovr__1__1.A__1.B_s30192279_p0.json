@@ -1,0 +1,189 @@
+{
+    "model_ligands": [
+        "/content/proj/work/jcim_manuscript/cpu_baselines_sdfs/lig_only_mmff94s_tethered/boltz2/8ovr__1__1.A__1.B/seed-30192279_sample-0_copy_0.sdf"
+    ],
+    "reference_ligands": [
+        "/content/proj/work/test_86_locked/ground_truth/8ovr__1__1.A__1.B/ligand_files/1.B.sdf"
+    ],
+    "lddt_pli": {
+        "assigned_scores": [
+            {
+                "score": 0.22132353484630585,
+                "coverage": 1.0,
+                "lddt_pli_n_contacts": 680,
+                "model_ligand": "/content/proj/work/jcim_manuscript/cpu_baselines_sdfs/lig_only_mmff94s_tethered/boltz2/8ovr__1__1.A__1.B/seed-30192279_sample-0_copy_0.sdf",
+                "reference_ligand": "/content/proj/work/test_86_locked/ground_truth/8ovr__1__1.A__1.B/ligand_files/1.B.sdf"
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {}
+    },
+    "rmsd": {
+        "assigned_scores": [
+            {
+                "score": 7.946845531463623,
+                "coverage": 1.0,
+                "lddt_lp": 0.7854306658521686,
+                "bb_rmsd": 0.38405656814575195,
+                "model_ligand": "/content/proj/work/jcim_manuscript/cpu_baselines_sdfs/lig_only_mmff94s_tethered/boltz2/8ovr__1__1.A__1.B/seed-30192279_sample-0_copy_0.sdf",
+                "reference_ligand": "/content/proj/work/test_86_locked/ground_truth/8ovr__1__1.A__1.B/ligand_files/1.B.sdf",
+                "chain_mapping": {
+                    "1.A": "A"
+                },
+                "bs_ref_res": [
+                    "1.A.35.",
+                    "1.A.61.",
+                    "1.A.120.",
+                    "1.A.121.",
+                    "1.A.173.",
+                    "1.A.420."
+                ],
+                "bs_ref_res_mapped": [
+                    "1.A.35.",
+                    "1.A.61.",
+                    "1.A.120.",
+                    "1.A.121.",
+                    "1.A.173.",
+                    "1.A.420."
+                ],
+                "bs_mdl_res_mapped": [
+                    "A.35.",
+                    "A.61.",
+                    "A.120.",
+                    "A.121.",
+                    "A.173.",
+                    "A.420."
+                ],
+                "inconsistent_residues": [],
+                "transform": [
+                    [
+                        0.6441433429718018,
+                        0.5732327103614807,
+                        0.5064420700073242,
+                        57.6660270690918
+                    ],
+                    [
+                        -0.7535551190376282,
+                        0.5892030000686646,
+                        0.29153797030448914,
+                        19.57561492919922
+                    ],
+                    [
+                        -0.13127808272838593,
+                        -0.5694243907928467,
+                        0.8114938139915466,
+                        45.56354522705078
+                    ],
+                    [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ]
+                ]
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {}
+    },
+    "chem_groups": [
+        [
+            "1.A"
+        ]
+    ],
+    "chem_mapping": [
+        [
+            "A"
+        ]
+    ],
+    "mdl_chains_without_chem_mapping": [],
+    "model_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "reference_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "arguments": {
+        "model": "/content/proj/work/test_86_locked/refined/untouched/boltz2/8ovr__1__1.A__1.B/seed-30192279_sample-0_receptor.pdb",
+        "model_ligands": [
+            "/content/proj/work/jcim_manuscript/cpu_baselines_sdfs/lig_only_mmff94s_tethered/boltz2/8ovr__1__1.A__1.B/seed-30192279_sample-0_copy_0.sdf"
+        ],
+        "reference": "/content/proj/work/test_86_locked/ground_truth/8ovr__1__1.A__1.B/receptor.cif",
+        "reference_ligands": [
+            "/content/proj/work/test_86_locked/ground_truth/8ovr__1__1.A__1.B/ligand_files/1.B.sdf"
+        ],
+        "output": "/content/proj/work/jcim_manuscript/cpu_baselines_ost_json/cpu_lig_only_tethered_mmff94s/boltz2_8ovr__1__1.A__1.B_s30192279_p0.json",
+        "model_format": null,
+        "reference_format": null,
+        "output_format": "json",
+        "output_by_model_ligand": false,
+        "csv_extra_header": null,
+        "csv_extra_data": null,
+        "model_biounit": null,
+        "reference_biounit": null,
+        "fault_tolerant": false,
+        "residue_number_alignment": false,
+        "substructure_match": false,
+        "coverage_delta": 0.2,
+        "verbosity": 2,
+        "full_results": false,
+        "lddt_pli": true,
+        "lddt_pli_radius": 6.0,
+        "lddt_pli_add_mdl_contacts": true,
+        "rmsd": true,
+        "radius": 4.0,
+        "lddt_lp_radius": 15.0,
+        "full_bs_search": false,
+        "max_symmetries": 10000.0,
+        "min_pep_length": 6,
+        "min_nuc_length": 4,
+        "chem_group_seqid_thresh": 95.0,
+        "chem_map_seqid_thresh": 70.0,
+        "seqres": null,
+        "trg_seqres_mapping": null
+    },
+    "log": [
+        {
+            "message": "Loading data",
+            "level": "Script"
+        },
+        {
+            "message": "Computing LDDT-PLI scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        },
+        {
+            "message": "Computing BiSyRMSD scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        }
+    ],
+    "ost_version": "2.12.0",
+    "status": "SUCCESS"
+}

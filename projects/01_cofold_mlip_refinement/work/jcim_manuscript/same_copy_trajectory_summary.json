@@ -1,0 +1,34 @@
+{
+  "classical_mm_pocket_tethered": {
+    "n_multicopy_ok": 36,
+    "n_copy_switched": 11,
+    "matched_copy_raw_rescues": 0,
+    "matched_copy_raw_regressions": 1,
+    "matched_copy_dock_joint_rescues": 12,
+    "matched_copy_redock_joint_rescues": 10
+  },
+  "pocket_aimnet2_tethered": {
+    "n_multicopy_ok": 37,
+    "n_copy_switched": 17,
+    "matched_copy_raw_rescues": 0,
+    "matched_copy_raw_regressions": 2,
+    "matched_copy_dock_joint_rescues": 10,
+    "matched_copy_redock_joint_rescues": 8
+  },
+  "cpu_h_only_mmff94s": {
+    "n_multicopy_ok": 38,
+    "n_copy_switched": 0,
+    "matched_copy_raw_rescues": 0,
+    "matched_copy_raw_regressions": 0,
+    "matched_copy_dock_joint_rescues": 1,
+    "matched_copy_redock_joint_rescues": 1
+  },
+  "cpu_lig_only_tethered_mmff94s": {
+    "n_multicopy_ok": 38,
+    "n_copy_switched": 3,
+    "matched_copy_raw_rescues": 0,
+    "matched_copy_raw_regressions": 1,
+    "matched_copy_dock_joint_rescues": 8,
+    "matched_copy_redock_joint_rescues": 7
+  }
+}

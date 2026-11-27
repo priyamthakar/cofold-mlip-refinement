@@ -1,0 +1,9 @@
+{
+  "ost_version": "OpenStructure 2.12.0",
+  "ost_amc_flag": "--lddt-pli-add-mdl-contacts",
+  "untouched_parity_all_ok": true,
+  "untouched_parity_exact_correct_match": true,
+  "untouched_parity_max_abs_drmsd": 0.0,
+  "untouched_parity_max_abs_dlddt": 0.0,
+  "n_rows": 516
+}

@@ -1,0 +1,134 @@
+=== 1. VERIFY RECEPTOR PDB STRIPS ALL METALS & COFACTORS IN TEST_86_LOCKED ===
+  Checked 59 cofactor/metal untouched receptor PDBs -> non-protein residues present in: 0/59
+
+=== 2. INSPECT EVERY HOLDOUT RESCUE (9 AIMNET2-TETHERED + 10 MM-TETHERED): 3D MOVEMENT, CLASHES, STRIPPED COFACTORS ===
+
+--- pocket_aimnet2_tethered: 9 PB-gated rescues ---
+  boltz2   8hx2__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=organic_cofactor | RMSD 0.361->0.511 (d=+0.149) | lDDT 0.949->0.904 (d=-0.044) | ligShift=0.437A (max=1.159A) | minProtDist 2.96->3.10A | strippedHets(<6A)=['LIG1(C,metal=False): 1.95->2.23A'] | gtHets=[]
+  boltz2   8br5__1__1.A__1.E          comp=8atb__1__1.A__1.C      pcls=clean_organic    | RMSD 0.335->0.317 (d=-0.018) | lDDT 0.966->0.961 (d=-0.005) | ligShift=0.193A (max=0.423A) | minProtDist 2.94->3.13A | strippedHets(<6A)=[] | gtHets=[TPO(1.A),TPO(1.A),SEP(1.A)]
+  boltz2   8wjy__1__1.A__1.B          comp=8wjy__1__1.A__1.B      pcls=clean_organic    | RMSD 1.147->1.164 (d=+0.017) | lDDT 0.898->0.883 (d=-0.015) | ligShift=0.276A (max=0.586A) | minProtDist 2.44->2.70A | strippedHets(<6A)=[] | gtHets=[]
+  protenix 8i2u__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | RMSD 1.069->1.108 (d=+0.040) | lDDT 0.873->0.823 (d=-0.050) | ligShift=0.353A (max=0.620A) | minProtDist 2.79->2.95A | strippedHets(<6A)=['L01(C0,metal=True): 2.05->2.33A'] | gtHets=[]
+  protenix 8j3c__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | RMSD 0.559->0.550 (d=-0.009) | lDDT 0.953->0.898 (d=-0.055) | ligShift=0.656A (max=1.529A) | minProtDist 2.87->2.58A | strippedHets(<6A)=['L03(E0,metal=True): 1.94->2.18A'] | gtHets=[]
+  protenix 8hym__1__2.A__2.B_2.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | RMSD 0.515->0.522 (d=+0.007) | lDDT 0.962->0.907 (d=-0.055) | ligShift=0.323A (max=0.656A) | minProtDist 2.80->2.80A | strippedHets(<6A)=['L03(E0,metal=True): 1.94->2.08A'] | gtHets=[]
+  protenix 8hxh__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | RMSD 0.408->0.512 (d=+0.105) | lDDT 0.910->0.857 (d=-0.053) | ligShift=0.397A (max=1.106A) | minProtDist 2.89->2.97A | strippedHets(<6A)=['L03(E0,metal=True): 2.05->2.25A'] | gtHets=[]
+  protenix 8hyp__1__2.A__2.B_2.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | RMSD 1.847->1.836 (d=-0.011) | lDDT 0.880->0.832 (d=-0.048) | ligShift=0.352A (max=0.775A) | minProtDist 2.90->3.13A | strippedHets(<6A)=['L01(C0,metal=True): 1.94->2.20A'] | gtHets=[]
+  protenix 8qel__1__1.B__1.C          comp=8qel__1__1.B__1.C      pcls=clean_organic    | RMSD 1.328->1.359 (d=+0.031) | lDDT 0.874->0.872 (d=-0.002) | ligShift=0.363A (max=0.762A) | minProtDist 2.73->2.73A | strippedHets(<6A)=[] | gtHets=[TPO(1.B)]
+
+--- classical_mm_pocket_tethered: 10 PB-gated rescues ---
+  boltz2   8hx2__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=organic_cofactor | RMSD 0.361->0.518 (d=+0.157) | lDDT 0.949->0.904 (d=-0.045) | ligShift=0.396A (max=0.853A) | minProtDist 2.96->3.03A | strippedHets(<6A)=['LIG1(C,metal=False): 1.95->2.35A'] | gtHets=[]
+  boltz2   8ix9__1__2.A__2.D_2.E_2.F  comp=8ix9__1__2.A__2.D_2.E_2.F pcls=organic_cofactor | RMSD 1.577->1.596 (d=+0.019) | lDDT 0.813->0.806 (d=-0.008) | ligShift=0.322A (max=0.834A) | minProtDist 2.26->2.48A | strippedHets(<6A)=['LIG2(E,metal=False): 3.68->3.45A'] | gtHets=[]
+  boltz2   8br5__1__1.A__1.E          comp=8atb__1__1.A__1.C      pcls=clean_organic    | RMSD 0.335->0.333 (d=-0.001) | lDDT 0.966->0.965 (d=-0.002) | ligShift=0.309A (max=0.632A) | minProtDist 2.94->3.03A | strippedHets(<6A)=[] | gtHets=[TPO(1.A),TPO(1.A),SEP(1.A)]
+  boltz2   8wjy__1__1.A__1.B          comp=8wjy__1__1.A__1.B      pcls=clean_organic    | RMSD 1.147->1.213 (d=+0.066) | lDDT 0.898->0.881 (d=-0.017) | ligShift=0.333A (max=0.684A) | minProtDist 2.44->2.73A | strippedHets(<6A)=[] | gtHets=[]
+  protenix 8j3c__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | RMSD 0.559->0.709 (d=+0.149) | lDDT 0.953->0.886 (d=-0.067) | ligShift=0.658A (max=1.660A) | minProtDist 2.87->2.68A | strippedHets(<6A)=['L03(E0,metal=True): 1.94->2.19A'] | gtHets=[]
+  protenix 8hym__1__2.A__2.B_2.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | RMSD 0.515->0.738 (d=+0.223) | lDDT 0.962->0.889 (d=-0.073) | ligShift=0.607A (max=1.739A) | minProtDist 2.80->2.70A | strippedHets(<6A)=['L03(E0,metal=True): 1.94->2.03A'] | gtHets=[]
+  protenix 8hxh__1__1.A__1.B_1.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | RMSD 0.408->0.701 (d=+0.294) | lDDT 0.910->0.839 (d=-0.071) | ligShift=0.576A (max=1.414A) | minProtDist 2.89->2.93A | strippedHets(<6A)=['L03(E0,metal=True): 2.05->2.25A'] | gtHets=[]
+  protenix 8hyp__1__2.A__2.B_2.C      comp=8gwd__1__2.A__2.B_2.C  pcls=metal_cofactor   | RMSD 1.847->1.829 (d=-0.017) | lDDT 0.880->0.856 (d=-0.024) | ligShift=0.427A (max=0.771A) | minProtDist 2.90->2.95A | strippedHets(<6A)=['L01(C0,metal=True): 1.94->2.41A'] | gtHets=[]
+  protenix 8ix9__1__2.A__2.D_2.E_2.F  comp=8ix9__1__2.A__2.D_2.E_2.F pcls=organic_cofactor | RMSD 0.694->0.740 (d=+0.046) | lDDT 0.883->0.876 (d=-0.006) | ligShift=0.316A (max=0.822A) | minProtDist 2.37->2.47A | strippedHets(<6A)=['L02(D0,metal=False): 3.22->2.82A'] | gtHets=[]
+  protenix 8qel__1__1.B__1.C          comp=8qel__1__1.B__1.C      pcls=clean_organic    | RMSD 1.328->1.331 (d=+0.003) | lDDT 0.874->0.875 (d=+0.001) | ligShift=0.332A (max=0.582A) | minProtDist 2.73->2.76A | strippedHets(<6A)=[] | gtHets=[TPO(1.B)]
+
+=== 3. CHECK ALL 59 COFACTOR-POCKET POSES IN TEST_86_LOCKED: DISTANCES TO STRIPPED COFACTORS/METALS ===
+  Cofactor poses with stripped het within 5.0 A of ligand: 43/59
+  Min ligand-to-stripped-het dist < 2.0 A: untouched=15, pocket_aimnet2_tethered=5, classical_mm_pocket_tethered=1
+  pocket_aimnet2_tethered moved CLOSER (>0.05 A) into stripped het space: 9/43
+    protenix 8im2__1__1.E__1.S_1.T_1.U  metal_cofactor   | minHetDist: un=1.94A -> aim=1.24A (d=-0.70A), mm=1.43A
+    protenix 8ase__1__1.B__1.F_1.G      organic_cofactor | minHetDist: un=3.27A -> aim=2.84A (d=-0.43A), mm=2.58A
+    boltz2   8ix9__1__2.A__2.D_2.E_2.F  organic_cofactor | minHetDist: un=3.68A -> aim=3.41A (d=-0.27A), mm=3.45A
+    boltz2   7yh9__1__1.A__1.G_1.H_1.I  metal_cofactor   | minHetDist: un=2.02A -> aim=1.80A (d=-0.22A), mm=2.00A
+    protenix 8ix9__1__2.A__2.D_2.E_2.F  organic_cofactor | minHetDist: un=3.22A -> aim=3.04A (d=-0.17A), mm=2.82A
+    protenix 7yh9__1__1.A__1.G_1.H_1.I  metal_cofactor   | minHetDist: un=2.24A -> aim=2.09A (d=-0.15A), mm=2.40A
+    protenix 8e5i__1__1.A__1.B_1.E      organic_cofactor | minHetDist: un=3.12A -> aim=3.03A (d=-0.09A), mm=2.94A
+    protenix 8hx4__1__2.A__2.B_2.C_2.D  metal_cofactor   | minHetDist: un=2.06A -> aim=1.99A (d=-0.07A), mm=2.18A
+    boltz2   8im2__1__1.E__1.S_1.T_1.U  organic_cofactor | minHetDist: un=1.93A -> aim=1.88A (d=-0.05A), mm=2.09A
+    boltz2   8hx4__1__2.A__2.B_2.C_2.D  organic_cofactor | minHetDist: un=1.80A -> aim=1.76A (d=-0.04A), mm=2.14A
+    protenix 8sqg__1__1.A__1.C_1.D      organic_cofactor | minHetDist: un=3.52A -> aim=3.50A (d=-0.02A), mm=3.07A
+    protenix 7umo__1__1.A__1.G_1.I      organic_cofactor | minHetDist: un=4.37A -> aim=4.36A (d=-0.01A), mm=4.53A
+
+=== 4. INSPECT POCKET_CLASS DISCORDANCE MECHANISM (E.G. WHY SAME TARGET HAS DIFFERENT POCKET_CLASS BETWEEN MODELS) ===
+
+  Target: 8fwz__1__1.B__1.E | boltz2=clean_organic vs protenix=organic_cofactor
+    boltz2   sel=unique_isomorph      n_copies=1 matched=B | hets in CIF: ['B:LIG1(n=20,els=CNOP)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=C0,E0 | hets in CIF: ['C0:L01(n=20,els=CNOP)', 'D0:L02(n=5,els=OP)', 'E0:L03(n=20,els=CNOP)']
+
+  Target: 8fx1__1__1.A__1.C | boltz2=clean_organic vs protenix=homomultimer_clean
+    boltz2   sel=unique_isomorph      n_copies=1 matched=B | hets in CIF: ['B:LIG1(n=21,els=CNOP)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=C0,D0 | hets in CIF: ['C0:L01(n=21,els=CNOP)', 'D0:L02(n=21,els=CNOP)']
+
+  Target: 8fx2__1__1.B__1.D | boltz2=clean_organic vs protenix=homomultimer_clean
+    boltz2   sel=unique_isomorph      n_copies=1 matched=B | hets in CIF: ['B:LIG1(n=23,els=CNOP)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=C0,D0 | hets in CIF: ['C0:L01(n=23,els=CNOP)', 'D0:L02(n=23,els=CNOP)']
+
+  Target: 8fx3__1__1.B__1.D | boltz2=clean_organic vs protenix=homomultimer_clean
+    boltz2   sel=unique_isomorph      n_copies=1 matched=B | hets in CIF: ['B:LIG1(n=24,els=CNOP)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=C0,D0 | hets in CIF: ['C0:L01(n=24,els=CNOP)', 'D0:L02(n=24,els=CNOP)']
+
+  Target: 8gwd__1__2.A__2.B_2.C | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=unique_isomorph      n_copies=1 matched=B | hets in CIF: ['B:LIG1(n=32,els=CNO)', 'C:LIG2(n=1,els=C)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=32,els=CNO)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=32,els=CNO)']
+
+  Target: 8hx2__1__1.A__1.B_1.C | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=all_symmetric_copies n_copies=2 matched=D,F | hets in CIF: ['C:LIG1(n=1,els=C)', 'E:LIG1(n=1,els=C)', 'D:LIG2(n=33,els=CClNO)', 'F:LIG2(n=33,els=CClNO)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=33,els=CClNO)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=33,els=CClNO)']
+
+  Target: 8hx4__1__2.A__2.B_2.C_2.D | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=all_symmetric_copies n_copies=2 matched=D,G | hets in CIF: ['C:LIG1(n=1,els=C)', 'F:LIG1(n=1,els=C)', 'D:LIG2(n=32,els=CNO)', 'G:LIG2(n=32,els=CNO)', 'E:LIG3(n=8,els=CO)', 'H:LIG3(n=8,els=CO)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,G0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=32,els=CNO)', 'E0:L03(n=8,els=CO)', 'F0:L04(n=1,els=Co)', 'G0:L05(n=32,els=CNO)', 'H0:L06(n=8,els=CO)']
+
+  Target: 8hxh__1__1.A__1.B_1.C | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=all_symmetric_copies n_copies=2 matched=D,F | hets in CIF: ['C:LIG1(n=1,els=C)', 'E:LIG1(n=1,els=C)', 'D:LIG2(n=27,els=CNO)', 'F:LIG2(n=27,els=CNO)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=27,els=CNO)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=27,els=CNO)']
+
+  Target: 8hym__1__2.A__2.B_2.C | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=unique_isomorph      n_copies=1 matched=B | hets in CIF: ['B:LIG1(n=29,els=CNO)', 'C:LIG2(n=1,els=C)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=29,els=CNO)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=29,els=CNO)']
+
+  Target: 8hyp__1__2.A__2.B_2.C | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=unique_isomorph      n_copies=1 matched=B | hets in CIF: ['B:LIG1(n=32,els=CFNO)', 'C:LIG2(n=1,els=C)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=32,els=CFNO)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=32,els=CFNO)']
+
+  Target: 8hz7__1__1.A__1.B_1.C | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=all_symmetric_copies n_copies=2 matched=D,F | hets in CIF: ['C:LIG1(n=1,els=C)', 'E:LIG1(n=1,els=C)', 'D:LIG2(n=25,els=CNO)', 'F:LIG2(n=25,els=CNO)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=25,els=CNO)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=25,els=CNO)']
+
+  Target: 8i2u__1__1.A__1.B_1.C | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=all_symmetric_copies n_copies=2 matched=D,F | hets in CIF: ['C:LIG1(n=1,els=C)', 'E:LIG1(n=1,els=C)', 'D:LIG2(n=28,els=CClOSSi)', 'F:LIG2(n=28,els=CClOSSi)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=28,els=CClOSSi)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=28,els=CClOSSi)']
+
+  Target: 8im2__1__1.E__1.S_1.T_1.U | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=all_symmetric_copies n_copies=2 matched=D,G | hets in CIF: ['C:LIG1(n=1,els=C)', 'F:LIG1(n=1,els=C)', 'D:LIG2(n=23,els=CFNO)', 'G:LIG2(n=23,els=CFNO)', 'E:LIG3(n=8,els=CO)', 'H:LIG3(n=8,els=CO)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,G0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=23,els=CFNO)', 'E0:L03(n=8,els=CO)', 'F0:L04(n=1,els=Co)', 'G0:L05(n=23,els=CFNO)', 'H0:L06(n=8,els=CO)']
+
+  Target: 8im3__1__2.C__2.K_2.L | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=unique_isomorph      n_copies=1 matched=B | hets in CIF: ['B:LIG1(n=24,els=CNOS)', 'C:LIG2(n=1,els=C)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=24,els=CNOS)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=24,els=CNOS)']
+
+  Target: 8j3c__1__1.A__1.B_1.C | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=all_symmetric_copies n_copies=2 matched=D,F | hets in CIF: ['C:LIG1(n=1,els=C)', 'E:LIG1(n=1,els=C)', 'D:LIG2(n=28,els=CNO)', 'F:LIG2(n=28,els=CNO)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=28,els=CNO)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=28,els=CNO)']
+
+  Target: 8j8x__1__1.A__1.B_1.C | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=all_symmetric_copies n_copies=2 matched=D,F | hets in CIF: ['C:LIG1(n=1,els=C)', 'E:LIG1(n=1,els=C)', 'D:LIG2(n=25,els=CNO)', 'F:LIG2(n=25,els=CNO)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Co)', 'D0:L02(n=25,els=CNO)', 'E0:L03(n=1,els=Co)', 'F0:L04(n=25,els=CNO)']
+
+  Target: 8q0t__1__1.A__1.C | boltz2=clean_organic vs protenix=homomultimer_clean
+    boltz2   sel=unique_isomorph      n_copies=1 matched=B | hets in CIF: ['B:LIG1(n=30,els=CNO)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=C0,D0 | hets in CIF: ['C0:L01(n=30,els=CNO)', 'D0:L02(n=30,els=CNO)']
+
+  Target: 8wr2__1__1.A__1.E_1.F | boltz2=organic_cofactor vs protenix=metal_cofactor
+    boltz2   sel=all_symmetric_copies n_copies=2 matched=D,F | hets in CIF: ['C:LIG1(n=1,els=N)', 'E:LIG1(n=1,els=N)', 'D:LIG2(n=21,els=CO)', 'F:LIG2(n=21,els=CO)', 'G:LIG3(n=23,els=CO)']
+    protenix sel=all_symmetric_copies n_copies=2 matched=D0,F0 | hets in CIF: ['C0:L01(n=1,els=Na)', 'D0:L02(n=21,els=CO)', 'E0:L03(n=1,els=Na)', 'F0:L04(n=21,els=CO)', 'G0:L05(n=23,els=CO)']
+
+=== 5. ALSO CHECK WHY 8t1q FAILED IN DEV_310 & WHAT FAILED IN TEST_86_LOCKED ===
+  test_86_locked triggered (PB-fail) poses: 67
+  Breakdown of PB sub-check failures on 67 triggered poses:
+    pb_no_clashes             : 20 fails (of which correct==True: 4)
+    pb_bond_lengths           : 0 fails (of which correct==True: 0)
+    pb_bond_angles            : 0 fails (of which correct==True: 0)
+    pb_internal_energy        : 1 fails (of which correct==True: 1)
+    pb_chirality              : 40 fails (of which correct==True: 15)
+    pb_double_bond_stereo     : 3 fails (of which correct==True: 0)
+
+=== 6. CONTINUOUS METRIC EFFECT ON TRIGGERED POSES (TEST_86_LOCKED & DEV_310) ===
+  test_86_locked pocket_aimnet2_tethered      | Triggered&OK= 66: med dRMSD=+0.0169A (% worsened=60.6%), med dLDDT=-0.0120 (% worsened=74.2%) | Rescues= 9: med dRMSD=+0.0175A (% worsened=66.7%), med dLDDT=-0.0481 (% worsened=100.0%)
+  test_86_locked classical_mm_pocket_tethered | Triggered&OK= 66: med dRMSD=+0.0362A (% worsened=63.6%), med dLDDT=-0.0074 (% worsened=71.2%) | Rescues=10: med dRMSD=+0.0562A (% worsened=80.0%), med dLDDT=-0.0207 (% worsened=90.0%)
+  dev_310        pocket_aimnet2_tethered      | Triggered&OK=182: med dRMSD=+0.0219A (% worsened=61.5%), med dLDDT=-0.0117 (% worsened=77.5%) | Rescues=43: med dRMSD=+0.0386A (% worsened=72.1%), med dLDDT=-0.0189 (% worsened=86.0%)
+  dev_310        classical_mm_pocket_tethered | Triggered&OK=180: med dRMSD=+0.0121A (% worsened=57.8%), med dLDDT=-0.0058 (% worsened=67.2%) | Rescues=45: med dRMSD=+0.0111A (% worsened=55.6%), med dLDDT=-0.0049 (% worsened=64.4%)

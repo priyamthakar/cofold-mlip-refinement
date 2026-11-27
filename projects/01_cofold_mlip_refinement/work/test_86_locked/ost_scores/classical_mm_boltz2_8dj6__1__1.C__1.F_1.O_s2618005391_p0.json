@@ -1,0 +1,232 @@
+{
+    "model_ligands": [
+        "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm/boltz2/8dj6__1__1.C__1.F_1.O/seed-2618005391_sample-0_ligand_copy0.sdf",
+        "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm/boltz2/8dj6__1__1.C__1.F_1.O/seed-2618005391_sample-0_ligand_copy1.sdf"
+    ],
+    "reference_ligands": [
+        "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8dj6__1__1.C__1.F_1.O/ligand_files/1.F.sdf"
+    ],
+    "lddt_pli": {
+        "assigned_scores": [
+            {
+                "score": 0.22402597963809967,
+                "coverage": 1.0,
+                "lddt_pli_n_contacts": 1155,
+                "model_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm/boltz2/8dj6__1__1.C__1.F_1.O/seed-2618005391_sample-0_ligand_copy0.sdf",
+                "reference_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8dj6__1__1.C__1.F_1.O/ligand_files/1.F.sdf"
+            }
+        ],
+        "model_ligand_unassigned_reason": {
+            "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm/boltz2/8dj6__1__1.C__1.F_1.O/seed-2618005391_sample-0_ligand_copy1.sdf": [
+                "stoichiometry",
+                "Ligand was already assigned to an other model ligand (different stoichiometry)"
+            ]
+        },
+        "reference_ligand_unassigned_reason": {}
+    },
+    "rmsd": {
+        "assigned_scores": [
+            {
+                "score": 10.39248275756836,
+                "coverage": 1.0,
+                "lddt_lp": 0.903267111593978,
+                "bb_rmsd": 0.25055795907974243,
+                "model_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm/boltz2/8dj6__1__1.C__1.F_1.O/seed-2618005391_sample-0_ligand_copy0.sdf",
+                "reference_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8dj6__1__1.C__1.F_1.O/ligand_files/1.F.sdf",
+                "chain_mapping": {
+                    "1.C": "A"
+                },
+                "bs_ref_res": [
+                    "1.C.162.",
+                    "1.C.179.",
+                    "1.C.181.",
+                    "1.C.182.",
+                    "1.C.183.",
+                    "1.C.184.",
+                    "1.C.257.",
+                    "1.C.262.",
+                    "1.C.334.",
+                    "1.C.337.",
+                    "1.C.358.",
+                    "1.C.360.",
+                    "1.C.391.",
+                    "1.C.392.",
+                    "1.C.393.",
+                    "1.C.394."
+                ],
+                "bs_ref_res_mapped": [
+                    "1.C.162.",
+                    "1.C.179.",
+                    "1.C.181.",
+                    "1.C.182.",
+                    "1.C.183.",
+                    "1.C.184.",
+                    "1.C.257.",
+                    "1.C.262.",
+                    "1.C.334.",
+                    "1.C.337.",
+                    "1.C.358.",
+                    "1.C.360.",
+                    "1.C.391.",
+                    "1.C.392.",
+                    "1.C.393.",
+                    "1.C.394."
+                ],
+                "bs_mdl_res_mapped": [
+                    "A.162.",
+                    "A.179.",
+                    "A.181.",
+                    "A.182.",
+                    "A.183.",
+                    "A.184.",
+                    "A.257.",
+                    "A.262.",
+                    "A.334.",
+                    "A.337.",
+                    "A.358.",
+                    "A.360.",
+                    "A.391.",
+                    "A.392.",
+                    "A.393.",
+                    "A.394."
+                ],
+                "inconsistent_residues": [],
+                "transform": [
+                    [
+                        0.2696760296821594,
+                        -0.6358131766319275,
+                        -0.7231991291046143,
+                        208.27471923828125
+                    ],
+                    [
+                        -0.9629472494125366,
+                        -0.1802080273628235,
+                        -0.20064356923103333,
+                        -20.76889419555664
+                    ],
+                    [
+                        -0.002754509449005127,
+                        0.7505111694335938,
+                        -0.6608520746231079,
+                        134.85989379882812
+                    ],
+                    [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ]
+                ]
+            }
+        ],
+        "model_ligand_unassigned_reason": {
+            "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm/boltz2/8dj6__1__1.C__1.F_1.O/seed-2618005391_sample-0_ligand_copy1.sdf": [
+                "stoichiometry",
+                "Ligand was already assigned to an other model ligand (different stoichiometry)"
+            ]
+        },
+        "reference_ligand_unassigned_reason": {}
+    },
+    "chem_groups": [
+        [
+            "1.C"
+        ]
+    ],
+    "chem_mapping": [
+        [
+            "A",
+            "B"
+        ]
+    ],
+    "mdl_chains_without_chem_mapping": [],
+    "model_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "reference_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "arguments": {
+        "model": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm/boltz2/8dj6__1__1.C__1.F_1.O/seed-2618005391_sample-0_receptor.pdb",
+        "model_ligands": [
+            "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm/boltz2/8dj6__1__1.C__1.F_1.O/seed-2618005391_sample-0_ligand_copy0.sdf",
+            "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm/boltz2/8dj6__1__1.C__1.F_1.O/seed-2618005391_sample-0_ligand_copy1.sdf"
+        ],
+        "reference": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8dj6__1__1.C__1.F_1.O/receptor.cif",
+        "reference_ligands": [
+            "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8dj6__1__1.C__1.F_1.O/ligand_files/1.F.sdf"
+        ],
+        "output": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ost_scores/classical_mm_boltz2_8dj6__1__1.C__1.F_1.O_s2618005391_p0.json",
+        "model_format": null,
+        "reference_format": null,
+        "output_format": "json",
+        "output_by_model_ligand": false,
+        "csv_extra_header": null,
+        "csv_extra_data": null,
+        "model_biounit": null,
+        "reference_biounit": null,
+        "fault_tolerant": false,
+        "residue_number_alignment": false,
+        "substructure_match": false,
+        "coverage_delta": 0.2,
+        "verbosity": 2,
+        "full_results": false,
+        "lddt_pli": true,
+        "lddt_pli_radius": 6.0,
+        "lddt_pli_add_mdl_contacts": true,
+        "rmsd": true,
+        "radius": 4.0,
+        "lddt_lp_radius": 15.0,
+        "full_bs_search": false,
+        "max_symmetries": 10000.0,
+        "min_pep_length": 6,
+        "min_nuc_length": 4,
+        "chem_group_seqid_thresh": 95.0,
+        "chem_map_seqid_thresh": 70.0,
+        "seqres": null,
+        "trg_seqres_mapping": null
+    },
+    "log": [
+        {
+            "message": "Loading data",
+            "level": "Script"
+        },
+        {
+            "message": "Computing LDDT-PLI scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 2 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        },
+        {
+            "message": "Computing BiSyRMSD scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 2 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        }
+    ],
+    "ost_version": "2.12.0",
+    "status": "SUCCESS"
+}

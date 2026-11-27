@@ -1,0 +1,7 @@
+split,model,n_targets,n_targets_full_5_samples,top1_raw_acc_pct,best5_oracle_raw_acc_pct,oracle_headroom_pp,rnp_archive_per_target_pb_n,rnp_archive_per_target_pb_redock_pct,rnp_archive_per_target_pb_dock_pct
+development,boltz2,310,310,57.1,64.19,7.1,0,,
+test,boltz2,86,86,56.98,66.28,9.3,0,,
+development,protenix,310,310,52.26,60.65,8.39,310,71.94,80.65
+test,protenix,86,86,51.16,58.14,6.98,86,62.79,72.09
+development,boltz1x,301,281,53.16,58.14,4.98,301,92.69,96.01
+test,boltz1x,84,75,48.81,58.33,9.52,84,84.52,85.71

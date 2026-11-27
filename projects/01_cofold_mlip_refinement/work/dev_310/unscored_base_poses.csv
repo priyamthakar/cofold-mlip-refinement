@@ -1,0 +1,3 @@
+model,target,ligand_instance_chain,seed,sample,component,pocket_class,ccd_code,status,ost_status,pb_status
+boltz2,8t1q__1__1.A__1.B_1.F_1.G,1.B,2592205298,0,7fw3__1__1.A__1.B,metal_cofactor,,prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed,skipped_refine_failed,skipped_refine_failed
+protenix,8t1q__1__1.A__1.B_1.F_1.G,1.B,1133263030,0,7fw3__1__1.A__1.B,metal_cofactor,,prep_failed:RuntimeError:Both OpenFF NAGL and AmberTools AM1-BCC charge assignment failed,skipped_refine_failed,skipped_refine_failed

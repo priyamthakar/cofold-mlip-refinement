@@ -1,0 +1,182 @@
+=== CHECK C: FREEZE & HASH INTEGRITY ===
+config_sha256 stored:     21db0cf5ed172e207aeb07ff454dbef2b099f81d8f8e7d3ca879a617655d392b
+config_sha256 recomputed: 21db0cf5ed172e207aeb07ff454dbef2b099f81d8f8e7d3ca879a617655d392b | MATCH=True
+  src/extract_runs_n_poses.py     : match=True | exp=18b142729779 obs=18b142729779
+  src/refine_poses.py             : match=True | exp=9ba4a08d432a obs=9ba4a08d432a
+  src/score_poses.py              : match=True | exp=7d890b425d47 obs=7d890b425d47
+  src/analyze_pilot.py            : match=True | exp=213d2e8003ac obs=213d2e8003ac
+  src/gate_and_figures.py         : match=True | exp=5203b15ceb79 obs=5203b15ceb79
+  src/preflight_chemistry.py      : match=True | exp=c2c191108f2d obs=c2c191108f2d
+  src/verify_dev310_readiness.py  : match=True | exp=f76b0474897a obs=f76b0474897a
+  split.csv                       : match=True
+  dev_310/scored_results.csv      : match=True
+  dev_310/untouched_parity.csv    : match=True
+  dev_310 refinement_log.jsonl: total_lines=4383, unique_keys=4340, code_sha256={'9ba4a08d432a653e'}, platforms={'CUDA'}
+  test_86_locked refinement_log.jsonl: total_lines=3612, unique_keys=1204, code_sha256={'9ba4a08d432a653e'}, platforms={'CUDA'}
+
+Loaded test_86_locked: 1204 rows, 86 targets, 52 components
+Loaded dev_310:        4340 rows, 310 targets, 34 components
+
+=== CHECK A: TEST_86_LOCKED HEADLINE & ALL-ARM PB-GATE COUNTERFACTUALS ===
+
+--- TEST_86_LOCKED | COHORT = all ---
+  UNCOND untouched                      | N=172 fail=0 | Joint=38.95% (+0/-0, net=+0) | Acc=54.07% (+0/-0) | PB= 61.0%
+  UNCOND classical_mm                   | N=172 fail=5 | Joint=32.56% (+6/-17, net=-11) | Acc=38.37% (+1/-28) | PB= 73.3%
+  UNCOND classical_mm_pocket            | N=172 fail=3 | Joint=34.88% (+5/-12, net=-7) | Acc=44.19% (+2/-19) | PB= 73.3%
+  UNCOND classical_mm_pocket_tethered   | N=172 fail=2 | Joint=43.60% (+10/-2, net=+8) | Acc=52.33% (+0/-3) | PB= 73.8%
+  UNCOND mlmm_aimnet2_pocket            | N=172 fail=3 | Joint=33.72% (+6/-15, net=-9) | Acc=44.77% (+2/-18) | PB= 69.2%
+  UNCOND pocket_aimnet2                 | N=172 fail=3 | Joint=37.21% (+6/-9, net=-3) | Acc=46.51% (+1/-14) | PB= 70.9%
+  UNCOND pocket_aimnet2_tethered        | N=172 fail=2 | Joint=42.44% (+9/-3, net=+6) | Acc=51.16% (+0/-5) | PB= 72.7%
+  --- PB-FAIL GATE (strain=999, trigger_on_pb_fail=True, ITT fallback=True) ---
+  GATED  classical_mm                   | N=172 trig=67 fail=2 | Joint: 38.95% -> 41.86% (+5/-0, p=0.0625) | PW=+2.91% [+0.60%, +5.36%] | EqC=+2.36% [+0.19%, +5.29%] | Comp(+/-)=4/0 sign_p=0.1250 wilc_p=0.1250 | RawAcc: +0/-11 (54.07%->47.67%)
+  GATED  classical_mm_pocket            | N=172 trig=67 fail=2 | Joint: 38.95% -> 41.86% (+5/-0, p=0.0625) | PW=+2.91% [+0.65%, +5.38%] | EqC=+3.22% [+0.34%, +6.83%] | Comp(+/-)=5/0 sign_p=0.0625 wilc_p=0.0625 | RawAcc: +2/-7 (54.07%->51.16%)
+  GATED  classical_mm_pocket_tethered   | N=172 trig=67 fail=1 | Joint: 38.95% -> 44.77% (+10/-0, p=0.0020) | PW=+5.81% [+0.75%, +11.11%] | EqC=+4.57% [+0.72%, +9.86%] | Comp(+/-)=5/0 sign_p=0.0625 wilc_p=0.0625 | RawAcc: +0/-1 (54.07%->53.49%)
+  GATED  mlmm_aimnet2_pocket            | N=172 trig=67 fail=2 | Joint: 38.95% -> 42.44% (+6/-0, p=0.0312) | PW=+3.49% [+0.68%, +6.19%] | EqC=+3.32% [+0.43%, +6.92%] | Comp(+/-)=5/0 sign_p=0.0625 wilc_p=0.0625 | RawAcc: +2/-4 (54.07%->52.91%)
+  GATED  pocket_aimnet2                 | N=172 trig=67 fail=2 | Joint: 38.95% -> 42.44% (+6/-0, p=0.0312) | PW=+3.49% [+0.68%, +6.19%] | EqC=+3.32% [+0.43%, +6.92%] | Comp(+/-)=5/0 sign_p=0.0625 wilc_p=0.0625 | RawAcc: +1/-5 (54.07%->51.74%)
+  GATED  pocket_aimnet2_tethered        | N=172 trig=67 fail=1 | Joint: 38.95% -> 44.19% (+9/-0, p=0.0039) | PW=+5.23% [+0.60%, +11.26%] | EqC=+2.74% [+0.24%, +5.87%] | Comp(+/-)=4/0 sign_p=0.1250 wilc_p=0.1250 | RawAcc: +0/-2 (54.07%->52.91%)
+  GATED-PP pocket_aimnet2_tethered       | N_eval=171/172 fail=1 | Joint=44.44% (+9/-0) EqC=0.02740
+
+--- TEST_86_LOCKED | COHORT = clean_pockets ---
+  UNCOND untouched                      | N=113 fail=0 | Joint=44.25% (+0/-0, net=+0) | Acc=55.75% (+0/-0) | PB= 65.5%
+  UNCOND classical_mm                   | N=113 fail=2 | Joint=40.71% (+4/-8, net=-4) | Acc=46.90% (+1/-11) | PB= 73.5%
+  UNCOND classical_mm_pocket            | N=113 fail=0 | Joint=42.48% (+3/-5, net=-2) | Acc=51.33% (+1/-6) | PB= 73.5%
+  UNCOND classical_mm_pocket_tethered   | N=113 fail=0 | Joint=46.02% (+3/-1, net=+2) | Acc=54.87% (+0/-1) | PB= 73.5%
+  UNCOND mlmm_aimnet2_pocket            | N=113 fail=0 | Joint=40.71% (+3/-7, net=-4) | Acc=49.56% (+1/-8) | PB= 72.6%
+  UNCOND pocket_aimnet2                 | N=113 fail=3 | Joint=42.48% (+3/-5, net=-2) | Acc=50.44% (+0/-6) | PB= 73.5%
+  UNCOND pocket_aimnet2_tethered        | N=113 fail=2 | Joint=45.13% (+3/-2, net=+1) | Acc=53.98% (+0/-2) | PB= 73.5%
+  --- PB-FAIL GATE (strain=999, trigger_on_pb_fail=True, ITT fallback=True) ---
+  GATED  classical_mm                   | N=113 trig=39 fail=1 | Joint: 44.25% -> 46.90% (+3/-0, p=0.2500) | PW=+2.65% [+0.00%, +5.97%] | EqC=+3.12% [+0.00%, +7.64%] | Comp(+/-)=3/0 sign_p=0.2500 wilc_p=0.2500 | RawAcc: +0/-3 (55.75%->53.10%)
+  GATED  classical_mm_pocket            | N=113 trig=39 fail=0 | Joint: 44.25% -> 46.90% (+3/-0, p=0.2500) | PW=+2.65% [+0.00%, +5.97%] | EqC=+3.12% [+0.00%, +7.64%] | Comp(+/-)=3/0 sign_p=0.2500 wilc_p=0.2500 | RawAcc: +1/-1 (55.75%->55.75%)
+  GATED  classical_mm_pocket_tethered   | N=113 trig=39 fail=0 | Joint: 44.25% -> 46.90% (+3/-0, p=0.2500) | PW=+2.65% [+0.00%, +5.97%] | EqC=+3.12% [+0.00%, +7.64%] | Comp(+/-)=3/0 sign_p=0.2500 wilc_p=0.2500 | RawAcc: +0/-0 (55.75%->55.75%)
+  GATED  mlmm_aimnet2_pocket            | N=113 trig=39 fail=0 | Joint: 44.25% -> 46.90% (+3/-0, p=0.2500) | PW=+2.65% [+0.00%, +5.97%] | EqC=+3.12% [+0.00%, +7.64%] | Comp(+/-)=3/0 sign_p=0.2500 wilc_p=0.2500 | RawAcc: +1/-1 (55.75%->55.75%)
+  GATED  pocket_aimnet2                 | N=113 trig=39 fail=2 | Joint: 44.25% -> 46.90% (+3/-0, p=0.2500) | PW=+2.65% [+0.00%, +5.97%] | EqC=+3.12% [+0.00%, +7.64%] | Comp(+/-)=3/0 sign_p=0.2500 wilc_p=0.2500 | RawAcc: +0/-1 (55.75%->54.87%)
+  GATED  pocket_aimnet2_tethered        | N=113 trig=39 fail=1 | Joint: 44.25% -> 46.90% (+3/-0, p=0.2500) | PW=+2.65% [+0.00%, +5.97%] | EqC=+3.12% [+0.00%, +7.64%] | Comp(+/-)=3/0 sign_p=0.2500 wilc_p=0.2500 | RawAcc: +0/-0 (55.75%->55.75%)
+  GATED-PP pocket_aimnet2_tethered       | N_eval=112/113 fail=1 | Joint=47.32% (+3/-0) EqC=0.03125
+
+--- TEST_86_LOCKED | COHORT = special_pockets ---
+  UNCOND untouched                      | N= 59 fail=0 | Joint=28.81% (+0/-0, net=+0) | Acc=50.85% (+0/-0) | PB= 52.5%
+  UNCOND classical_mm                   | N= 59 fail=3 | Joint=16.95% (+2/-9, net=-7) | Acc=22.03% (+0/-17) | PB= 72.9%
+  UNCOND classical_mm_pocket            | N= 59 fail=3 | Joint=20.34% (+2/-7, net=-5) | Acc=30.51% (+1/-13) | PB= 72.9%
+  UNCOND classical_mm_pocket_tethered   | N= 59 fail=2 | Joint=38.98% (+7/-1, net=+6) | Acc=47.46% (+0/-2) | PB= 74.6%
+  UNCOND mlmm_aimnet2_pocket            | N= 59 fail=3 | Joint=20.34% (+3/-8, net=-5) | Acc=35.59% (+1/-10) | PB= 62.7%
+  UNCOND pocket_aimnet2                 | N= 59 fail=0 | Joint=27.12% (+3/-4, net=-1) | Acc=38.98% (+1/-8) | PB= 66.1%
+  UNCOND pocket_aimnet2_tethered        | N= 59 fail=0 | Joint=37.29% (+6/-1, net=+5) | Acc=45.76% (+0/-3) | PB= 71.2%
+  --- PB-FAIL GATE (strain=999, trigger_on_pb_fail=True, ITT fallback=True) ---
+  GATED  classical_mm                   | N= 59 trig=28 fail=1 | Joint: 28.81% -> 32.20% (+2/-0, p=0.5000) | PW=+3.39% [+0.00%, +6.52%] | EqC=+0.53% [+0.00%, +1.58%] | Comp(+/-)=1/0 sign_p=1.0000 wilc_p=1.0000 | RawAcc: +0/-8 (50.85%->37.29%)
+  GATED  classical_mm_pocket            | N= 59 trig=28 fail=2 | Joint: 28.81% -> 32.20% (+2/-0, p=0.5000) | PW=+3.39% [+0.00%, +7.50%] | EqC=+2.89% [+0.00%, +8.42%] | Comp(+/-)=2/0 sign_p=0.5000 wilc_p=0.5000 | RawAcc: +1/-6 (50.85%->42.37%)
+  GATED  classical_mm_pocket_tethered   | N= 59 trig=28 fail=1 | Joint: 28.81% -> 40.68% (+7/-0, p=0.0156) | PW=+11.86% [+0.00%, +20.51%] | EqC=+6.58% [+0.00%, +18.42%] | Comp(+/-)=2/0 sign_p=0.5000 wilc_p=0.5000 | RawAcc: +0/-1 (50.85%->49.15%)
+  GATED  mlmm_aimnet2_pocket            | N= 59 trig=28 fail=2 | Joint: 28.81% -> 33.90% (+3/-0, p=0.2500) | PW=+5.08% [+0.00%, +9.09%] | EqC=+3.16% [+0.00%, +8.95%] | Comp(+/-)=2/0 sign_p=0.5000 wilc_p=0.5000 | RawAcc: +1/-3 (50.85%->47.46%)
+  GATED  pocket_aimnet2                 | N= 59 trig=28 fail=0 | Joint: 28.81% -> 33.90% (+3/-0, p=0.2500) | PW=+5.08% [+0.00%, +9.09%] | EqC=+3.16% [+0.00%, +8.95%] | Comp(+/-)=2/0 sign_p=0.5000 wilc_p=0.5000 | RawAcc: +1/-4 (50.85%->45.76%)
+  GATED  pocket_aimnet2_tethered        | N= 59 trig=28 fail=0 | Joint: 28.81% -> 38.98% (+6/-0, p=0.0312) | PW=+10.17% [+0.00%, +19.57%] | EqC=+1.58% [+0.00%, +4.74%] | Comp(+/-)=1/0 sign_p=1.0000 wilc_p=1.0000 | RawAcc: +0/-2 (50.85%->47.46%)
+  GATED-PP pocket_aimnet2_tethered       | N_eval=59/59 fail=0 | Joint=38.98% (+6/-0) EqC=0.01579
+
+--- TEST_86_LOCKED FROZEN GATE BY MODEL ---
+  boltz2   pocket_aimnet2_tethered      all            : 43.02% -> 46.51% (+3/-0, EqC=+2.60%, RawAcc=+0/-1)
+  boltz2   pocket_aimnet2_tethered      clean_pockets  : 45.61% -> 49.12% (+2/-0, EqC=+3.47%, RawAcc=+0/-0)
+  boltz2   pocket_aimnet2_tethered      special_pockets: 37.93% -> 41.38% (+1/-0, EqC=+0.56%, RawAcc=+0/-1)
+  boltz2   classical_mm_pocket_tethered all            : 43.02% -> 47.67% (+4/-0, EqC=+4.52%, RawAcc=+0/-0)
+  boltz2   classical_mm_pocket_tethered clean_pockets  : 45.61% -> 49.12% (+2/-0, EqC=+3.47%, RawAcc=+0/-0)
+  boltz2   classical_mm_pocket_tethered special_pockets: 37.93% -> 44.83% (+2/-0, EqC=+6.11%, RawAcc=+0/-0)
+  protenix pocket_aimnet2_tethered      all            : 34.88% -> 41.86% (+6/-0, EqC=+2.88%, RawAcc=+0/-1)
+  protenix pocket_aimnet2_tethered      clean_pockets  : 42.86% -> 44.64% (+1/-0, EqC=+2.78%, RawAcc=+0/-0)
+  protenix pocket_aimnet2_tethered      special_pockets: 20.00% -> 36.67% (+5/-0, EqC=+2.63%, RawAcc=+0/-1)
+  protenix classical_mm_pocket_tethered all            : 34.88% -> 41.86% (+6/-0, EqC=+4.62%, RawAcc=+0/-1)
+  protenix classical_mm_pocket_tethered clean_pockets  : 42.86% -> 44.64% (+1/-0, EqC=+2.78%, RawAcc=+0/-0)
+  protenix classical_mm_pocket_tethered special_pockets: 20.00% -> 36.67% (+5/-0, EqC=+7.37%, RawAcc=+0/-1)
+
+=== DEV_310 PB-GATE COMPARISON (ITT & PP) ===
+
+--- DEV_310 | COHORT = clean_pockets ---
+  PP  pocket_aimnet2_tethered      | N=408/408 trig=129 fail=0 | Joint=37.01%->44.12% (+29/-0) | EqC=0.07094 [0.0278,0.1234] | RawAcc=+1/-8 (53.68%->51.96%)
+  PP  classical_mm_pocket_tethered | N=406/408 trig=129 fail=2 | Joint=37.19%->44.83% (+31/-0) | EqC=0.06924 [0.0284,0.1204] | RawAcc=+0/-4 (53.69%->52.71%)
+  PP  classical_mm_pocket          | N=405/408 trig=129 fail=3 | Joint=37.28%->44.20% (+28/-0) | EqC=0.04688 [0.0154,0.0833] | RawAcc=+0/-11 (53.83%->51.11%)
+  PP  mlmm_aimnet2_pocket          | N=404/408 trig=129 fail=4 | Joint=37.38%->44.55% (+29/-0) | EqC=0.05059 [0.0191,0.0864] | RawAcc=+0/-5 (53.96%->52.72%)
+  PP  pocket_aimnet2               | N=408/408 trig=129 fail=0 | Joint=37.01%->43.14% (+25/-0) | EqC=0.04905 [0.0148,0.0861] | RawAcc=+0/-14 (53.68%->50.25%)
+  ITT pocket_aimnet2_tethered      | N=408/408 trig=129 fail=0 | Joint=37.01%->44.12% (+29/-0) | EqC=0.07094 [0.0278,0.1234] | RawAcc=+1/-8 (53.68%->51.96%)
+  ITT classical_mm_pocket_tethered | N=408/408 trig=129 fail=2 | Joint=37.01%->44.61% (+31/-0) | EqC=0.06923 [0.0284,0.1204] | RawAcc=+0/-4 (53.68%->52.70%)
+  ITT classical_mm_pocket          | N=408/408 trig=129 fail=3 | Joint=37.01%->43.87% (+28/-0) | EqC=0.04687 [0.0154,0.0833] | RawAcc=+0/-11 (53.68%->50.98%)
+  ITT mlmm_aimnet2_pocket          | N=408/408 trig=129 fail=4 | Joint=37.01%->44.12% (+29/-0) | EqC=0.05057 [0.0191,0.0864] | RawAcc=+0/-5 (53.68%->52.45%)
+  ITT pocket_aimnet2               | N=408/408 trig=129 fail=0 | Joint=37.01%->43.14% (+25/-0) | EqC=0.04905 [0.0148,0.0861] | RawAcc=+0/-14 (53.68%->50.25%)
+
+--- DEV_310 | COHORT = special_pockets ---
+  PP  pocket_aimnet2_tethered      | N=210/210 trig= 53 fail=0 | Joint=46.67%->53.33% (+14/-0) | EqC=0.13970 [0.0294,0.2898] | RawAcc=+2/-2 (57.14%->57.14%)
+  PP  classical_mm_pocket_tethered | N=210/210 trig= 53 fail=0 | Joint=46.67%->53.33% (+14/-0) | EqC=0.13970 [0.0294,0.2898] | RawAcc=+2/-3 (57.14%->56.67%)
+  PP  classical_mm_pocket          | N=209/210 trig= 53 fail=1 | Joint=46.89%->51.20% (+9/-0) | EqC=0.10674 [0.0051,0.2526] | RawAcc=+1/-8 (56.94%->53.59%)
+  PP  mlmm_aimnet2_pocket          | N=207/210 trig= 53 fail=3 | Joint=47.34%->52.17% (+10/-0) | EqC=0.10720 [0.0061,0.2530] | RawAcc=+1/-8 (57.49%->54.11%)
+  PP  pocket_aimnet2               | N=210/210 trig= 53 fail=0 | Joint=46.67%->53.33% (+14/-0) | EqC=0.13970 [0.0294,0.2898] | RawAcc=+2/-3 (57.14%->56.67%)
+  ITT pocket_aimnet2_tethered      | N=210/210 trig= 53 fail=0 | Joint=46.67%->53.33% (+14/-0) | EqC=0.13970 [0.0294,0.2898] | RawAcc=+2/-2 (57.14%->57.14%)
+  ITT classical_mm_pocket_tethered | N=210/210 trig= 53 fail=0 | Joint=46.67%->53.33% (+14/-0) | EqC=0.13970 [0.0294,0.2898] | RawAcc=+2/-3 (57.14%->56.67%)
+  ITT classical_mm_pocket          | N=210/210 trig= 53 fail=1 | Joint=46.67%->50.95% (+9/-0) | EqC=0.10674 [0.0051,0.2526] | RawAcc=+1/-8 (57.14%->53.81%)
+  ITT mlmm_aimnet2_pocket          | N=210/210 trig= 53 fail=3 | Joint=46.67%->51.43% (+10/-0) | EqC=0.10716 [0.0060,0.2530] | RawAcc=+1/-8 (57.14%->53.81%)
+  ITT pocket_aimnet2               | N=210/210 trig= 53 fail=0 | Joint=46.67%->53.33% (+14/-0) | EqC=0.13970 [0.0294,0.2898] | RawAcc=+2/-3 (57.14%->56.67%)
+
+--- DEV_310 | COHORT = all ---
+  PP  pocket_aimnet2_tethered      | N=618/618 trig=182 fail=0 | Joint=40.29%->47.25% (+43/-0) | EqC=0.08499 [0.0380,0.1371] | RawAcc=+3/-10 (54.85%->53.72%)
+  PP  classical_mm_pocket_tethered | N=616/618 trig=182 fail=2 | Joint=40.42%->47.73% (+45/-0) | EqC=0.08495 [0.0379,0.1376] | RawAcc=+2/-7 (54.87%->54.06%)
+  PP  classical_mm_pocket          | N=614/618 trig=182 fail=4 | Joint=40.55%->46.58% (+37/-0) | EqC=0.06313 [0.0238,0.1094] | RawAcc=+1/-19 (54.89%->51.95%)
+  PP  mlmm_aimnet2_pocket          | N=611/618 trig=182 fail=7 | Joint=40.75%->47.14% (+39/-0) | EqC=0.06506 [0.0252,0.1115] | RawAcc=+1/-13 (55.16%->53.19%)
+  PP  pocket_aimnet2               | N=618/618 trig=182 fail=0 | Joint=40.29%->46.60% (+39/-0) | EqC=0.06769 [0.0275,0.1146] | RawAcc=+2/-17 (54.85%->52.43%)
+  ITT pocket_aimnet2_tethered      | N=618/618 trig=182 fail=0 | Joint=40.29%->47.25% (+43/-0) | EqC=0.08499 [0.0380,0.1371] | RawAcc=+3/-10 (54.85%->53.72%)
+  ITT classical_mm_pocket_tethered | N=618/618 trig=182 fail=2 | Joint=40.29%->47.57% (+45/-0) | EqC=0.08494 [0.0379,0.1376] | RawAcc=+2/-7 (54.85%->54.05%)
+  ITT classical_mm_pocket          | N=618/618 trig=182 fail=4 | Joint=40.29%->46.28% (+37/-0) | EqC=0.06313 [0.0238,0.1094] | RawAcc=+1/-19 (54.85%->51.94%)
+  ITT mlmm_aimnet2_pocket          | N=618/618 trig=182 fail=7 | Joint=40.29%->46.60% (+39/-0) | EqC=0.06504 [0.0252,0.1115] | RawAcc=+1/-13 (54.85%->52.91%)
+  ITT pocket_aimnet2               | N=618/618 trig=182 fail=0 | Joint=40.29%->46.60% (+39/-0) | EqC=0.06769 [0.0275,0.1146] | RawAcc=+2/-17 (54.85%->52.43%)
+
+=== EVERY RESCUE & REGRESSION ON TEST_86_LOCKED (GATED & UNCOND) ===
+
+--- GATED pocket_aimnet2_tethered: 9 Joint Rescues ---
+   model                target             component     pocket_class ccd_code  formal_charge metal_elements  rmsd_base  rmsd_ref  lddt_pli_base  lddt_pli_ref correct_base correct_ref pb_no_clashes_base pb_bond_lengths_base pb_bond_angles_base pb_internal_energy_base pb_chirality_base pb_double_bond_stereo_base  pb_pass_count_base  pb_total_checks_base  pb_pass_count_ref  pocket_fident  morgan_tanimoto release_date
+  boltz2 8hx2__1__1.A__1.B_1.C 8gwd__1__2.A__2.B_2.C organic_cofactor      NQC             -1            NaN   0.361334  0.510651       0.948643      0.904262         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0           97.0        44.303797   2023-12-20
+  boltz2     8br5__1__1.A__1.E     8atb__1__1.A__1.C    clean_organic      R73              0            NaN   0.334784  0.316893       0.966279      0.960938         True        True               True                 True                True                   False              True                       True                26.0                  27.0               27.0          100.0        23.000000   2024-01-31
+  boltz2     8wjy__1__1.A__1.B     8wjy__1__1.A__1.B    clean_organic      W9X             -1            NaN   1.146847  1.164298       0.898077      0.882653         True        True              False                 True                True                    True              True                       True                26.0                  27.0               27.0           43.0        14.655172   2023-11-22
+protenix 8i2u__1__1.A__1.B_1.C 8gwd__1__2.A__2.B_2.C   metal_cofactor      T5I             -1             CO   1.068536  1.108345       0.872618      0.822877         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0           96.0        29.850746   2023-12-20
+protenix 8j3c__1__1.A__1.B_1.C 8gwd__1__2.A__2.B_2.C   metal_cofactor      SZO             -1             CO   0.559426  0.550481       0.953147      0.897696         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0          100.0        29.487179   2024-04-17
+protenix 8hym__1__2.A__2.B_2.C 8gwd__1__2.A__2.B_2.C   metal_cofactor      T8H             -1             CO   0.515186  0.522353       0.962355      0.907014         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0          100.0        66.101695   2023-12-20
+protenix 8hxh__1__1.A__1.B_1.C 8gwd__1__2.A__2.B_2.C   metal_cofactor      NV0             -1             CO   0.407641  0.512240       0.910151      0.856997         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0           96.0        72.413793   2023-12-20
+protenix 8hyp__1__2.A__2.B_2.C 8gwd__1__2.A__2.B_2.C   metal_cofactor      T8U             -1             CO   1.846579  1.835552       0.880099      0.832031         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0          100.0        65.625000   2023-12-20
+protenix     8qel__1__1.B__1.C     8qel__1__1.B__1.C    clean_organic      UH3              0            NaN   1.328476  1.359407       0.874000      0.871815         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0           50.0        39.344262   2023-09-13
+
+--- GATED pocket_aimnet2_tethered: 2 Raw Acc Regressions ---
+   model                    target                 component     pocket_class ccd_code  formal_charge metal_elements  rmsd_base  rmsd_ref  lddt_pli_base  lddt_pli_ref correct_base correct_ref pb_no_clashes_base pb_bond_lengths_base pb_bond_angles_base pb_internal_energy_base pb_chirality_base pb_double_bond_stereo_base  pb_pass_count_base  pb_total_checks_base  pb_pass_count_ref  pocket_fident  morgan_tanimoto release_date
+  boltz2 8ix9__1__2.A__2.D_2.E_2.F 8ix9__1__2.A__2.D_2.E_2.F organic_cofactor      NDP             -4            NaN   1.577081  1.592703       0.813425      0.794821         True       False              False                 True                True                    True              True                       True                25.0                  27.0               27.0           46.0        58.163265   2024-04-03
+protenix 8hx4__1__2.A__2.B_2.C_2.D     8gwd__1__2.A__2.B_2.C   metal_cofactor      NQX              0             CO   1.377347  1.371402       0.837626      0.781851         True       False               True                 True                True                    True             False                       True                25.0                  27.0               26.0          100.0        29.629630   2023-12-20
+
+--- UNCONDITIONAL pocket_aimnet2_tethered: 3 Joint Regressions ---
+   model                target             component     pocket_class ccd_code  formal_charge metal_elements  rmsd_base  rmsd_ref  lddt_pli_base  lddt_pli_ref correct_base correct_ref pb_no_clashes_base pb_bond_lengths_base pb_bond_angles_base pb_internal_energy_base pb_chirality_base pb_double_bond_stereo_base  pb_pass_count_base  pb_total_checks_base  pb_pass_count_ref  pocket_fident  morgan_tanimoto release_date
+  boltz2 8hz7__1__1.A__1.B_1.C 8gwd__1__2.A__2.B_2.C organic_cofactor      O3Q             -1            NaN   1.140831  1.197167       0.846685      0.796233         True       False               True                 True                True                    True              True                       True                27.0                  27.0               27.0          100.0        24.691358   2023-12-20
+  boltz2     8i2n__1__1.A__1.C     8i2n__1__1.A__1.C    clean_organic      O4U              0            NaN   0.801330  0.849238       0.806626      0.792071         True       False               True                 True                True                    True              True                       True                27.0                  27.0               27.0           54.0        15.686275   2024-01-31
+protenix     8c6l__1__1.A__1.C     8c6l__1__1.A__1.C    clean_organic      TO6             -1            NaN   1.924437  1.959314       0.810606      0.796282         True       False               True                 True                True                    True              True                       True                27.0                  27.0               27.0           83.0        31.034483   2024-04-24
+
+--- GATED classical_mm_pocket_tethered: 10 Joint Rescues ---
+   model                    target                 component     pocket_class ccd_code  formal_charge metal_elements  rmsd_base  rmsd_ref  lddt_pli_base  lddt_pli_ref correct_base correct_ref pb_no_clashes_base pb_bond_lengths_base pb_bond_angles_base pb_internal_energy_base pb_chirality_base pb_double_bond_stereo_base  pb_pass_count_base  pb_total_checks_base  pb_pass_count_ref  pocket_fident  morgan_tanimoto release_date
+  boltz2     8hx2__1__1.A__1.B_1.C     8gwd__1__2.A__2.B_2.C organic_cofactor      NQC             -1            NaN   0.361334  0.518026       0.948643      0.903944         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0           97.0        44.303797   2023-12-20
+  boltz2 8ix9__1__2.A__2.D_2.E_2.F 8ix9__1__2.A__2.D_2.E_2.F organic_cofactor      NDP             -4            NaN   1.577081  1.595700       0.813425      0.805648         True        True              False                 True                True                    True              True                       True                25.0                  27.0               27.0           46.0        58.163265   2024-04-03
+  boltz2         8br5__1__1.A__1.E         8atb__1__1.A__1.C    clean_organic      R73              0            NaN   0.334784  0.333359       0.966279      0.964699         True        True               True                 True                True                   False              True                       True                26.0                  27.0               27.0          100.0        23.000000   2024-01-31
+  boltz2         8wjy__1__1.A__1.B         8wjy__1__1.A__1.B    clean_organic      W9X             -1            NaN   1.146847  1.213188       0.898077      0.881130         True        True              False                 True                True                    True              True                       True                26.0                  27.0               27.0           43.0        14.655172   2023-11-22
+protenix     8j3c__1__1.A__1.B_1.C     8gwd__1__2.A__2.B_2.C   metal_cofactor      SZO             -1             CO   0.559426  0.708519       0.953147      0.886490         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0          100.0        29.487179   2024-04-17
+protenix     8hym__1__2.A__2.B_2.C     8gwd__1__2.A__2.B_2.C   metal_cofactor      T8H             -1             CO   0.515186  0.738193       0.962355      0.889163         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0          100.0        66.101695   2023-12-20
+protenix     8hxh__1__1.A__1.B_1.C     8gwd__1__2.A__2.B_2.C   metal_cofactor      NV0             -1             CO   0.407641  0.701390       0.910151      0.839380         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0           96.0        72.413793   2023-12-20
+protenix     8hyp__1__2.A__2.B_2.C     8gwd__1__2.A__2.B_2.C   metal_cofactor      T8U             -1             CO   1.846579  1.829138       0.880099      0.855617         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0          100.0        65.625000   2023-12-20
+protenix 8ix9__1__2.A__2.D_2.E_2.F 8ix9__1__2.A__2.D_2.E_2.F organic_cofactor      NDP             -4            NaN   0.693616  0.739749       0.882761      0.876416         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0           46.0        58.163265   2024-04-03
+protenix         8qel__1__1.B__1.C         8qel__1__1.B__1.C    clean_organic      UH3              0            NaN   1.328476  1.331324       0.874000      0.874594         True        True               True                 True                True                    True              True                       True                26.0                  27.0               27.0           50.0        39.344262   2023-09-13
+
+--- GATED classical_mm_pocket_tethered: 1 Raw Acc Regressions ---
+   model                    target             component   pocket_class ccd_code  formal_charge metal_elements  rmsd_base  rmsd_ref  lddt_pli_base  lddt_pli_ref correct_base correct_ref pb_no_clashes_base pb_bond_lengths_base pb_bond_angles_base pb_internal_energy_base pb_chirality_base pb_double_bond_stereo_base  pb_pass_count_base  pb_total_checks_base  pb_pass_count_ref  pocket_fident  morgan_tanimoto release_date
+protenix 8hx4__1__2.A__2.B_2.C_2.D 8gwd__1__2.A__2.B_2.C metal_cofactor      NQX              0             CO   1.377347  1.380522       0.837626      0.789521         True       False               True                 True                True                    True             False                       True                25.0                  27.0               26.0          100.0         29.62963   2023-12-20
+
+--- UNCONDITIONAL classical_mm_pocket_tethered: 2 Joint Regressions ---
+   model                target             component     pocket_class ccd_code  formal_charge metal_elements  rmsd_base  rmsd_ref  lddt_pli_base  lddt_pli_ref correct_base correct_ref pb_no_clashes_base pb_bond_lengths_base pb_bond_angles_base pb_internal_energy_base pb_chirality_base pb_double_bond_stereo_base  pb_pass_count_base  pb_total_checks_base  pb_pass_count_ref  pocket_fident  morgan_tanimoto release_date
+  boltz2 8hz7__1__1.A__1.B_1.C 8gwd__1__2.A__2.B_2.C organic_cofactor      O3Q             -1            NaN   1.140831  1.276456       0.846685      0.790721         True       False               True                 True                True                    True              True                       True                27.0                  27.0               27.0          100.0        24.691358   2023-12-20
+protenix     8c6l__1__1.A__1.C     8c6l__1__1.A__1.C    clean_organic      TO6             -1            NaN   1.924437  1.960980       0.810606      0.794374         True       False               True                 True                True                    True              True                       True                27.0                  27.0               27.0           83.0        31.034483   2024-04-24
+
+=== CHECK B: LEAKAGE, RELEASE DATES, SIMILARITY, COMPONENTS, POCKET_CLASS ===
+  Overlap dev vs test on target         : 0 
+  Overlap dev vs test on component      : 0 
+  Overlap dev vs test on entry_pdb_id   : 0 
+  Overlap dev vs test on group_key      : 0 
+  Overlap dev vs test on protein_group  : 0 
+  Overlap dev vs test on scaffold       : 0 
+  Overlap dev vs test on ligand_smiles  : 0 
+  Overlap dev vs test on ligand_ccd_code: 0 -> []
+
+  Split=development (N_targets=310, N_comp=34):

@@ -1,0 +1,210 @@
+{
+    "model_ligands": [
+        "/content/proj/work/test_86_locked/refined/untouched/boltz2/8br5__1__1.A__1.E/seed-630473499_sample-0_ligand.sdf"
+    ],
+    "reference_ligands": [
+        "/content/proj/work/test_86_locked/ground_truth/8br5__1__1.A__1.E/ligand_files/1.E.sdf"
+    ],
+    "lddt_pli": {
+        "assigned_scores": [
+            {
+                "score": 0.9662790894508362,
+                "coverage": 1.0,
+                "lddt_pli_n_contacts": 860,
+                "model_ligand": "/content/proj/work/test_86_locked/refined/untouched/boltz2/8br5__1__1.A__1.E/seed-630473499_sample-0_ligand.sdf",
+                "reference_ligand": "/content/proj/work/test_86_locked/ground_truth/8br5__1__1.A__1.E/ligand_files/1.E.sdf"
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {}
+    },
+    "rmsd": {
+        "assigned_scores": [
+            {
+                "score": 0.3347838521003723,
+                "coverage": 1.0,
+                "lddt_lp": 0.9879623168178646,
+                "bb_rmsd": 0.24220459163188934,
+                "model_ligand": "/content/proj/work/test_86_locked/refined/untouched/boltz2/8br5__1__1.A__1.E/seed-630473499_sample-0_ligand.sdf",
+                "reference_ligand": "/content/proj/work/test_86_locked/ground_truth/8br5__1__1.A__1.E/ligand_files/1.E.sdf",
+                "chain_mapping": {
+                    "1.A": "A"
+                },
+                "bs_ref_res": [
+                    "1.A.24.",
+                    "1.A.31.",
+                    "1.A.39.",
+                    "1.A.50.",
+                    "1.A.52.",
+                    "1.A.85.",
+                    "1.A.101.",
+                    "1.A.102.",
+                    "1.A.103.",
+                    "1.A.104.",
+                    "1.A.105.",
+                    "1.A.107.",
+                    "1.A.157."
+                ],
+                "bs_ref_res_mapped": [
+                    "1.A.24.",
+                    "1.A.31.",
+                    "1.A.39.",
+                    "1.A.50.",
+                    "1.A.52.",
+                    "1.A.85.",
+                    "1.A.101.",
+                    "1.A.102.",
+                    "1.A.103.",
+                    "1.A.104.",
+                    "1.A.105.",
+                    "1.A.107.",
+                    "1.A.157."
+                ],
+                "bs_mdl_res_mapped": [
+                    "A.24.",
+                    "A.31.",
+                    "A.39.",
+                    "A.50.",
+                    "A.52.",
+                    "A.85.",
+                    "A.101.",
+                    "A.102.",
+                    "A.103.",
+                    "A.104.",
+                    "A.105.",
+                    "A.107.",
+                    "A.157."
+                ],
+                "inconsistent_residues": [],
+                "transform": [
+                    [
+                        0.15043725073337555,
+                        -0.9737645387649536,
+                        -0.17073801159858704,
+                        -12.066110610961914
+                    ],
+                    [
+                        -0.81741863489151,
+                        -0.21965466439723969,
+                        0.5325211882591248,
+                        -15.123391151428223
+                    ],
+                    [
+                        -0.5560535788536072,
+                        0.05945339798927307,
+                        -0.8290178179740906,
+                        -26.361976623535156
+                    ],
+                    [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ]
+                ]
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {}
+    },
+    "chem_groups": [
+        [
+            "1.A"
+        ]
+    ],
+    "chem_mapping": [
+        [
+            "A"
+        ]
+    ],
+    "mdl_chains_without_chem_mapping": [],
+    "model_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "reference_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "arguments": {
+        "model": "/content/proj/work/test_86_locked/refined/untouched/boltz2/8br5__1__1.A__1.E/seed-630473499_sample-0_receptor.pdb",
+        "model_ligands": [
+            "/content/proj/work/test_86_locked/refined/untouched/boltz2/8br5__1__1.A__1.E/seed-630473499_sample-0_ligand.sdf"
+        ],
+        "reference": "/content/proj/work/test_86_locked/ground_truth/8br5__1__1.A__1.E/receptor.cif",
+        "reference_ligands": [
+            "/content/proj/work/test_86_locked/ground_truth/8br5__1__1.A__1.E/ligand_files/1.E.sdf"
+        ],
+        "output": "/content/proj/work/jcim_manuscript/cpu_baselines_ost_json/untouched_parity_check/boltz2_8br5__1__1.A__1.E_s630473499_p0.json",
+        "model_format": null,
+        "reference_format": null,
+        "output_format": "json",
+        "output_by_model_ligand": false,
+        "csv_extra_header": null,
+        "csv_extra_data": null,
+        "model_biounit": null,
+        "reference_biounit": null,
+        "fault_tolerant": false,
+        "residue_number_alignment": false,
+        "substructure_match": false,
+        "coverage_delta": 0.2,
+        "verbosity": 2,
+        "full_results": false,
+        "lddt_pli": true,
+        "lddt_pli_radius": 6.0,
+        "lddt_pli_add_mdl_contacts": true,
+        "rmsd": true,
+        "radius": 4.0,
+        "lddt_lp_radius": 15.0,
+        "full_bs_search": false,
+        "max_symmetries": 10000.0,
+        "min_pep_length": 6,
+        "min_nuc_length": 4,
+        "chem_group_seqid_thresh": 95.0,
+        "chem_map_seqid_thresh": 70.0,
+        "seqres": null,
+        "trg_seqres_mapping": null
+    },
+    "log": [
+        {
+            "message": "Loading data",
+            "level": "Script"
+        },
+        {
+            "message": "Computing LDDT-PLI scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        },
+        {
+            "message": "Computing BiSyRMSD scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        }
+    ],
+    "ost_version": "2.12.0",
+    "status": "SUCCESS"
+}

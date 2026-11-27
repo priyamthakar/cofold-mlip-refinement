@@ -1,0 +1,8 @@
+arm,total_runs,n_ok_converged,n_shared_prep_failed,n_arm_param_failed,n_non_converged,n_total_failed_or_nc,pct_failed_or_nc,prep_failed_targets,param_failed_targets,non_converged_targets
+untouched,792,790,2,0,0,2,0.25,8t1q,,
+classical_mm,792,774,2,6,10,18,2.27,8t1q,8am2;8i2u;8jg8,7xoz;8br1;8cju;8f71;8fwz;8iqd;8jc5;8jqp;8sam;8typ
+classical_mm_pocket,792,774,2,6,10,18,2.27,8t1q,8am2;8i2u;8jg8,7yqf;7ysx;8hcc;8hcd;8j3c;8jk8;8jk9
+classical_mm_pocket_tethered,792,783,2,6,1,9,1.14,8t1q,8am2;8i2u;8jg8,8t8v
+mlmm_aimnet2_pocket,792,766,2,6,18,26,3.28,8t1q,8am2;8i2u;8jg8,7yqf;7ysx;8hcc;8hcd;8hch;8jjk;8jk8;8jk9;8jkp;8jkr;8qic;8sam
+pocket_aimnet2,792,786,2,0,4,6,0.76,8t1q,,7g90;8cij;8fwz;8q0t
+pocket_aimnet2_tethered,792,787,2,0,3,5,0.63,8t1q,,7g90;8cij;8q0t

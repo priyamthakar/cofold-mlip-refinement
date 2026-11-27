@@ -1,0 +1,183 @@
+=== 1. PROTEIN FAMILY IDENTITY OF MEGA-COMPONENTS (8gwd in test_86, 7fw3 in dev_310) ===
+
+[test_86] Component 8gwd__1__2.A__2.B_2.C (10 targets):
+  Top keywords: {'OXIDOREDUCTASE': 10}
+  Top CCDs: {'CO': 10}
+                system_id ligand_ccd_code entry_keywords  pocket_fident  morgan_tanimoto
+    8j8x__1__1.A__1.B_1.C              CO OXIDOREDUCTASE            NaN              NaN
+    8hyp__1__2.A__2.B_2.C              CO OXIDOREDUCTASE            NaN              NaN
+    8hym__1__2.A__2.B_2.C              CO OXIDOREDUCTASE            NaN              NaN
+    8i2u__1__1.A__1.B_1.C              CO OXIDOREDUCTASE            NaN              NaN
+    8hz7__1__1.A__1.B_1.C              CO OXIDOREDUCTASE            NaN              NaN
+8hx4__1__2.A__2.B_2.C_2.D              CO OXIDOREDUCTASE            NaN              NaN
+    8hxh__1__1.A__1.B_1.C              CO OXIDOREDUCTASE            NaN              NaN
+    8hx2__1__1.A__1.B_1.C              CO OXIDOREDUCTASE            NaN              NaN
+    8j3c__1__1.A__1.B_1.C              CO OXIDOREDUCTASE            NaN              NaN
+    8gwd__1__2.A__2.B_2.C              CO OXIDOREDUCTASE            NaN              NaN
+
+[dev_310] Component 7fw3__1__1.A__1.B (202 targets):
+  Top keywords: {'TRANSFERASE': 47, 'HYDROLASE': 30, 'LIPID BINDING PROTEIN': 27, 'VIRAL PROTEIN': 16, 'LIGASE': 9}
+  Top CCDs: {'ADP': 7, 'FAD': 6, 'UPG': 5, 'UDP': 5, 'MG': 5, 'ATP': 4, 'APR': 3, 'ZN': 3}
+
+=== 2. 3D GEOMETRY AUDIT OF ALL 11 UNION HOLDOUT RESCUES (GT vs UNTOUCHED vs AIMNET2_TETH vs MM_TETH) ===
+Union rescues: 11 (AIM=9, MM=10, AIM-MM=1, MM-AIM=2)
+
+*** boltz2 8br5__1__1.A__1.E (AIM=True, MM=True, ccd=R73, kw=TRANSFERASE, pcls=clean_organic, q=0) ***
+  Raw pred CIF H count: 0
+  GT          : nat=29(H=0) | intAll=2.643(C1-F13(sep=3)) intHV=2.643 intHH=999.000 | aromMax=0.009 nonArom=[]
+  untouched   : nat=44(H=15) | intAll=0.980(H35-H36(sep=6)) intHV=2.659 intHH=0.980 | aromMax=0.005 nonArom=[] | protMinHV=2.941 protMinAll=1.399
+  aimnet2_teth: nat=44(H=15) | intAll=2.027(H35-H36(sep=6)) intHV=2.689 intHH=2.027 | aromMax=0.030 nonArom=[] | protMinHV=3.132 protMinAll=1.957
+  mm_teth     : nat=44(H=15) | intAll=1.888(H35-H36(sep=6)) intHV=2.778 intHH=1.888 | aromMax=0.020 nonArom=[] | protMinHV=3.033 protMinAll=2.049
+
+*** boltz2 8hx2__1__1.A__1.B_1.C (AIM=True, MM=True, ccd=NQC, kw=OXIDOREDUCTASE, pcls=organic_cofactor, q=-1) ***
+  Raw pred CIF H count: 0
+  GT          : nat=33(H=0) | intAll=2.558(O29-O30(sep=4)) intHV=2.558 intHH=999.000 | aromMax=0.004 nonArom=['6(CCCCCC):0.358']
+  untouched   : nat=53(H=20) | intAll=1.798(H42-H46(sep=5)) intHV=2.479 intHH=1.798 | aromMax=0.012 nonArom=['6(CCCCCC):0.025'] | protMinHV=2.963 protMinAll=1.727
+  aimnet2_teth: nat=53(H=20) | intAll=2.157(H41-H52(sep=5)) intHV=2.656 intHH=2.157 | aromMax=0.127 nonArom=['6(CCCCCC):0.111'] | protMinHV=3.098 protMinAll=2.108
+  mm_teth     : nat=53(H=20) | intAll=2.197(H41-H51(sep=5)) intHV=2.690 intHH=2.197 | aromMax=0.070 nonArom=['6(CCCCCC):0.069'] | protMinHV=3.031 protMinAll=1.957
+
+*** boltz2 8ix9__1__2.A__2.D_2.E_2.F (AIM=False, MM=True, ccd=NDP, kw=OXIDOREDUCTASE, pcls=organic_cofactor, q=-4) ***
+  Raw pred CIF H count: 0
+  GT          : nat=48(H=0) | intAll=2.609(O8-O10(sep=3)) intHV=2.609 intHH=999.000 | aromMax=0.001 nonArom=['5(OCCCC):0.251', '5(OCCCC):0.206', '6(CCCCCN):0.060']
+  untouched   : nat=74(H=26) | intAll=1.839(H48-H50(sep=5)) intHV=2.701 intHH=1.839 | aromMax=0.002 nonArom=['6(CCCCNC):0.029', '5(OCCCC):0.242', '5(OCCCC):0.256'] | protMinHV=2.256 protMinAll=1.411
+  aimnet2_teth: nat=74(H=26) | intAll=2.081(H66-H67(sep=3)) intHV=2.639 intHH=2.081 | aromMax=0.010 nonArom=['6(CCCCNC):0.116', '5(OCCCC):0.231', '5(OCCCC):0.273'] | protMinHV=2.588 protMinAll=1.532
+  mm_teth     : nat=74(H=26) | intAll=2.012(O37-H65(sep=6)) intHV=2.689 intHH=2.039 | aromMax=0.012 nonArom=['6(CCCCNC):0.170', '5(OCCCC):0.225', '5(OCCCC):0.246'] | protMinHV=2.476 protMinAll=1.463
+
+*** boltz2 8wjy__1__1.A__1.B (AIM=True, MM=True, ccd=W9X, kw=ANTITUMOR PROTEIN, pcls=clean_organic, q=-1) ***
+  Raw pred CIF H count: 0
+  GT          : nat=32(H=0) | intAll=2.602(C10-O31(sep=3)) intHV=2.602 intHH=999.000 | aromMax=0.050 nonArom=['6(CCNCCN):0.345']
+  untouched   : nat=56(H=24) | intAll=1.747(N25-H48(sep=6)) intHV=2.588 intHH=2.034 | aromMax=0.008 nonArom=['6(CCNCCN):0.325'] | protMinHV=2.436 protMinAll=0.944
+  aimnet2_teth: nat=56(H=24) | intAll=1.939(N25-H48(sep=6)) intHV=2.632 intHH=2.358 | aromMax=0.063 nonArom=['6(CCNCCN):0.336'] | protMinHV=2.696 protMinAll=1.846
+  mm_teth     : nat=56(H=24) | intAll=2.099(O14-H40(sep=5)) intHV=2.680 intHH=2.354 | aromMax=0.052 nonArom=['6(CCNCCN):0.318'] | protMinHV=2.730 protMinAll=1.882
+
+*** protenix 8hxh__1__1.A__1.B_1.C (AIM=True, MM=True, ccd=NV0, kw=OXIDOREDUCTASE, pcls=metal_cofactor, q=-1) ***
+  Raw pred CIF H count: 0
+  GT          : nat=27(H=0) | intAll=2.469(O23-O25(sep=4)) intHV=2.469 intHH=999.000 | aromMax=0.006 nonArom=['6(CCCCCC):0.377']
+  untouched   : nat=48(H=21) | intAll=1.884(O5-H35(sep=5)) intHV=2.459 intHH=1.885 | aromMax=0.011 nonArom=['6(CCCCCC):0.023'] | protMinHV=2.885 protMinAll=1.590
+  aimnet2_teth: nat=48(H=21) | intAll=2.061(H44-H46(sep=5)) intHV=2.645 intHH=2.061 | aromMax=0.051 nonArom=['6(CCCCCC):0.386'] | protMinHV=2.972 protMinAll=2.002
+  mm_teth     : nat=48(H=21) | intAll=2.194(H44-H45(sep=5)) intHV=2.741 intHH=2.194 | aromMax=0.124 nonArom=['6(CCCCCC):0.357'] | protMinHV=2.927 protMinAll=2.219
+
+*** protenix 8hym__1__2.A__2.B_2.C (AIM=True, MM=True, ccd=T8H, kw=OXIDOREDUCTASE, pcls=metal_cofactor, q=-1) ***
+  Raw pred CIF H count: 0
+  GT          : nat=29(H=0) | intAll=2.456(O25-O27(sep=4)) intHV=2.456 intHH=999.000 | aromMax=0.004 nonArom=['6(CCCCCC):0.256', '5(CCCCC):0.332']
+  untouched   : nat=52(H=23) | intAll=1.842(H39-H50(sep=5)) intHV=2.454 intHH=1.842 | aromMax=0.011 nonArom=['6(CCCCCC):0.018', '5(CCCCC):0.199'] | protMinHV=2.804 protMinAll=1.624
+  aimnet2_teth: nat=52(H=23) | intAll=2.102(H39-H50(sep=5)) intHV=2.626 intHH=2.102 | aromMax=0.057 nonArom=['6(CCCCCC):0.367', '5(CCCCC):0.227'] | protMinHV=2.798 protMinAll=1.833
+  mm_teth     : nat=52(H=23) | intAll=2.144(H39-H50(sep=5)) intHV=2.714 intHH=2.144 | aromMax=0.034 nonArom=['6(CCCCCC):0.360', '5(CCCCC):0.231'] | protMinHV=2.701 protMinAll=1.803
+
+*** protenix 8hyp__1__2.A__2.B_2.C (AIM=True, MM=True, ccd=T8U, kw=OXIDOREDUCTASE, pcls=metal_cofactor, q=-1) ***
+  Raw pred CIF H count: 0
+  GT          : nat=32(H=0) | intAll=2.458(O27-O31(sep=4)) intHV=2.458 intHH=999.000 | aromMax=0.007 nonArom=['6(CCCCCC):0.342']
+  untouched   : nat=52(H=20) | intAll=1.794(O18-H34(sep=5)) intHV=2.494 intHH=1.875 | aromMax=0.012 nonArom=['6(CCCCCC):0.024'] | protMinHV=2.896 protMinAll=1.505
+  aimnet2_teth: nat=52(H=20) | intAll=2.171(H42-H49(sep=5)) intHV=2.657 intHH=2.171 | aromMax=0.094 nonArom=['6(CCCCCC):0.314'] | protMinHV=3.130 protMinAll=1.975
+  mm_teth     : nat=52(H=20) | intAll=2.248(H42-H51(sep=5)) intHV=2.723 intHH=2.248 | aromMax=0.075 nonArom=['6(CCCCCC):0.305'] | protMinHV=2.946 protMinAll=1.830
+
+*** protenix 8i2u__1__1.A__1.B_1.C (AIM=True, MM=False, ccd=T5I, kw=OXIDOREDUCTASE, pcls=metal_cofactor, q=-1) ***
+  Raw pred CIF H count: 0
+  GT          : nat=28(H=0) | intAll=2.610(O19-O21(sep=4)) intHV=2.610 intHH=999.000 | aromMax=0.005 nonArom=['6(CCCCCC):0.400']
+  untouched   : nat=52(H=24) | intAll=1.876(H49-H51(sep=3)) intHV=2.513 intHH=1.876 | aromMax=0.011 nonArom=['6(CCCCCC):0.016'] | protMinHV=2.791 protMinAll=1.665
+  aimnet2_teth: nat=52(H=24) | intAll=2.133(H37-H42(sep=8)) intHV=2.741 intHH=2.133 | aromMax=0.066 nonArom=['6(CCCCCC):0.343'] | protMinHV=2.946 protMinAll=2.005
+  mm_teth     : MISSING (seed-3284445574_sample-0_ligand.sdf)
+
+*** protenix 8ix9__1__2.A__2.D_2.E_2.F (AIM=False, MM=True, ccd=NDP, kw=OXIDOREDUCTASE, pcls=organic_cofactor, q=-4) ***
+  Raw pred CIF H count: 0
+  GT          : nat=48(H=0) | intAll=2.609(O8-O10(sep=3)) intHV=2.609 intHH=999.000 | aromMax=0.001 nonArom=['5(OCCCC):0.251', '5(OCCCC):0.206', '6(CCCCCN):0.060']
+  untouched   : nat=74(H=26) | intAll=1.964(H58-H65(sep=5)) intHV=2.681 intHH=1.964 | aromMax=0.004 nonArom=['6(CCCCNC):0.008', '5(OCCCC):0.232', '5(OCCCC):0.258'] | protMinHV=2.367 protMinAll=1.391
+  aimnet2_teth: nat=74(H=26) | intAll=1.742(O36-H65(sep=6)) intHV=2.636 intHH=2.087 | aromMax=0.032 nonArom=['6(CCCCNC):0.069', '5(OCCCC):0.203', '5(OCCCC):0.215'] | protMinHV=2.577 protMinAll=1.548
+  mm_teth     : nat=74(H=26) | intAll=2.062(H67-H69(sep=5)) intHV=2.684 intHH=2.062 | aromMax=0.030 nonArom=['6(CCCCNC):0.151', '5(OCCCC):0.207', '5(OCCCC):0.249'] | protMinHV=2.473 protMinAll=1.466
+
+*** protenix 8j3c__1__1.A__1.B_1.C (AIM=True, MM=True, ccd=SZO, kw=OXIDOREDUCTASE, pcls=metal_cofactor, q=-1) ***
+  Raw pred CIF H count: 0
+  GT          : nat=28(H=0) | intAll=2.554(O13-O24(sep=4)) intHV=2.554 intHH=999.000 | aromMax=0.007 nonArom=['6(CCCCCC):0.337']
+  untouched   : nat=45(H=17) | intAll=1.869(H32-H34(sep=3)) intHV=2.497 intHH=1.869 | aromMax=0.010 nonArom=['6(CCCCCC):0.019'] | protMinHV=2.873 protMinAll=1.648
+  aimnet2_teth: nat=45(H=17) | intAll=2.222(O7-H28(sep=7)) intHV=2.641 intHH=2.239 | aromMax=0.065 nonArom=['6(CCCCCC):0.345'] | protMinHV=2.580 protMinAll=1.487
+  mm_teth     : nat=45(H=17) | intAll=2.350(H32-H34(sep=3)) intHV=2.722 intHH=2.350 | aromMax=0.042 nonArom=['6(CCCCCC):0.367'] | protMinHV=2.683 protMinAll=1.731
+
+*** protenix 8qel__1__1.B__1.C (AIM=True, MM=True, ccd=UH3, kw=RNA BINDING PROTEIN, pcls=clean_organic, q=0) ***
+  Raw pred CIF H count: 0
+  GT          : nat=20(H=0) | intAll=2.774(C6-C10(sep=3)) intHV=2.774 intHH=999.000 | aromMax=0.010 nonArom=['5(NCCCC):0.012']
+  untouched   : nat=32(H=12) | intAll=1.804(H30-H31(sep=5)) intHV=2.780 intHH=1.804 | aromMax=0.005 nonArom=['5(CCCCN):0.005'] | protMinHV=2.726 protMinAll=1.504
+  aimnet2_teth: nat=32(H=12) | intAll=2.155(H30-H31(sep=5)) intHV=2.729 intHH=2.155 | aromMax=0.010 nonArom=['5(CCCCN):0.025'] | protMinHV=2.726 protMinAll=1.694
+  mm_teth     : nat=32(H=12) | intAll=2.083(H30-H31(sep=5)) intHV=2.815 intHH=2.083 | aromMax=0.014 nonArom=['5(CCCCN):0.033'] | protMinHV=2.764 protMinAll=1.772
+
+=== 3. WHY POCKET_CLASS DIFFERS BETWEEN BOLTZ-2 AND PROTENIX (SAMPLE CASES) ===
+
+Target 8fwz__1__1.B__1.E:
+  GT receptor.cif hets: []
+  boltz2   pcls=clean_organic      sel=unique_isomorph      n_copy=1 matched=B | CIF hets=["B/B:LIG1({'O': 5, 'C': 10, 'N': 4, 'P': 1})"]
+  protenix pcls=organic_cofactor   sel=all_symmetric_copies n_copy=2 matched=C0,E0 | CIF hets=["C0/C0:L01({'O': 5, 'C': 10, 'N': 4, 'P': 1})", "D0/D0:L02({'O': 4, 'P': 1})", "E0/E0:L03({'O': 5, 'C': 10, 'N': 4, 'P': 1})"]
+
+Target 8fx1__1__1.A__1.C:
+  GT receptor.cif hets: []
+  boltz2   pcls=clean_organic      sel=unique_isomorph      n_copy=1 matched=B | CIF hets=["B/B:LIG1({'O': 5, 'C': 11, 'N': 4, 'P': 1})"]
+  protenix pcls=homomultimer_clean sel=all_symmetric_copies n_copy=2 matched=C0,D0 | CIF hets=["C0/C0:L01({'O': 5, 'C': 11, 'N': 4, 'P': 1})", "D0/D0:L02({'O': 5, 'C': 11, 'N': 4, 'P': 1})"]
+
+Target 8hx2__1__1.A__1.B_1.C:
+  GT receptor.cif hets: []
+  boltz2   pcls=organic_cofactor   sel=all_symmetric_copies n_copy=2 matched=D,F | CIF hets=["C/C:LIG1({'C': 1})", "E/E:LIG1({'C': 1})", "D/D:LIG2({'C': 25, 'O': 5, 'N': 2, 'Cl': 1})", "F/F:LIG2({'C': 25, 'O': 5, 'N': 2, 'Cl': 1})"]
+  protenix pcls=metal_cofactor     sel=all_symmetric_copies n_copy=2 matched=D0,F0 | CIF hets=["C0/C0:L01({'Co': 1})", "D0/D0:L02({'C': 25, 'O': 5, 'N': 2, 'Cl': 1})", "E0/E0:L03({'Co': 1})", "F0/F0:L04({'C': 25, 'O': 5, 'N': 2, 'Cl': 1})"]
+
+Target 8i2u__1__1.A__1.B_1.C:
+  GT receptor.cif hets: []
+  boltz2   pcls=organic_cofactor   sel=all_symmetric_copies n_copy=2 matched=D,F | CIF hets=["C/C:LIG1({'C': 1})", "E/E:LIG1({'C': 1})", "D/D:LIG2({'C': 19, 'Si': 1, 'O': 6, 'S': 1, 'Cl': 1})", "F/F:LIG2({'C': 19, 'Si': 1, 'O': 6, 'S': 1, 'Cl': 1})"]
+  protenix pcls=metal_cofactor     sel=all_symmetric_copies n_copy=2 matched=D0,F0 | CIF hets=["C0/C0:L01({'Co': 1})", "D0/D0:L02({'C': 19, 'Si': 1, 'O': 6, 'S': 1, 'Cl': 1})", "E0/E0:L03({'Co': 1})", "F0/F0:L04({'C': 19, 'Si': 1, 'O': 6, 'S': 1, 'Cl': 1})"]
+
+=== 4. INPUTS.JSON STRUCTURE & PROTEIN SEQUENCE OVERLAP CHECK ===
+inputs.json sample key=8cq9__1__1.B__1.I_1.J_1.K, val type=dict, preview={'sequences': {'1.B': 'MTMVGLIWAQATSGVIGRGGDIPWRLPEDQAHFREITMGHTIVMGRRTWDSLPAKVRPLPGRRNVVLSRQADFMASGAEVVGSLEEALTSPETWVIGGGQVYALALPYATRCEVTEVDIGLPREAGDALAPVLDETWRGETGEWRFSRSGLRYRLYSYHRS', '1.A': 'MTMVGLIWAQATSGVIGRGGDIPWRLPEDQAHFREITMGHTIVMGRRTWDSLPAKVRPLPGRRNVVLSRQADFMASGAEVVGSLEEALTSPETWVIGGGQVYALA
+Extracted unique protein seqs: dev=0, test=0, EXACT overlap=0
+
+=== 5. TEST_86_LOCKED ALL-SAMPLE (5-POSE) POSEBUSTERS RERANKING BASELINE ON PROTENIX ===
+protenix posebusters_results sample rows (first 3):
+                   system_id        seed  sample ligand_chain  position
+0      7bn6__1__1.A__1.C_1.D  2182122708       0          1.C         0
+1  7z6c__1__1.A__1.B_1.C_1.D  2917333142       0          1.C         0
+2  8a0z__1__1.A__1.C_1.D_1.F  1528609269       0          1.D         0
+test_86 systems in protenix PB csv: 86/86, rows=86
+  Checking 6 protenix rescues in protenix PB csv (any seed/sample):
+    8hxh__1__1.A__1.B_1.C      seed=2343849355(man=3029942730) sample=0(man=0) fails=['non-aromatic_ring_non-flatness']
+    8hym__1__2.A__2.B_2.C      seed=4290490921(man=4025940397) sample=0(man=0) fails=['non-aromatic_ring_non-flatness']
+    8hyp__1__2.A__2.B_2.C      seed=3750082503(man=4237353398) sample=0(man=0) fails=['non-aromatic_ring_non-flatness']
+    8i2u__1__1.A__1.B_1.C      seed=3284445574(man=3284445574) sample=0(man=0) fails=['non-aromatic_ring_non-flatness']
+    8ix9__1__2.A__2.D_2.E_2.F  seed=3724024447(man=854563761) sample=0(man=0) fails=['non-aromatic_ring_non-flatness', 'minimum_distance_to_protein']
+    8j3c__1__1.A__1.B_1.C      seed=1148861117(man=830819191) sample=0(man=0) fails=['non-aromatic_ring_non-flatness']
+    8qel__1__1.B__1.C          seed=1854063340(man=1854063340) sample=0(man=0) fails=[]
+
+=== 6. DEV_310 8c1m COMPONENT & WHY LOCO FLIPPED ONCE ===
+   model                    target                          arm   pocket_class                                                                                                                                                                                                                                                                                                  status  converged correct pb_all_pass     rmsd  lddt_pli
+  boltz2         8jg8__1__1.A__1.B                    untouched  clean_organic                                                                                                                                                                                                                                                                                                      ok       True    True        True 1.072853  0.844605
+  boltz2         8jg8__1__1.A__1.B classical_mm_pocket_tethered  clean_organic arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1, 3, 4): names and elements (O1 O), (S1 S), (O3 O), (C1 C), \n- Topology indices (2, 1, 3, 4): names and elements (O2 O), (S1 S), (O3 O), (C1 C), \n      False     NaN         NaN      NaN       NaN
+  boltz2         8jg8__1__1.A__1.B      pocket_aimnet2_tethered  clean_organic                                                                                                                                                                                                                                                                                                      ok       True    True        True 1.323900  0.806047
+  boltz2         8c1m__1__1.A__1.C                    untouched  clean_organic                                                                                                                                                                                                                                                                                                      ok       True   False        True 1.470272  0.707254
+  boltz2         8c1m__1__1.A__1.C classical_mm_pocket_tethered  clean_organic                                                                                                                                                                                                                                                                                                      ok       True   False        True 1.392088  0.709619
+  boltz2         8c1m__1__1.A__1.C      pocket_aimnet2_tethered  clean_organic                                                                                                                                                                                                                                                                                                      ok       True   False        True 1.368550  0.726957
+  boltz2 8svl__1__1.A__1.B_1.C_1.G                    untouched metal_cofactor                                                                                                                                                                                                                                                                                                      ok       True    True        True 0.263109  0.982041
+  boltz2 8svl__1__1.A__1.B_1.C_1.G classical_mm_pocket_tethered metal_cofactor                                                                                                                                                                                                                                                                                                      ok       True    True        True 0.557918  0.917680
+  boltz2 8svl__1__1.A__1.B_1.C_1.G      pocket_aimnet2_tethered metal_cofactor                                                                                                                                                                                                                                                                                                      ok       True    True        True 0.467784  0.918912
+protenix         8jg8__1__1.A__1.B                    untouched  clean_organic                                                                                                                                                                                                                                                                                                      ok       True    True       False 0.515333  0.900314
+protenix         8jg8__1__1.A__1.B classical_mm_pocket_tethered  clean_organic arm_failed:UnassignedTorsionError:ProperTorsionHandler was not able to find parameters for the following valence terms:\n\n- Topology indices (0, 1, 3, 4): names and elements (O1 O), (S1 S), (O3 O), (C1 C), \n- Topology indices (2, 1, 3, 4): names and elements (O2 O), (S1 S), (O3 O), (C1 C), \n      False     NaN         NaN      NaN       NaN
+protenix         8jg8__1__1.A__1.B      pocket_aimnet2_tethered  clean_organic                                                                                                                                                                                                                                                                                                      ok       True    True        True 0.723152  0.859784
+protenix         8c1m__1__1.A__1.C                    untouched  clean_organic                                                                                                                                                                                                                                                                                                      ok       True   False        True 1.727263  0.690744
+protenix         8c1m__1__1.A__1.C classical_mm_pocket_tethered  clean_organic                                                                                                                                                                                                                                                                                                      ok       True   False        True 1.402736  0.757449
+protenix         8c1m__1__1.A__1.C      pocket_aimnet2_tethered  clean_organic                                                                                                                                                                                                                                                                                                      ok       True   False        True 1.608975  0.704054
+protenix 8svl__1__1.A__1.B_1.C_1.G                    untouched metal_cofactor                                                                                                                                                                                                                                                                                                      ok       True    True        True 0.477979  0.971404
+protenix 8svl__1__1.A__1.B_1.C_1.G classical_mm_pocket_tethered metal_cofactor                                                                                                                                                                                                                                                                                                      ok       True    True        True 0.614412  0.940000
+protenix 8svl__1__1.A__1.B_1.C_1.G      pocket_aimnet2_tethered metal_cofactor                                                                                                                                                                                                                                                                                                      ok       True    True        True 0.566880  0.916667
+
+=== 7. TRIGGERED FAILURE IN TEST_86_LOCKED (AIMNET2 & MM) ===
+  pocket_aimnet2_tethered failed/non-converged rows (2):
+    ('protenix', '7g90__1__1.A__1.C', '1.C', 469061682, 0) pcls=clean_organic comp=7g90__1__1.A__1.C base_pb=False base_acc=False | arm_status=non_converged max_f=90.96
+    ('protenix', '8q0t__1__1.A__1.C', '1.C', 2103541859, 0) pcls=homomultimer_clean comp=8q0t__1__1.A__1.C base_pb=True base_acc=False | arm_status=non_converged max_f=255.56
+  classical_mm_pocket_tethered failed/non-converged rows (2):
+    ('boltz2', '8i2u__1__1.A__1.B_1.C', '1.C', 778417080, 0) pcls=organic_cofactor comp=8gwd__1__2.A__2.B_2.C base_pb=True base_acc=True | arm_status=arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:
+
+- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), 
+- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), 
+- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), 
+- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), 
+ max_f=nan
+    ('protenix', '8i2u__1__1.A__1.B_1.C', '1.C', 3284445574, 0) pcls=metal_cofactor comp=8gwd__1__2.A__2.B_2.C base_pb=False base_acc=True | arm_status=arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:
+
+- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), 
+- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), 
+- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), 
+- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), 
+ max_f=nan

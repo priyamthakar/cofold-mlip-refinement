@@ -1,0 +1,106 @@
+
+######## test_86_locked  N poses=172 targets=86 components=52
+--- cohort all: N=172, scoreable-untouched=172
+  untouched                      ITT n= 172 joint= 38.95% (untouched  38.95%) acc= 54.07% pb= 61.05% resc=  0 regr=  0 p=1.0000
+  untouched                      PP  n= 172 joint= 38.95% (untouched  38.95%) acc= 54.07% pb= 61.05% resc=  0 regr=  0 p=1.0000
+  classical_mm                   ITT n= 172 joint= 32.56% (untouched  38.95%) acc= 38.37% pb= 73.26% resc=  6 regr= 17 p=0.0347
+  classical_mm                   PP  n= 167 joint= 31.74% (untouched  38.32%) acc= 37.13% pb= 73.65% resc=  6 regr= 17 p=0.0347
+  classical_mm_pocket            ITT n= 172 joint= 34.88% (untouched  38.95%) acc= 44.19% pb= 73.26% resc=  5 regr= 12 p=0.1435
+  classical_mm_pocket            PP  n= 169 joint= 34.91% (untouched  39.05%) acc= 43.20% pb= 73.96% resc=  5 regr= 12 p=0.1435
+  classical_mm_pocket_tethered   ITT n= 172 joint= 43.60% (untouched  38.95%) acc= 52.33% pb= 73.84% resc= 10 regr=  2 p=0.0386
+  classical_mm_pocket_tethered   PP  n= 170 joint= 43.53% (untouched  38.82%) acc= 51.76% pb= 74.12% resc= 10 regr=  2 p=0.0386
+  mlmm_aimnet2_pocket            ITT n= 172 joint= 33.72% (untouched  38.95%) acc= 44.77% pb= 69.19% resc=  6 regr= 15 p=0.0784
+  mlmm_aimnet2_pocket            PP  n= 169 joint= 33.73% (untouched  39.05%) acc= 44.38% pb= 69.82% resc=  6 regr= 15 p=0.0784
+  pocket_aimnet2                 ITT n= 172 joint= 37.21% (untouched  38.95%) acc= 46.51% pb= 70.93% resc=  6 regr=  9 p=0.6072
+  pocket_aimnet2                 PP  n= 169 joint= 37.87% (untouched  39.64%) acc= 46.75% pb= 71.60% resc=  6 regr=  9 p=0.6072
+  pocket_aimnet2_tethered        ITT n= 172 joint= 42.44% (untouched  38.95%) acc= 51.16% pb= 72.67% resc=  9 regr=  3 p=0.1460
+  pocket_aimnet2_tethered        PP  n= 170 joint= 42.94% (untouched  39.41%) acc= 51.76% pb= 72.94% resc=  9 regr=  3 p=0.1460
+--- cohort clean: N=113, scoreable-untouched=113
+  untouched                      ITT n= 113 joint= 44.25% (untouched  44.25%) acc= 55.75% pb= 65.49% resc=  0 regr=  0 p=1.0000
+  untouched                      PP  n= 113 joint= 44.25% (untouched  44.25%) acc= 55.75% pb= 65.49% resc=  0 regr=  0 p=1.0000
+  classical_mm                   ITT n= 113 joint= 40.71% (untouched  44.25%) acc= 46.90% pb= 73.45% resc=  4 regr=  8 p=0.3877
+  classical_mm                   PP  n= 111 joint= 40.54% (untouched  44.14%) acc= 46.85% pb= 73.87% resc=  4 regr=  8 p=0.3877
+  classical_mm_pocket            ITT n= 113 joint= 42.48% (untouched  44.25%) acc= 51.33% pb= 73.45% resc=  3 regr=  5 p=0.7266
+  classical_mm_pocket            PP  n= 113 joint= 42.48% (untouched  44.25%) acc= 51.33% pb= 73.45% resc=  3 regr=  5 p=0.7266
+  classical_mm_pocket_tethered   ITT n= 113 joint= 46.02% (untouched  44.25%) acc= 54.87% pb= 73.45% resc=  3 regr=  1 p=0.6250
+  classical_mm_pocket_tethered   PP  n= 113 joint= 46.02% (untouched  44.25%) acc= 54.87% pb= 73.45% resc=  3 regr=  1 p=0.6250
+  mlmm_aimnet2_pocket            ITT n= 113 joint= 40.71% (untouched  44.25%) acc= 49.56% pb= 72.57% resc=  3 regr=  7 p=0.3438
+  mlmm_aimnet2_pocket            PP  n= 113 joint= 40.71% (untouched  44.25%) acc= 49.56% pb= 72.57% resc=  3 regr=  7 p=0.3438
+  pocket_aimnet2                 ITT n= 113 joint= 42.48% (untouched  44.25%) acc= 50.44% pb= 73.45% resc=  3 regr=  5 p=0.7266
+  pocket_aimnet2                 PP  n= 110 joint= 43.64% (untouched  45.45%) acc= 50.91% pb= 74.55% resc=  3 regr=  5 p=0.7266
+  pocket_aimnet2_tethered        ITT n= 113 joint= 45.13% (untouched  44.25%) acc= 53.98% pb= 73.45% resc=  3 regr=  2 p=1.0000
+  pocket_aimnet2_tethered        PP  n= 111 joint= 45.95% (untouched  45.05%) acc= 54.95% pb= 73.87% resc=  3 regr=  2 p=1.0000
+--- cohort special: N=59, scoreable-untouched=59
+  untouched                      ITT n=  59 joint= 28.81% (untouched  28.81%) acc= 50.85% pb= 52.54% resc=  0 regr=  0 p=1.0000
+  untouched                      PP  n=  59 joint= 28.81% (untouched  28.81%) acc= 50.85% pb= 52.54% resc=  0 regr=  0 p=1.0000
+  classical_mm                   ITT n=  59 joint= 16.95% (untouched  28.81%) acc= 22.03% pb= 72.88% resc=  2 regr=  9 p=0.0654
+  classical_mm                   PP  n=  56 joint= 14.29% (untouched  26.79%) acc= 17.86% pb= 73.21% resc=  2 regr=  9 p=0.0654
+  classical_mm_pocket            ITT n=  59 joint= 20.34% (untouched  28.81%) acc= 30.51% pb= 72.88% resc=  2 regr=  7 p=0.1797
+  classical_mm_pocket            PP  n=  56 joint= 19.64% (untouched  28.57%) acc= 26.79% pb= 75.00% resc=  2 regr=  7 p=0.1797
+  classical_mm_pocket_tethered   ITT n=  59 joint= 38.98% (untouched  28.81%) acc= 47.46% pb= 74.58% resc=  7 regr=  1 p=0.0703
+  classical_mm_pocket_tethered   PP  n=  57 joint= 38.60% (untouched  28.07%) acc= 45.61% pb= 75.44% resc=  7 regr=  1 p=0.0703
+  mlmm_aimnet2_pocket            ITT n=  59 joint= 20.34% (untouched  28.81%) acc= 35.59% pb= 62.71% resc=  3 regr=  8 p=0.2266
+  mlmm_aimnet2_pocket            PP  n=  56 joint= 19.64% (untouched  28.57%) acc= 33.93% pb= 64.29% resc=  3 regr=  8 p=0.2266
+  pocket_aimnet2                 ITT n=  59 joint= 27.12% (untouched  28.81%) acc= 38.98% pb= 66.10% resc=  3 regr=  4 p=1.0000
+  pocket_aimnet2                 PP  n=  59 joint= 27.12% (untouched  28.81%) acc= 38.98% pb= 66.10% resc=  3 regr=  4 p=1.0000
+  pocket_aimnet2_tethered        ITT n=  59 joint= 37.29% (untouched  28.81%) acc= 45.76% pb= 71.19% resc=  6 regr=  1 p=0.1250
+  pocket_aimnet2_tethered        PP  n=  59 joint= 37.29% (untouched  28.81%) acc= 45.76% pb= 71.19% resc=  6 regr=  1 p=0.1250
+GATE all      ITT n_eval=172 base=38.95% gated=44.19% resc=9 regr=0 trig=67 trig_failed=1
+GATE all      PP  n_eval=171 base=39.18% gated=44.44% resc=9 regr=0 trig=67 trig_failed=1
+GATE clean    ITT n_eval=113 base=44.25% gated=46.90% resc=3 regr=0 trig=39 trig_failed=1
+GATE clean    PP  n_eval=112 base=44.64% gated=47.32% resc=3 regr=0 trig=39 trig_failed=1
+GATE special  ITT n_eval=59 base=28.81% gated=38.98% resc=6 regr=0 trig=28 trig_failed=0
+GATE special  PP  n_eval=59 base=28.81% gated=38.98% resc=6 regr=0 trig=28 trig_failed=0
+
+######## dev_310  N poses=620 targets=310 components=34
+--- cohort all: N=620, scoreable-untouched=618
+  untouched                      ITT n= 618 joint= 40.29% (untouched  40.29%) acc= 54.85% pb= 70.55% resc=  0 regr=  0 p=1.0000
+  untouched                      PP  n= 618 joint= 40.29% (untouched  40.29%) acc= 54.85% pb= 70.55% resc=  0 regr=  0 p=1.0000
+  classical_mm                   ITT n= 618 joint= 32.36% (untouched  40.29%) acc= 37.54% pb= 78.48% resc= 37 regr= 86 p=0.0000
+  classical_mm                   PP  n= 607 joint= 32.45% (untouched  40.53%) acc= 37.40% pb= 78.91% resc= 37 regr= 86 p=0.0000
+  classical_mm_pocket            ITT n= 618 joint= 41.91% (untouched  40.29%) acc= 49.03% pb= 83.17% resc= 42 regr= 32 p=0.2954
+  classical_mm_pocket            PP  n= 605 joint= 41.82% (untouched  40.17%) acc= 48.76% pb= 83.47% resc= 42 regr= 32 p=0.2954
+  classical_mm_pocket_tethered   ITT n= 618 joint= 44.66% (untouched  40.29%) acc= 52.91% pb= 83.50% resc= 49 regr= 22 p=0.0018
+  classical_mm_pocket_tethered   PP  n= 613 joint= 44.70% (untouched  40.29%) acc= 52.85% pb= 83.69% resc= 49 regr= 22 p=0.0018
+  mlmm_aimnet2_pocket            ITT n= 618 joint= 43.04% (untouched  40.29%) acc= 49.84% pb= 82.69% resc= 42 regr= 25 p=0.0498
+  mlmm_aimnet2_pocket            PP  n= 597 joint= 43.38% (untouched  40.54%) acc= 50.08% pb= 83.25% resc= 42 regr= 25 p=0.0498
+  pocket_aimnet2                 ITT n= 618 joint= 42.39% (untouched  40.29%) acc= 48.38% pb= 84.95% resc= 42 regr= 29 p=0.1539
+  pocket_aimnet2                 PP  n= 617 joint= 42.46% (untouched  40.36%) acc= 48.46% pb= 84.93% resc= 42 regr= 29 p=0.1539
+  pocket_aimnet2_tethered        ITT n= 618 joint= 45.31% (untouched  40.29%) acc= 52.10% pb= 84.30% resc= 47 regr= 16 p=0.0001
+  pocket_aimnet2_tethered        PP  n= 617 joint= 45.38% (untouched  40.36%) acc= 52.19% pb= 84.28% resc= 47 regr= 16 p=0.0001
+--- cohort clean: N=408, scoreable-untouched=408
+  untouched                      ITT n= 408 joint= 37.01% (untouched  37.01%) acc= 53.68% pb= 68.38% resc=  0 regr=  0 p=1.0000
+  untouched                      PP  n= 408 joint= 37.01% (untouched  37.01%) acc= 53.68% pb= 68.38% resc=  0 regr=  0 p=1.0000
+  classical_mm                   ITT n= 408 joint= 37.50% (untouched  37.01%) acc= 44.36% pb= 81.62% resc= 31 regr= 29 p=0.8974
+  classical_mm                   PP  n= 403 joint= 37.72% (untouched  37.22%) acc= 44.42% pb= 81.89% resc= 31 regr= 29 p=0.8974
+  classical_mm_pocket            ITT n= 408 joint= 41.42% (untouched  37.01%) acc= 48.53% pb= 82.84% resc= 31 regr= 13 p=0.0096
+  classical_mm_pocket            PP  n= 402 joint= 41.79% (untouched  37.31%) acc= 48.76% pb= 83.33% resc= 31 regr= 13 p=0.0096
+  classical_mm_pocket_tethered   ITT n= 408 joint= 43.38% (untouched  37.01%) acc= 51.72% pb= 83.33% resc= 34 regr=  8 p=0.0001
+  classical_mm_pocket_tethered   PP  n= 404 joint= 43.56% (untouched  37.13%) acc= 51.73% pb= 83.66% resc= 34 regr=  8 p=0.0001
+  mlmm_aimnet2_pocket            ITT n= 408 joint= 41.91% (untouched  37.01%) acc= 50.74% pb= 81.86% resc= 32 regr= 12 p=0.0037
+  mlmm_aimnet2_pocket            PP  n= 401 joint= 42.39% (untouched  37.41%) acc= 51.12% pb= 82.54% resc= 32 regr= 12 p=0.0037
+  pocket_aimnet2                 ITT n= 408 joint= 39.95% (untouched  37.01%) acc= 47.30% pb= 82.84% resc= 26 regr= 14 p=0.0807
+  pocket_aimnet2                 PP  n= 407 joint= 40.05% (untouched  37.10%) acc= 47.42% pb= 82.80% resc= 26 regr= 14 p=0.0807
+  pocket_aimnet2_tethered        ITT n= 408 joint= 41.91% (untouched  37.01%) acc= 50.00% pb= 82.60% resc= 31 regr= 11 p=0.0029
+  pocket_aimnet2_tethered        PP  n= 407 joint= 42.01% (untouched  37.10%) acc= 50.12% pb= 82.56% resc= 31 regr= 11 p=0.0029
+--- cohort special: N=210, scoreable-untouched=210
+  untouched                      ITT n= 210 joint= 46.67% (untouched  46.67%) acc= 57.14% pb= 74.76% resc=  0 regr=  0 p=1.0000
+  untouched                      PP  n= 210 joint= 46.67% (untouched  46.67%) acc= 57.14% pb= 74.76% resc=  0 regr=  0 p=1.0000
+  classical_mm                   ITT n= 210 joint= 22.38% (untouched  46.67%) acc= 24.29% pb= 72.38% resc=  6 regr= 57 p=0.0000
+  classical_mm                   PP  n= 204 joint= 22.06% (untouched  47.06%) acc= 23.53% pb= 73.04% resc=  6 regr= 57 p=0.0000
+  classical_mm_pocket            ITT n= 210 joint= 42.86% (untouched  46.67%) acc= 50.00% pb= 83.81% resc= 11 regr= 19 p=0.2005
+  classical_mm_pocket            PP  n= 203 joint= 41.87% (untouched  45.81%) acc= 48.77% pb= 83.74% resc= 11 regr= 19 p=0.2005
+  classical_mm_pocket_tethered   ITT n= 210 joint= 47.14% (untouched  46.67%) acc= 55.24% pb= 83.81% resc= 15 regr= 14 p=1.0000
+  classical_mm_pocket_tethered   PP  n= 209 joint= 46.89% (untouched  46.41%) acc= 55.02% pb= 83.73% resc= 15 regr= 14 p=1.0000
+  mlmm_aimnet2_pocket            ITT n= 210 joint= 45.24% (untouched  46.67%) acc= 48.10% pb= 84.29% resc= 10 regr= 13 p=0.6776
+  mlmm_aimnet2_pocket            PP  n= 196 joint= 45.41% (untouched  46.94%) acc= 47.96% pb= 84.69% resc= 10 regr= 13 p=0.6776
+  pocket_aimnet2                 ITT n= 210 joint= 47.14% (untouched  46.67%) acc= 50.48% pb= 89.05% resc= 16 regr= 15 p=1.0000
+  pocket_aimnet2                 PP  n= 210 joint= 47.14% (untouched  46.67%) acc= 50.48% pb= 89.05% resc= 16 regr= 15 p=1.0000
+  pocket_aimnet2_tethered        ITT n= 210 joint= 51.90% (untouched  46.67%) acc= 56.19% pb= 87.62% resc= 16 regr=  5 p=0.0266
+  pocket_aimnet2_tethered        PP  n= 210 joint= 51.90% (untouched  46.67%) acc= 56.19% pb= 87.62% resc= 16 regr=  5 p=0.0266
+GATE all      ITT n_eval=620 base=40.16% gated=47.10% resc=43 regr=0 trig=184 trig_failed=2
+GATE all      PP  n_eval=618 base=40.29% gated=47.25% resc=43 regr=0 trig=184 trig_failed=2
+GATE clean    ITT n_eval=408 base=37.01% gated=44.12% resc=29 regr=0 trig=129 trig_failed=0
+GATE clean    PP  n_eval=408 base=37.01% gated=44.12% resc=29 regr=0 trig=129 trig_failed=0
+GATE special  ITT n_eval=210 base=46.67% gated=53.33% resc=14 regr=0 trig=53 trig_failed=0
+GATE special  PP  n_eval=210 base=46.67% gated=53.33% resc=14 regr=0 trig=53 trig_failed=0

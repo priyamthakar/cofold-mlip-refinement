@@ -1,0 +1,26 @@
+{
+  "note": "Historical frozen Protocol v6 pre-specified primary holdout result (work/test_86_locked/scored_results.csv, unmodified)",
+  "cohort": "orig_clean_pockets",
+  "arm": "pocket_aimnet2_tethered",
+  "trigger": "pb_redock_fail",
+  "n_poses": 113,
+  "n_components": 36,
+  "base_joint_count": 50,
+  "final_joint_count": 53,
+  "base_joint_pct": 44.25,
+  "final_joint_pct": 46.9,
+  "rescues": 3,
+  "n_comp_improved": 3,
+  "pw_delta_pp": 2.65,
+  "pw_ci95_pp": [
+    0.0,
+    5.88
+  ],
+  "eq_delta_pp": 3.12,
+  "eq_ci95_pp": [
+    0.0,
+    7.29
+  ],
+  "comp_perm_p2": 0.25,
+  "raw_net": 0
+}

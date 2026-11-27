@@ -1,0 +1,365 @@
+{
+  "dock_gate": {
+    "per_arm_rescues": {
+      "cpu_h_only_mmff94s": [
+        "boltz2:8br5"
+      ],
+      "cpu_lig_only_tethered_mmff94s": [
+        "boltz2:8br5",
+        "protenix:8hx4",
+        "protenix:8hxh",
+        "protenix:8hym",
+        "protenix:8hyp",
+        "protenix:8i2u",
+        "protenix:8j3c",
+        "protenix:8qel"
+      ],
+      "gpu_classical_mm_pocket_tethered": [
+        "boltz2:8br5",
+        "boltz2:8fwz",
+        "boltz2:8hx2",
+        "boltz2:8ix9",
+        "boltz2:8wjy",
+        "protenix:8gdk",
+        "protenix:8hxh",
+        "protenix:8hym",
+        "protenix:8hyp",
+        "protenix:8ix9",
+        "protenix:8j3c",
+        "protenix:8qel"
+      ],
+      "gpu_pocket_aimnet2_tethered": [
+        "boltz2:8br5",
+        "boltz2:8fwz",
+        "boltz2:8hx2",
+        "boltz2:8wjy",
+        "protenix:8gdk",
+        "protenix:8hxh",
+        "protenix:8hym",
+        "protenix:8i2u",
+        "protenix:8j3c",
+        "protenix:8qel"
+      ]
+    },
+    "per_arm_components": {
+      "cpu_h_only_mmff94s": [
+        "8atb__1__1.A__1.C"
+      ],
+      "cpu_lig_only_tethered_mmff94s": [
+        "8atb__1__1.A__1.C",
+        "8gwd__1__2.A__2.B_2.C",
+        "8qel__1__1.B__1.C"
+      ],
+      "gpu_classical_mm_pocket_tethered": [
+        "8atb__1__1.A__1.C",
+        "8fwz__1__1.B__1.E",
+        "8gcz__1__1.A__1.N",
+        "8gwd__1__2.A__2.B_2.C",
+        "8ix9__1__2.A__2.D_2.E_2.F",
+        "8qel__1__1.B__1.C",
+        "8wjy__1__1.A__1.B"
+      ],
+      "gpu_pocket_aimnet2_tethered": [
+        "8atb__1__1.A__1.C",
+        "8fwz__1__1.B__1.E",
+        "8gcz__1__1.A__1.N",
+        "8gwd__1__2.A__2.B_2.C",
+        "8qel__1__1.B__1.C",
+        "8wjy__1__1.A__1.B"
+      ]
+    },
+    "pairwise": {
+      "cpu_h_only_mmff94s__vs__cpu_lig_only_tethered_mmff94s": {
+        "gate_mode": "dock_gate",
+        "arm_a": "cpu_h_only_mmff94s",
+        "arm_b": "cpu_lig_only_tethered_mmff94s",
+        "n_a": 1,
+        "n_b": 8,
+        "n_pose_intersection": 1,
+        "n_pose_union": 8,
+        "pct_of_b_in_a": 12.5,
+        "pct_of_a_in_b": 100.0,
+        "pose_jaccard": 0.125,
+        "n_comp_a": 1,
+        "n_comp_b": 3,
+        "n_comp_intersection": 1,
+        "n_comp_union": 3,
+        "poses_in_intersection": "boltz2:8br5",
+        "poses_only_in_a": "",
+        "poses_only_in_b": "protenix:8hx4;protenix:8hxh;protenix:8hym;protenix:8hyp;protenix:8i2u;protenix:8j3c;protenix:8qel"
+      },
+      "cpu_h_only_mmff94s__vs__gpu_classical_mm_pocket_tethered": {
+        "gate_mode": "dock_gate",
+        "arm_a": "cpu_h_only_mmff94s",
+        "arm_b": "gpu_classical_mm_pocket_tethered",
+        "n_a": 1,
+        "n_b": 12,
+        "n_pose_intersection": 1,
+        "n_pose_union": 12,
+        "pct_of_b_in_a": 8.33,
+        "pct_of_a_in_b": 100.0,
+        "pose_jaccard": 0.0833,
+        "n_comp_a": 1,
+        "n_comp_b": 7,
+        "n_comp_intersection": 1,
+        "n_comp_union": 7,
+        "poses_in_intersection": "boltz2:8br5",
+        "poses_only_in_a": "",
+        "poses_only_in_b": "boltz2:8fwz;boltz2:8hx2;boltz2:8ix9;boltz2:8wjy;protenix:8gdk;protenix:8hxh;protenix:8hym;protenix:8hyp;protenix:8ix9;protenix:8j3c;protenix:8qel"
+      },
+      "cpu_h_only_mmff94s__vs__gpu_pocket_aimnet2_tethered": {
+        "gate_mode": "dock_gate",
+        "arm_a": "cpu_h_only_mmff94s",
+        "arm_b": "gpu_pocket_aimnet2_tethered",
+        "n_a": 1,
+        "n_b": 10,
+        "n_pose_intersection": 1,
+        "n_pose_union": 10,
+        "pct_of_b_in_a": 10.0,
+        "pct_of_a_in_b": 100.0,
+        "pose_jaccard": 0.1,
+        "n_comp_a": 1,
+        "n_comp_b": 6,
+        "n_comp_intersection": 1,
+        "n_comp_union": 6,
+        "poses_in_intersection": "boltz2:8br5",
+        "poses_only_in_a": "",
+        "poses_only_in_b": "boltz2:8fwz;boltz2:8hx2;boltz2:8wjy;protenix:8gdk;protenix:8hxh;protenix:8hym;protenix:8i2u;protenix:8j3c;protenix:8qel"
+      },
+      "cpu_lig_only_tethered_mmff94s__vs__gpu_classical_mm_pocket_tethered": {
+        "gate_mode": "dock_gate",
+        "arm_a": "cpu_lig_only_tethered_mmff94s",
+        "arm_b": "gpu_classical_mm_pocket_tethered",
+        "n_a": 8,
+        "n_b": 12,
+        "n_pose_intersection": 6,
+        "n_pose_union": 14,
+        "pct_of_b_in_a": 50.0,
+        "pct_of_a_in_b": 75.0,
+        "pose_jaccard": 0.4286,
+        "n_comp_a": 3,
+        "n_comp_b": 7,
+        "n_comp_intersection": 3,
+        "n_comp_union": 7,
+        "poses_in_intersection": "boltz2:8br5;protenix:8hxh;protenix:8hym;protenix:8hyp;protenix:8j3c;protenix:8qel",
+        "poses_only_in_a": "protenix:8hx4;protenix:8i2u",
+        "poses_only_in_b": "boltz2:8fwz;boltz2:8hx2;boltz2:8ix9;boltz2:8wjy;protenix:8gdk;protenix:8ix9"
+      },
+      "cpu_lig_only_tethered_mmff94s__vs__gpu_pocket_aimnet2_tethered": {
+        "gate_mode": "dock_gate",
+        "arm_a": "cpu_lig_only_tethered_mmff94s",
+        "arm_b": "gpu_pocket_aimnet2_tethered",
+        "n_a": 8,
+        "n_b": 10,
+        "n_pose_intersection": 6,
+        "n_pose_union": 12,
+        "pct_of_b_in_a": 60.0,
+        "pct_of_a_in_b": 75.0,
+        "pose_jaccard": 0.5,
+        "n_comp_a": 3,
+        "n_comp_b": 6,
+        "n_comp_intersection": 3,
+        "n_comp_union": 6,
+        "poses_in_intersection": "boltz2:8br5;protenix:8hxh;protenix:8hym;protenix:8i2u;protenix:8j3c;protenix:8qel",
+        "poses_only_in_a": "protenix:8hx4;protenix:8hyp",
+        "poses_only_in_b": "boltz2:8fwz;boltz2:8hx2;boltz2:8wjy;protenix:8gdk"
+      },
+      "gpu_classical_mm_pocket_tethered__vs__gpu_pocket_aimnet2_tethered": {
+        "gate_mode": "dock_gate",
+        "arm_a": "gpu_classical_mm_pocket_tethered",
+        "arm_b": "gpu_pocket_aimnet2_tethered",
+        "n_a": 12,
+        "n_b": 10,
+        "n_pose_intersection": 9,
+        "n_pose_union": 13,
+        "pct_of_b_in_a": 90.0,
+        "pct_of_a_in_b": 75.0,
+        "pose_jaccard": 0.6923,
+        "n_comp_a": 7,
+        "n_comp_b": 6,
+        "n_comp_intersection": 6,
+        "n_comp_union": 7,
+        "poses_in_intersection": "boltz2:8br5;boltz2:8fwz;boltz2:8hx2;boltz2:8wjy;protenix:8gdk;protenix:8hxh;protenix:8hym;protenix:8j3c;protenix:8qel",
+        "poses_only_in_a": "boltz2:8ix9;protenix:8hyp;protenix:8ix9",
+        "poses_only_in_b": "protenix:8i2u"
+      }
+    }
+  },
+  "redock_gate": {
+    "per_arm_rescues": {
+      "cpu_h_only_mmff94s": [
+        "boltz2:8br5"
+      ],
+      "cpu_lig_only_tethered_mmff94s": [
+        "boltz2:8br5",
+        "protenix:8hxh",
+        "protenix:8hym",
+        "protenix:8hyp",
+        "protenix:8i2u",
+        "protenix:8j3c",
+        "protenix:8qel"
+      ],
+      "gpu_classical_mm_pocket_tethered": [
+        "boltz2:8br5",
+        "boltz2:8hx2",
+        "boltz2:8ix9",
+        "boltz2:8wjy",
+        "protenix:8hxh",
+        "protenix:8hym",
+        "protenix:8hyp",
+        "protenix:8ix9",
+        "protenix:8j3c",
+        "protenix:8qel"
+      ],
+      "gpu_pocket_aimnet2_tethered": [
+        "boltz2:8br5",
+        "boltz2:8hx2",
+        "boltz2:8wjy",
+        "protenix:8hxh",
+        "protenix:8hym",
+        "protenix:8i2u",
+        "protenix:8j3c",
+        "protenix:8qel"
+      ]
+    },
+    "per_arm_components": {
+      "cpu_h_only_mmff94s": [
+        "8atb__1__1.A__1.C"
+      ],
+      "cpu_lig_only_tethered_mmff94s": [
+        "8atb__1__1.A__1.C",
+        "8gwd__1__2.A__2.B_2.C",
+        "8qel__1__1.B__1.C"
+      ],
+      "gpu_classical_mm_pocket_tethered": [
+        "8atb__1__1.A__1.C",
+        "8gwd__1__2.A__2.B_2.C",
+        "8ix9__1__2.A__2.D_2.E_2.F",
+        "8qel__1__1.B__1.C",
+        "8wjy__1__1.A__1.B"
+      ],
+      "gpu_pocket_aimnet2_tethered": [
+        "8atb__1__1.A__1.C",
+        "8gwd__1__2.A__2.B_2.C",
+        "8qel__1__1.B__1.C",
+        "8wjy__1__1.A__1.B"
+      ]
+    },
+    "pairwise": {
+      "cpu_h_only_mmff94s__vs__cpu_lig_only_tethered_mmff94s": {
+        "gate_mode": "redock_gate",
+        "arm_a": "cpu_h_only_mmff94s",
+        "arm_b": "cpu_lig_only_tethered_mmff94s",
+        "n_a": 1,
+        "n_b": 7,
+        "n_pose_intersection": 1,
+        "n_pose_union": 7,
+        "pct_of_b_in_a": 14.29,
+        "pct_of_a_in_b": 100.0,
+        "pose_jaccard": 0.1429,
+        "n_comp_a": 1,
+        "n_comp_b": 3,
+        "n_comp_intersection": 1,
+        "n_comp_union": 3,
+        "poses_in_intersection": "boltz2:8br5",
+        "poses_only_in_a": "",
+        "poses_only_in_b": "protenix:8hxh;protenix:8hym;protenix:8hyp;protenix:8i2u;protenix:8j3c;protenix:8qel"
+      },
+      "cpu_h_only_mmff94s__vs__gpu_classical_mm_pocket_tethered": {
+        "gate_mode": "redock_gate",
+        "arm_a": "cpu_h_only_mmff94s",
+        "arm_b": "gpu_classical_mm_pocket_tethered",
+        "n_a": 1,
+        "n_b": 10,
+        "n_pose_intersection": 1,
+        "n_pose_union": 10,
+        "pct_of_b_in_a": 10.0,
+        "pct_of_a_in_b": 100.0,
+        "pose_jaccard": 0.1,
+        "n_comp_a": 1,
+        "n_comp_b": 5,
+        "n_comp_intersection": 1,
+        "n_comp_union": 5,
+        "poses_in_intersection": "boltz2:8br5",
+        "poses_only_in_a": "",
+        "poses_only_in_b": "boltz2:8hx2;boltz2:8ix9;boltz2:8wjy;protenix:8hxh;protenix:8hym;protenix:8hyp;protenix:8ix9;protenix:8j3c;protenix:8qel"
+      },
+      "cpu_h_only_mmff94s__vs__gpu_pocket_aimnet2_tethered": {
+        "gate_mode": "redock_gate",
+        "arm_a": "cpu_h_only_mmff94s",
+        "arm_b": "gpu_pocket_aimnet2_tethered",
+        "n_a": 1,
+        "n_b": 8,
+        "n_pose_intersection": 1,
+        "n_pose_union": 8,
+        "pct_of_b_in_a": 12.5,
+        "pct_of_a_in_b": 100.0,
+        "pose_jaccard": 0.125,
+        "n_comp_a": 1,
+        "n_comp_b": 4,
+        "n_comp_intersection": 1,
+        "n_comp_union": 4,
+        "poses_in_intersection": "boltz2:8br5",
+        "poses_only_in_a": "",
+        "poses_only_in_b": "boltz2:8hx2;boltz2:8wjy;protenix:8hxh;protenix:8hym;protenix:8i2u;protenix:8j3c;protenix:8qel"
+      },
+      "cpu_lig_only_tethered_mmff94s__vs__gpu_classical_mm_pocket_tethered": {
+        "gate_mode": "redock_gate",
+        "arm_a": "cpu_lig_only_tethered_mmff94s",
+        "arm_b": "gpu_classical_mm_pocket_tethered",
+        "n_a": 7,
+        "n_b": 10,
+        "n_pose_intersection": 6,
+        "n_pose_union": 11,
+        "pct_of_b_in_a": 60.0,
+        "pct_of_a_in_b": 85.71,
+        "pose_jaccard": 0.5455,
+        "n_comp_a": 3,
+        "n_comp_b": 5,
+        "n_comp_intersection": 3,
+        "n_comp_union": 5,
+        "poses_in_intersection": "boltz2:8br5;protenix:8hxh;protenix:8hym;protenix:8hyp;protenix:8j3c;protenix:8qel",
+        "poses_only_in_a": "protenix:8i2u",
+        "poses_only_in_b": "boltz2:8hx2;boltz2:8ix9;boltz2:8wjy;protenix:8ix9"
+      },
+      "cpu_lig_only_tethered_mmff94s__vs__gpu_pocket_aimnet2_tethered": {
+        "gate_mode": "redock_gate",
+        "arm_a": "cpu_lig_only_tethered_mmff94s",
+        "arm_b": "gpu_pocket_aimnet2_tethered",
+        "n_a": 7,
+        "n_b": 8,
+        "n_pose_intersection": 6,
+        "n_pose_union": 9,
+        "pct_of_b_in_a": 75.0,
+        "pct_of_a_in_b": 85.71,
+        "pose_jaccard": 0.6667,
+        "n_comp_a": 3,
+        "n_comp_b": 4,
+        "n_comp_intersection": 3,
+        "n_comp_union": 4,
+        "poses_in_intersection": "boltz2:8br5;protenix:8hxh;protenix:8hym;protenix:8i2u;protenix:8j3c;protenix:8qel",
+        "poses_only_in_a": "protenix:8hyp",
+        "poses_only_in_b": "boltz2:8hx2;boltz2:8wjy"
+      },
+      "gpu_classical_mm_pocket_tethered__vs__gpu_pocket_aimnet2_tethered": {
+        "gate_mode": "redock_gate",
+        "arm_a": "gpu_classical_mm_pocket_tethered",
+        "arm_b": "gpu_pocket_aimnet2_tethered",
+        "n_a": 10,
+        "n_b": 8,
+        "n_pose_intersection": 7,
+        "n_pose_union": 11,
+        "pct_of_b_in_a": 87.5,
+        "pct_of_a_in_b": 70.0,
+        "pose_jaccard": 0.6364,
+        "n_comp_a": 5,
+        "n_comp_b": 4,
+        "n_comp_intersection": 4,
+        "n_comp_union": 5,
+        "poses_in_intersection": "boltz2:8br5;boltz2:8hx2;boltz2:8wjy;protenix:8hxh;protenix:8hym;protenix:8j3c;protenix:8qel",
+        "poses_only_in_a": "boltz2:8ix9;protenix:8hyp;protenix:8ix9",
+        "poses_only_in_b": "protenix:8i2u"
+      }
+    }
+  }
+}

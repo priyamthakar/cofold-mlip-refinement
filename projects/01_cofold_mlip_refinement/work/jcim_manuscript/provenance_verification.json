@@ -1,0 +1,63 @@
+{
+  "payload_sha256_match": true,
+  "payload_sha256": "21db0cf5ed172e207aeb07ff454dbef2b099f81d8f8e7d3ca879a617655d392b",
+  "file_bytes_sha256": "7e3504d5a1216305ccd3b09ba6e570f57db41b7896bea4fa16ea31fe5c431dfe",
+  "split_sha256_match": true,
+  "dev_scored_sha256_match": true,
+  "dev_parity_sha256_match": true,
+  "all_7_source_sha256_match": true,
+  "source_checks": {
+    "extract_runs_n_poses.py": {
+      "expected": "18b142729779bc2a0a08a1d070f4e946b8f645073562095be9b8d7f10a65cbcf",
+      "actual": "18b142729779bc2a0a08a1d070f4e946b8f645073562095be9b8d7f10a65cbcf",
+      "match": true
+    },
+    "refine_poses.py": {
+      "expected": "9ba4a08d432a653ebdbf2ca97ce2962bc54ca0e592841e58124f7d086b22b9a2",
+      "actual": "9ba4a08d432a653ebdbf2ca97ce2962bc54ca0e592841e58124f7d086b22b9a2",
+      "match": true
+    },
+    "score_poses.py": {
+      "expected": "7d890b425d477b6d7fc97a6e6a8009923f7d2b519720e56b4f395fb8eb59caf8",
+      "actual": "7d890b425d477b6d7fc97a6e6a8009923f7d2b519720e56b4f395fb8eb59caf8",
+      "match": true
+    },
+    "analyze_pilot.py": {
+      "expected": "213d2e8003acb1e5bb1877b1bc3b4425b62555a9b843f2162301669bfed2b3ca",
+      "actual": "213d2e8003acb1e5bb1877b1bc3b4425b62555a9b843f2162301669bfed2b3ca",
+      "match": true
+    },
+    "gate_and_figures.py": {
+      "expected": "5203b15ceb7967b67f48e27427df02b1b8eafffbe2d831b27656c6af114e300d",
+      "actual": "5203b15ceb7967b67f48e27427df02b1b8eafffbe2d831b27656c6af114e300d",
+      "match": true
+    },
+    "preflight_chemistry.py": {
+      "expected": "c2c191108f2d2073d100b4690aabb35e7774b65e2b2f06f6999cbb53031d066f",
+      "actual": "c2c191108f2d2073d100b4690aabb35e7774b65e2b2f06f6999cbb53031d066f",
+      "match": true
+    },
+    "verify_dev310_readiness.py": {
+      "expected": "f76b0474897aad2c0c9691ac007ed04f6d955794deb0523d35e24521a4c5b4b6",
+      "actual": "f76b0474897aad2c0c9691ac007ed04f6d955794deb0523d35e24521a4c5b4b6",
+      "match": true
+    }
+  },
+  "dev_test_overlaps": {
+    "target": 0,
+    "entry_pdb_id": 0,
+    "component": 0,
+    "ligand_ccd_code": 0,
+    "ligand_smiles": 0,
+    "murcko_scaffold": 0
+  },
+  "all_overlaps_zero": true,
+  "dev_release_date_range": [
+    "2023-06-07",
+    "2024-05-29"
+  ],
+  "test_release_date_range": [
+    "2023-06-07",
+    "2024-05-29"
+  ]
+}

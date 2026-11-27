@@ -1,0 +1,231 @@
+{
+    "model_ligands": [
+        "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm_pocket/boltz2/8hd3__1__1.A__1.C/seed-195412482_sample-0_ligand.sdf"
+    ],
+    "reference_ligands": [
+        "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8hd3__1__1.A__1.C/ligand_files/1.C.sdf"
+    ],
+    "lddt_pli": {
+        "assigned_scores": [
+            {
+                "score": 0.5611227750778198,
+                "coverage": 1.0,
+                "lddt_pli_n_contacts": 953,
+                "model_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm_pocket/boltz2/8hd3__1__1.A__1.C/seed-195412482_sample-0_ligand.sdf",
+                "reference_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8hd3__1__1.A__1.C/ligand_files/1.C.sdf"
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {}
+    },
+    "rmsd": {
+        "assigned_scores": [
+            {
+                "score": 2.519784450531006,
+                "coverage": 1.0,
+                "lddt_lp": 0.8282674772036475,
+                "bb_rmsd": 0.6483880281448364,
+                "model_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm_pocket/boltz2/8hd3__1__1.A__1.C/seed-195412482_sample-0_ligand.sdf",
+                "reference_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8hd3__1__1.A__1.C/ligand_files/1.C.sdf",
+                "chain_mapping": {
+                    "1.A": "A"
+                },
+                "bs_ref_res": [
+                    "1.A.52.",
+                    "1.A.55.",
+                    "1.A.56.",
+                    "1.A.58.",
+                    "1.A.59.",
+                    "1.A.62.",
+                    "1.A.96.",
+                    "1.A.97.",
+                    "1.A.100.",
+                    "1.A.103.",
+                    "1.A.104.",
+                    "1.A.116.",
+                    "1.A.120.",
+                    "1.A.125.",
+                    "1.A.133.",
+                    "1.A.137.",
+                    "1.A.215.",
+                    "1.A.218.",
+                    "1.A.229.",
+                    "1.A.237."
+                ],
+                "bs_ref_res_mapped": [
+                    "1.A.52.",
+                    "1.A.55.",
+                    "1.A.56.",
+                    "1.A.58.",
+                    "1.A.59.",
+                    "1.A.62.",
+                    "1.A.96.",
+                    "1.A.97.",
+                    "1.A.100.",
+                    "1.A.103.",
+                    "1.A.104.",
+                    "1.A.116.",
+                    "1.A.120.",
+                    "1.A.125.",
+                    "1.A.133.",
+                    "1.A.137.",
+                    "1.A.215.",
+                    "1.A.218.",
+                    "1.A.229.",
+                    "1.A.237."
+                ],
+                "bs_mdl_res_mapped": [
+                    "A.52.",
+                    "A.55.",
+                    "A.56.",
+                    "A.58.",
+                    "A.59.",
+                    "A.62.",
+                    "A.96.",
+                    "A.97.",
+                    "A.100.",
+                    "A.103.",
+                    "A.104.",
+                    "A.116.",
+                    "A.120.",
+                    "A.125.",
+                    "A.133.",
+                    "A.137.",
+                    "A.215.",
+                    "A.218.",
+                    "A.229.",
+                    "A.237."
+                ],
+                "inconsistent_residues": [],
+                "transform": [
+                    [
+                        0.12042994797229767,
+                        -0.5198396444320679,
+                        -0.845732569694519,
+                        -21.499019622802734
+                    ],
+                    [
+                        0.3393849730491638,
+                        -0.7790414094924927,
+                        0.5271742939949036,
+                        -14.323624610900879
+                    ],
+                    [
+                        -0.9329068660736084,
+                        -0.3505164086818695,
+                        0.08260594308376312,
+                        49.08848190307617
+                    ],
+                    [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ]
+                ]
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {}
+    },
+    "chem_groups": [
+        [
+            "1.A"
+        ]
+    ],
+    "chem_mapping": [
+        [
+            "A"
+        ]
+    ],
+    "mdl_chains_without_chem_mapping": [],
+    "model_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "reference_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "arguments": {
+        "model": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm_pocket/boltz2/8hd3__1__1.A__1.C/seed-195412482_sample-0_receptor.pdb",
+        "model_ligands": [
+            "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/classical_mm_pocket/boltz2/8hd3__1__1.A__1.C/seed-195412482_sample-0_ligand.sdf"
+        ],
+        "reference": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8hd3__1__1.A__1.C/receptor.cif",
+        "reference_ligands": [
+            "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8hd3__1__1.A__1.C/ligand_files/1.C.sdf"
+        ],
+        "output": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ost_scores/classical_mm_pocket_boltz2_8hd3__1__1.A__1.C_s195412482_p0.json",
+        "model_format": null,
+        "reference_format": null,
+        "output_format": "json",
+        "output_by_model_ligand": false,
+        "csv_extra_header": null,
+        "csv_extra_data": null,
+        "model_biounit": null,
+        "reference_biounit": null,
+        "fault_tolerant": false,
+        "residue_number_alignment": false,
+        "substructure_match": false,
+        "coverage_delta": 0.2,
+        "verbosity": 2,
+        "full_results": false,
+        "lddt_pli": true,
+        "lddt_pli_radius": 6.0,
+        "lddt_pli_add_mdl_contacts": true,
+        "rmsd": true,
+        "radius": 4.0,
+        "lddt_lp_radius": 15.0,
+        "full_bs_search": false,
+        "max_symmetries": 10000.0,
+        "min_pep_length": 6,
+        "min_nuc_length": 4,
+        "chem_group_seqid_thresh": 95.0,
+        "chem_map_seqid_thresh": 70.0,
+        "seqres": null,
+        "trg_seqres_mapping": null
+    },
+    "log": [
+        {
+            "message": "Loading data",
+            "level": "Script"
+        },
+        {
+            "message": "Computing LDDT-PLI scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        },
+        {
+            "message": "Computing BiSyRMSD scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        }
+    ],
+    "ost_version": "2.12.0",
+    "status": "SUCCESS"
+}

@@ -1,0 +1,53 @@
+
+################ test_86_locked: N=172 poses, 86 targets, 52 components
+largest components (poses): {'8gwd__1__2.A__2.B_2.C': np.int64(20), '7z9t__1__1.A__1.C': np.int64(10), '8atb__1__1.A__1.C': np.int64(8), '8fwz__1__1.B__1.E': np.int64(8), '8uob__1__1.A__1.B': np.int64(8), '8gcz__1__1.A__1.N': np.int64(4)} | median comp size 2.0 | top1 share 11.6%
+largest components (targets): {'8gwd__1__2.A__2.B_2.C': np.int64(10), '7z9t__1__1.A__1.C': np.int64(5), '8atb__1__1.A__1.C': np.int64(4), '8fwz__1__1.B__1.E': np.int64(4), '8uob__1__1.A__1.B': np.int64(4), '8gcz__1__1.A__1.N': np.int64(2)}
+[all    ] pocket_aimnet2_tethered      n=172 base=38.95% gated=44.19% resc=9 regr=0 eligible(correct&PBfail)=26 trig=67 | pose-McNemar p=0.0039 target-McNemar p=0.0039 | comp sign-flip exact p2=0.1250 p1=0.0625 nz-comps=4 | pw 5.23 [0.61,11.11] P(<=0)=0.0157 P(==0)=0.0157| eq 2.74 [0.24,5.96] P(<=0)=0.0157
+     rescues per component: {'8gwd__1__2.A__2.B_2.C': np.int64(6), '8atb__1__1.A__1.C': np.int64(1), '8qel__1__1.B__1.C': np.int64(1), '8wjy__1__1.A__1.B': np.int64(1)} | share of top comp 67%
+     drop top comp 8gwd__1__2.A__2.B_2.C: n=152 base=38.16% gated=40.13% resc=3 | exact comp p2=0.2500 | eq 2.21 [0.00,5.15] pw 1.97 [0.00,4.41]
+[all    ] classical_mm_pocket_tethered n=172 base=38.95% gated=44.77% resc=10 regr=0 eligible(correct&PBfail)=26 trig=67 | pose-McNemar p=0.0020 target-McNemar p=0.0039 | comp sign-flip exact p2=0.0625 p1=0.0312 nz-comps=5 | pw 5.81 [1.16,11.05] P(<=0)=0.0054 P(==0)=0.0054| eq 4.57 [0.72,9.62] P(<=0)=0.0054
+     rescues per component: {'8gwd__1__2.A__2.B_2.C': np.int64(5), '8ix9__1__2.A__2.D_2.E_2.F': np.int64(2), '8atb__1__1.A__1.C': np.int64(1), '8qel__1__1.B__1.C': np.int64(1), '8wjy__1__1.A__1.B': np.int64(1)} | share of top comp 50%
+[clean  ] pocket_aimnet2_tethered      n=113 base=44.25% gated=46.90% resc=3 regr=0 eligible(correct&PBfail)=13 trig=39 | pose-McNemar p=0.2500 target-McNemar p=0.2500 | comp sign-flip exact p2=0.2500 p1=0.1250 nz-comps=3 | pw 2.65 [0.00,5.88] P(<=0)=0.0445 P(==0)=0.0445| eq 3.12 [0.00,7.29] P(<=0)=0.0445
+     rescues per component: {'8atb__1__1.A__1.C': np.int64(1), '8qel__1__1.B__1.C': np.int64(1), '8wjy__1__1.A__1.B': np.int64(1)} | share of top comp 33%
+     drop top comp 8atb__1__1.A__1.C: n=105 base=42.86% gated=44.76% resc=2 | exact comp p2=0.5000 | eq 2.86 [0.00,7.14] pw 1.90 [0.00,5.10]
+[clean  ] classical_mm_pocket_tethered n=113 base=44.25% gated=46.90% resc=3 regr=0 eligible(correct&PBfail)=13 trig=39 | pose-McNemar p=0.2500 target-McNemar p=0.2500 | comp sign-flip exact p2=0.2500 p1=0.1250 nz-comps=3 | pw 2.65 [0.00,5.88] P(<=0)=0.0445 P(==0)=0.0445| eq 3.12 [0.00,7.29] P(<=0)=0.0445
+     rescues per component: {'8atb__1__1.A__1.C': np.int64(1), '8qel__1__1.B__1.C': np.int64(1), '8wjy__1__1.A__1.B': np.int64(1)} | share of top comp 33%
+[special] pocket_aimnet2_tethered      n=59 base=28.81% gated=38.98% resc=6 regr=0 eligible(correct&PBfail)=13 trig=28 | pose-McNemar p=0.0312 target-McNemar p=0.0312 | comp sign-flip exact p2=1.0000 p1=0.5000 nz-comps=1 | pw 10.17 [0.00,19.57] P(<=0)=0.3572 P(==0)=0.3572| eq 1.58 [0.00,4.74] P(<=0)=0.3572
+     rescues per component: {'8gwd__1__2.A__2.B_2.C': np.int64(6)} | share of top comp 100%
+[special] classical_mm_pocket_tethered n=59 base=28.81% gated=40.68% resc=7 regr=0 eligible(correct&PBfail)=13 trig=28 | pose-McNemar p=0.0156 target-McNemar p=0.0312 | comp sign-flip exact p2=0.5000 p1=0.2500 nz-comps=2 | pw 11.86 [0.00,20.78] P(<=0)=0.1190 P(==0)=0.1190| eq 6.58 [0.00,18.42] P(<=0)=0.1190
+     rescues per component: {'8gwd__1__2.A__2.B_2.C': np.int64(5), '8ix9__1__2.A__2.D_2.E_2.F': np.int64(2)} | share of top comp 71%
+
+################ dev_310: N=620 poses, 310 targets, 34 components
+largest components (poses): {'7fw3__1__1.A__1.B': np.int64(404), '7fti__1__1.A__1.C': np.int64(22), '8j5x__1__1.A__1.B': np.int64(16), '8fz1__1__1.A__1.G_1.I_1.K': np.int64(16), '7ya4__1__1.A__1.E_1.F': np.int64(12), '8aw1__1__1.A__1.C': np.int64(12)} | median comp size 6.0 | top1 share 65.2%
+largest components (targets): {'7fw3__1__1.A__1.B': np.int64(202), '7fti__1__1.A__1.C': np.int64(11), '8j5x__1__1.A__1.B': np.int64(8), '8fz1__1__1.A__1.G_1.I_1.K': np.int64(8), '7ya4__1__1.A__1.E_1.F': np.int64(6), '8aw1__1__1.A__1.C': np.int64(6)}
+[all    ] pocket_aimnet2_tethered      n=620 base=40.16% gated=47.10% resc=43 regr=0 eligible(correct&PBfail)=90 trig=184 | pose-McNemar p=0.0000 target-McNemar p=0.0000 | comp sign-flip exact p2=0.0005 p1=0.0002 nz-comps=12 | pw 6.94 [3.38,8.36] P(<=0)=0.0000 P(==0)=0.0000| eq 8.50 [3.90,13.89] P(<=0)=0.0000
+     rescues per component: {'7fw3__1__1.A__1.B': np.int64(31), '8q2u__1__1.A__1.C': np.int64(2), '8aw1__1__1.A__1.C': np.int64(1), '7yqf__1__1.B__1.J_1.K': np.int64(1), '8bvx__1__1.A__1.D_1.F': np.int64(1), '8c1m__1__1.A__1.C': np.int64(1), '8e1o__1__1.A__1.D': np.int64(1), '8cvc__1__1.A__1.C_1.J_1.O_1.P': np.int64(1), '8fz1__1__1.A__1.G_1.I_1.K': np.int64(1), '8gkf__1__1.A__1.J': np.int64(1), '8h7r__1__1.A__1.B': np.int64(1), '9eun__1__1.A__1.E': np.int64(1)} | share of top comp 72%
+     drop top comp 7fw3__1__1.A__1.B: n=216 base=43.06% gated=48.61% resc=12 | exact comp p2=0.0010 | eq 8.52 [3.79,14.08] pw 5.56 [2.75,9.18]
+[all    ] classical_mm_pocket_tethered n=620 base=40.16% gated=47.42% resc=45 regr=0 eligible(correct&PBfail)=90 trig=184 | pose-McNemar p=0.0000 target-McNemar p=0.0000 | comp sign-flip exact p2=0.0005 p1=0.0002 nz-comps=12 | pw 7.26 [3.69,8.79] P(<=0)=0.0000 P(==0)=0.0000| eq 8.49 [3.91,13.84] P(<=0)=0.0000
+     rescues per component: {'7fw3__1__1.A__1.B': np.int64(32), '8fz1__1__1.A__1.G_1.I_1.K': np.int64(2), '8q2u__1__1.A__1.C': np.int64(2), '7yqf__1__1.B__1.J_1.K': np.int64(1), '8aw1__1__1.A__1.C': np.int64(1), '8a2p__1__1.A__1.B': np.int64(1), '8cvc__1__1.A__1.C_1.J_1.O_1.P': np.int64(1), '8bvx__1__1.A__1.D_1.F': np.int64(1), '8e1o__1__1.A__1.D': np.int64(1), '8gkf__1__1.A__1.J': np.int64(1), '8h7r__1__1.A__1.B': np.int64(1), '9eun__1__1.A__1.E': np.int64(1)} | share of top comp 71%
+[clean  ] pocket_aimnet2_tethered      n=408 base=37.01% gated=44.12% resc=29 regr=0 eligible(correct&PBfail)=68 trig=129 | pose-McNemar p=0.0000 target-McNemar p=0.0000 | comp sign-flip exact p2=0.0078 p1=0.0039 nz-comps=8 | pw 7.11 [2.65,9.00] P(<=0)=0.0000 P(==0)=0.0000| eq 7.09 [2.77,12.34] P(<=0)=0.0000
+     rescues per component: {'7fw3__1__1.A__1.B': np.int64(21), '8q2u__1__1.A__1.C': np.int64(2), '8bvx__1__1.A__1.D_1.F': np.int64(1), '8aw1__1__1.A__1.C': np.int64(1), '8c1m__1__1.A__1.C': np.int64(1), '8e1o__1__1.A__1.D': np.int64(1), '8gkf__1__1.A__1.J': np.int64(1), '8h7r__1__1.A__1.B': np.int64(1)} | share of top comp 72%
+     drop top comp 7fw3__1__1.A__1.B: n=152 base=39.47% gated=44.74% resc=8 | exact comp p2=0.0156 | eq 7.05 [2.56,12.50] pw 5.26 [1.91,10.00]
+[clean  ] classical_mm_pocket_tethered n=408 base=37.01% gated=44.61% resc=31 regr=0 eligible(correct&PBfail)=68 trig=129 | pose-McNemar p=0.0000 target-McNemar p=0.0000 | comp sign-flip exact p2=0.0039 p1=0.0020 nz-comps=9 | pw 7.60 [3.31,9.42] P(<=0)=0.0000 P(==0)=0.0000| eq 6.92 [2.79,11.91] P(<=0)=0.0000
+     rescues per component: {'7fw3__1__1.A__1.B': np.int64(22), '8q2u__1__1.A__1.C': np.int64(2), '8a2p__1__1.A__1.B': np.int64(1), '8bvx__1__1.A__1.D_1.F': np.int64(1), '8aw1__1__1.A__1.C': np.int64(1), '8e1o__1__1.A__1.D': np.int64(1), '8fz1__1__1.A__1.G_1.I_1.K': np.int64(1), '8gkf__1__1.A__1.J': np.int64(1), '8h7r__1__1.A__1.B': np.int64(1)} | share of top comp 71%
+[special] pocket_aimnet2_tethered      n=210 base=46.67% gated=53.33% resc=14 regr=0 eligible(correct&PBfail)=22 trig=53 | pose-McNemar p=0.0001 target-McNemar p=0.0002 | comp sign-flip exact p2=0.0625 p1=0.0312 nz-comps=5 | pw 6.67 [2.41,12.00] P(<=0)=0.0027 P(==0)=0.0027| eq 13.97 [2.33,28.98] P(<=0)=0.0027
+     rescues per component: {'7fw3__1__1.A__1.B': np.int64(10), '7yqf__1__1.B__1.J_1.K': np.int64(1), '8cvc__1__1.A__1.C_1.J_1.O_1.P': np.int64(1), '8fz1__1__1.A__1.G_1.I_1.K': np.int64(1), '9eun__1__1.A__1.E': np.int64(1)} | share of top comp 71%
+     drop top comp 7fw3__1__1.A__1.B: n=64 base=51.56% gated=57.81% resc=4 | exact comp p2=0.1250 | eq 14.44 [2.22,30.00] pw 6.25 [1.30,14.81]
+[special] classical_mm_pocket_tethered n=210 base=46.67% gated=53.33% resc=14 regr=0 eligible(correct&PBfail)=22 trig=53 | pose-McNemar p=0.0001 target-McNemar p=0.0002 | comp sign-flip exact p2=0.0625 p1=0.0312 nz-comps=5 | pw 6.67 [2.41,12.00] P(<=0)=0.0027 P(==0)=0.0027| eq 13.97 [2.33,28.98] P(<=0)=0.0027
+     rescues per component: {'7fw3__1__1.A__1.B': np.int64(10), '7yqf__1__1.B__1.J_1.K': np.int64(1), '8cvc__1__1.A__1.C_1.J_1.O_1.P': np.int64(1), '8fz1__1__1.A__1.G_1.I_1.K': np.int64(1), '9eun__1__1.A__1.E': np.int64(1)} | share of top comp 71%
+
+######## nested_loco_folds in frozen_gate_config.json: 27 folds
+selected arms: {'pocket_aimnet2_tethered': np.int64(26), 'classical_mm_pocket_tethered': np.int64(1)} | selected_pb: {True: np.int64(27)} | thresh: {999.0: np.int64(27)}
+total rescues 28 regr 0 failed 1
+   held_out_component  held_out_rescues  held_out_eq_comp_net_gain
+    7fw3__1__1.A__1.B                21                    0.08203
+    8q2u__1__1.A__1.C                 2                    0.25000
+8bvx__1__1.A__1.D_1.F                 1                    0.25000
+    8gkf__1__1.A__1.J                 1                    0.50000
+    8h7r__1__1.A__1.B                 1                    0.25000
+    8e1o__1__1.A__1.D                 1                    0.25000
+    8aw1__1__1.A__1.C                 1                    0.08333
+    7uad__1__1.A__1.B                 0                    0.00000
+components with >=1 rescue: 7 of 27 | top1 share 75%
+mean fold eq gain 0.06168  (config says 0.06168); excluding 7fw3 fold: 0.06090 ; excluding top 2: 0.03661
+nested LOCO eq-comp gain over 27 held-out comps: mean 6.17 pp, bootstrap 95% CI [2.15, 11.11]

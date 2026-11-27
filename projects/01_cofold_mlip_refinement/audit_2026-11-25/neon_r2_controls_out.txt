@@ -1,0 +1,88 @@
+=== 1. LOCAL CPU CONTROLS (H-ONLY RELAX & LIGAND-ONLY TETHERED MMFF94s) ON ALL 11 UNION RESCUES ===
+  boltz2   8br5__1__1.A__1.E          | untouched: minHH=0.980 nonArom=[]
+    H-only MMFF (105.0ms, dE=   84.5 kcal, hvShift=0.0033A): minHH=1.617 nonArom=[]
+    LigTeth MMFF( 75.5ms, dE=  117.5 kcal, hvShift=0.2816A): minHH=2.409 nonArom=[]
+  boltz2   8hx2__1__1.A__1.B_1.C      | untouched: minHH=1.798 nonArom=[(6, 0.025)]
+    H-only MMFF ( 99.7ms, dE=   14.8 kcal, hvShift=0.0035A): minHH=1.968 nonArom=[(6, 0.025), (6, 0.008)]
+    LigTeth MMFF( 70.4ms, dE=   48.5 kcal, hvShift=0.3463A): minHH=2.274 nonArom=[(6, 0.027), (6, 0.013)]
+  boltz2   8ix9__1__2.A__2.D_2.E_2.F  | untouched: minHH=1.839 nonArom=[(6, 0.029), (5, 0.242), (5, 0.256)]
+    H-only MMFF (198.5ms, dE=   26.4 kcal, hvShift=0.0030A): minHH=2.038 nonArom=[(6, 0.03), (5, 0.242), (5, 0.257)]
+    LigTeth MMFF(198.5ms, dE=   81.7 kcal, hvShift=0.4930A): minHH=2.104 nonArom=[(6, 0.028), (5, 0.23), (5, 0.248)]
+  boltz2   8wjy__1__1.A__1.B          | untouched: minHH=2.034 nonArom=[(6, 0.325)]
+    H-only MMFF (100.3ms, dE=   15.8 kcal, hvShift=0.0032A): minHH=2.354 nonArom=[(6, 0.326)]
+    LigTeth MMFF( 95.9ms, dE=   40.2 kcal, hvShift=0.3110A): minHH=2.350 nonArom=[(6, 0.31)]
+  protenix 8hxh__1__1.A__1.B_1.C      | untouched: minHH=1.885 nonArom=[(6, 0.023)]
+    H-only MMFF ( 65.7ms, dE=   37.7 kcal, hvShift=0.0064A): minHH=2.094 nonArom=[(6, 0.007), (6, 0.023)]
+    LigTeth MMFF( 83.1ms, dE=  101.6 kcal, hvShift=0.4531A): minHH=2.318 nonArom=[(6, 0.017), (6, 0.324)]
+  protenix 8hym__1__2.A__2.B_2.C      | untouched: minHH=1.842 nonArom=[(6, 0.018), (5, 0.199)]
+    H-only MMFF (100.8ms, dE=   36.6 kcal, hvShift=0.0068A): minHH=2.079 nonArom=[(6, 0.018), (6, 0.011), (5, 0.2)]
+    LigTeth MMFF(100.5ms, dE=   94.8 kcal, hvShift=0.2588A): minHH=2.211 nonArom=[(6, 0.32), (6, 0.069), (5, 0.247)]
+  protenix 8hyp__1__2.A__2.B_2.C      | untouched: minHH=1.875 nonArom=[(6, 0.024)]
+    H-only MMFF ( 90.7ms, dE=   41.4 kcal, hvShift=0.0062A): minHH=2.088 nonArom=[(6, 0.024), (6, 0.012)]
+    LigTeth MMFF( 83.4ms, dE=  111.2 kcal, hvShift=0.4418A): minHH=2.320 nonArom=[(6, 0.35), (6, 0.105)]
+  protenix 8i2u__1__1.A__1.B_1.C      | untouched: minHH=1.876 nonArom=[(6, 0.016)]
+    H-only MMFF ( 71.9ms, dE=   33.7 kcal, hvShift=0.0063A): minHH=2.081 nonArom=[(6, 0.016)]
+    LigTeth MMFF( 76.9ms, dE=   96.9 kcal, hvShift=0.3406A): minHH=2.300 nonArom=[(6, 0.313)]
+  protenix 8ix9__1__2.A__2.D_2.E_2.F  | untouched: minHH=1.964 nonArom=[(6, 0.008), (5, 0.232), (5, 0.258)]
+    H-only MMFF (178.1ms, dE=   39.5 kcal, hvShift=0.0042A): minHH=2.098 nonArom=[(6, 0.008), (5, 0.232), (5, 0.258)]
+    LigTeth MMFF(162.8ms, dE=   98.2 kcal, hvShift=0.3585A): minHH=2.219 nonArom=[(6, 0.022), (5, 0.188), (5, 0.248)]
+  protenix 8j3c__1__1.A__1.B_1.C      | untouched: minHH=1.869 nonArom=[(6, 0.019)]
+    H-only MMFF ( 58.1ms, dE=   28.0 kcal, hvShift=0.0066A): minHH=2.085 nonArom=[(6, 0.019), (6, 0.007)]
+    LigTeth MMFF( 55.8ms, dE=   81.8 kcal, hvShift=0.3135A): minHH=2.298 nonArom=[(6, 0.323), (6, 0.042)]
+  protenix 8qel__1__1.B__1.C          | untouched: minHH=1.804 nonArom=[(5, 0.005)]
+    H-only MMFF ( 28.5ms, dE=   18.0 kcal, hvShift=0.0049A): minHH=1.985 nonArom=[(5, 0.005)]
+    LigTeth MMFF( 32.6ms, dE=   46.2 kcal, hvShift=0.2726A): minHH=2.101 nonArom=[(5, 0.007)]
+
+=== 2. CHECK 8qel IN DETAIL (WHY DID UNTOUCHED FAIL PB IN PIPELINE WHEN ORIGINAL RnP PASSED?) ===
+  8qel untouched scored row: {'pocket_class': 'clean_organic', 'formal_charge': np.int64(0), 'ccd_formal_charge': np.int64(0), 'protonation_method': 'dimorphite_dl_ph74', 'pb_pass_count': np.float64(26.0), 'pb_total_checks': np.float64(27.0), 'pb_no_clashes': True, 'pb_bond_lengths': True, 'pb_bond_angles': True, 'pb_internal_energy': True, 'pb_chirality': True, 'pb_double_bond_stereo': True, 'mmff_global_strain_kcal': np.float64(25.225), 'aimnet2_local_relax_kcal': np.float64(29.571), 'rmsd': np.float64(1.328476071357727), 'lddt_pli': np.float64(0.8740000128746033)}
+  8qel aimnet2_teth scored row: {'pb_pass_count': np.float64(27.0), 'pb_total_checks': np.float64(27.0), 'mmff_global_strain_kcal': np.float64(18.033), 'aimnet2_local_relax_kcal': np.float64(8.943), 'rmsd': np.float64(1.35940682888031), 'lddt_pli': np.float64(0.8718152642250061)}
+  8qel GT          : closeInt(<2.1A)=[] | dbFlat=[('C1=O5', 0.0191), ('C2=C4', 0.026), ('C18=O19', 0.0029)] | closeProt=[]
+  8qel untouched   : closeInt(<2.1A)=['H30-H31(sep=5):1.804'] | dbFlat=[('C6=C7', 0.3969), ('C8=O9', 0.0018), ('C15=O17', 0.0006)] | closeProt=['CYS101.H(H)-O9:1.546', 'PHE100.HE2(H)-H21:1.504', 'THR105.HG23(H)-H23:1.588']
+  8qel aimnet2_teth: closeInt(<2.1A)=[] | dbFlat=[('C6=C7', 0.2292), ('C8=O9', 0.0158), ('C15=O17', 0.0037)] | closeProt=['ASP164.OD2(O)-H29:1.694']
+  8qel mm_teth     : closeInt(<2.1A)=['H30-H31(sep=5):2.083'] | dbFlat=[('C6=C7', 0.084), ('C8=O9', 0.0989), ('C15=O17', 0.0209)] | closeProt=[]
+
+=== 3. HEAD-TO-HEAD GATED COMPARISON: AIMNET2-TETH GATE vs CLASSICAL-MM-TETH GATE ON TEST_86_LOCKED ===
+  All 172 poses (AIMNet2 gate - MM gate): AIM wins=1, MM wins=2, net=-1
+    PoseWtd: -0.58% [-3.75%, +1.43%]
+    EqComp : -1.83% [-5.77%, +0.29%]
+    Exact McNemar p=1.0000
+    Disagreement rows:
+      ('boltz2', '8ix9__1__2.A__2.D_2.E_2.F', '2.D', 2936804543, 0) pcls=organic_cofactor comp=8ix9__1__2.A__2.D_2.E_2.F AIM_gate=False MM_gate=True (MM_status=ok AIM_status=ok)
+      ('protenix', '8i2u__1__1.A__1.B_1.C', '1.C', 3284445574, 0) pcls=metal_cofactor comp=8gwd__1__2.A__2.B_2.C AIM_gate=True MM_gate=False (MM_status=arm_failed:UnassignedBondError:BondHandler was not able to find parameters for the following valence terms:
+
+- Topology indices (0, 1): names and elements (C1 C), (Si1 Si), 
+- Topology indices (1, 2): names and elements (Si1 Si), (C2 C), 
+- Topology indices (1, 3): names and elements (Si1 Si), (C3 C), 
+- Topology indices (1, 4): names and elements (Si1 Si), (C4 C), 
+ AIM_status=ok)
+      ('protenix', '8ix9__1__2.A__2.D_2.E_2.F', '2.D', 854563761, 0) pcls=organic_cofactor comp=8ix9__1__2.A__2.D_2.E_2.F AIM_gate=False MM_gate=True (MM_status=ok AIM_status=ok)
+
+=== 4. PREVALENCE OF PIPELINE H-CLASHES ACROSS ALL 67 TRIGGERED TEST_86 POSES ===
+  Triggered poses with internal H-H < 1.5A (from Chem.AddHs): 3/67
+  pb_no_clashes=False poses where heavy-atom dist >= 2.2A but H-involved dist < 1.5A: 10/20
+
+=== 5. WHY 7fw3 MERGED 202 DIVERSE TARGETS IN DEV_310 ===
+Traceback (most recent call last):
+  File "C:\Users\priya\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'ligand_smiles'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\JCIM\projects\01_cofold_mlip_refinement\audit_2026-11-25\neon_r2_controls.py", line 266, in <module>
+    main()
+  File "E:\JCIM\projects\01_cofold_mlip_refinement\audit_2026-11-25\neon_r2_controls.py", line 257, in main
+    for smi in m7["ligand_smiles"].dropna():
+               ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\priya\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\frame.py", line 4113, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\priya\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 'ligand_smiles'

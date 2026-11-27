@@ -1,0 +1,6 @@
+method,n_poses,n_dock_triggered,n_trig_failed,dock_pb_pass_all_itt_pct,dock_pb_pass_all_raw_pct,dock_pb_repaired_of_triggered,uncond_collateral_dock_pb_fails_itt,uncond_collateral_dock_pb_fails_raw,gated_joint_dock_pct,gated_joint_dock_rescues,gated_joint_dock_comp_improved,gated_joint_dock_pw_pp,gated_joint_dock_eq_pp,gated_joint_dock_comp_perm_p2,gated_raw_acc_rescues,gated_raw_acc_regressions,gated_raw_acc_net,gated_raw_acc_net_pp,med_trig_dRMSD,med_trig_dLDDT,med_cpu_min_ms,max_cpu_min_ms,med_heavy_shift_a,crystal_accuracy_source,gated_joint_dock_comp_perm_p2_holm4
+untouched,172,39,0,77.33,77.33,0,0,0,45.93,0,0,0.0,0.0,1.0,0,0,0,0,0.0,0.0,,,,official_ost_2_12_0_per_copy_paired,
+cpu_h_only_mmff94s,172,39,0,79.07,79.07,4,1,1,46.51,1,1,0.58,0.24,1.0,0,0,0,0,0.0002,0.0,41.39,187.66,0.0032,official_ost_2_12_0_per_copy_paired,1.0
+cpu_lig_only_tethered_mmff94s,172,39,0,75.0,75.0,16,20,20,50.58,8,3,4.65,1.78,0.25,0,1,-1,-1,0.0365,-0.0054,36.95,273.49,0.263,official_ost_2_12_0_per_copy_paired,0.5
+gpu_classical_mm_pocket_tethered,172,39,1,99.42,98.84,38,0,1,52.91,12,7,6.98,5.29,0.015625,0,1,-1,-1,0.018,-0.0064,,,,official_ost_2_12_0_per_copy_paired,0.0625
+gpu_pocket_aimnet2_tethered,172,39,1,97.67,97.09,35,0,1,51.74,10,6,5.81,3.37,0.03125,0,2,-2,-2,0.0141,-0.0118,,,,official_ost_2_12_0_per_copy_paired,0.09375

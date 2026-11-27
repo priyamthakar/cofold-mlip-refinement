@@ -1,0 +1,69 @@
+{
+  "n_poses": 172,
+  "n_multicopy_pose_keys": 38,
+  "n_multicopy_unique_targets": 24,
+  "n_crystal_free_any_copy_dock_triggers": 39,
+  "n_assigned_copy_dock_triggers": 39,
+  "summary": [
+    {
+      "method": "untouched",
+      "n_poses": 172,
+      "n_crystal_free_triggered": 39,
+      "all_copies_dock_pass_itt_pct": 77.33,
+      "gated_paired_joint_dock_pct": 45.93,
+      "gated_paired_joint_rescues": 0,
+      "gated_paired_joint_regressions": 0,
+      "gated_paired_joint_net": 0,
+      "gated_paired_joint_comp_perm_p2": 1.0,
+      "gated_raw_acc_net": 0
+    },
+    {
+      "method": "cpu_h_only_mmff94s",
+      "n_poses": 172,
+      "n_crystal_free_triggered": 39,
+      "all_copies_dock_pass_itt_pct": 79.07,
+      "gated_paired_joint_dock_pct": 46.51,
+      "gated_paired_joint_rescues": 1,
+      "gated_paired_joint_regressions": 0,
+      "gated_paired_joint_net": 1,
+      "gated_paired_joint_comp_perm_p2": 1.0,
+      "gated_raw_acc_net": 0
+    },
+    {
+      "method": "cpu_lig_only_tethered_mmff94s",
+      "n_poses": 172,
+      "n_crystal_free_triggered": 39,
+      "all_copies_dock_pass_itt_pct": 74.42,
+      "gated_paired_joint_dock_pct": 50.58,
+      "gated_paired_joint_rescues": 8,
+      "gated_paired_joint_regressions": 0,
+      "gated_paired_joint_net": 8,
+      "gated_paired_joint_comp_perm_p2": 0.25,
+      "gated_raw_acc_net": -1
+    },
+    {
+      "method": "gpu_classical_mm_pocket_tethered",
+      "n_poses": 172,
+      "n_crystal_free_triggered": 39,
+      "all_copies_dock_pass_itt_pct": 98.84,
+      "gated_paired_joint_dock_pct": 52.91,
+      "gated_paired_joint_rescues": 12,
+      "gated_paired_joint_regressions": 0,
+      "gated_paired_joint_net": 12,
+      "gated_paired_joint_comp_perm_p2": 0.015625,
+      "gated_raw_acc_net": -1
+    },
+    {
+      "method": "gpu_pocket_aimnet2_tethered",
+      "n_poses": 172,
+      "n_crystal_free_triggered": 39,
+      "all_copies_dock_pass_itt_pct": 96.51,
+      "gated_paired_joint_dock_pct": 51.74,
+      "gated_paired_joint_rescues": 10,
+      "gated_paired_joint_regressions": 0,
+      "gated_paired_joint_net": 10,
+      "gated_paired_joint_comp_perm_p2": 0.03125,
+      "gated_raw_acc_net": -2
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+    "model_ligands": [
+        "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/pocket_aimnet2_tethered/protenix/8t2h__1__1.A__1.C_1.D_1.E/seed-2793714098_sample-0_ligand.sdf"
+    ],
+    "reference_ligands": [
+        "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8t2h__1__1.A__1.C_1.D_1.E/ligand_files/1.C.sdf"
+    ],
+    "lddt_pli": {
+        "assigned_scores": [
+            {
+                "score": 0.9100984930992126,
+                "coverage": 1.0,
+                "lddt_pli_n_contacts": 812,
+                "model_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/pocket_aimnet2_tethered/protenix/8t2h__1__1.A__1.C_1.D_1.E/seed-2793714098_sample-0_ligand.sdf",
+                "reference_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8t2h__1__1.A__1.C_1.D_1.E/ligand_files/1.C.sdf"
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {}
+    },
+    "rmsd": {
+        "assigned_scores": [
+            {
+                "score": 0.7982127070426941,
+                "coverage": 1.0,
+                "lddt_lp": 0.9044461778471139,
+                "bb_rmsd": 0.6408038139343262,
+                "model_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/pocket_aimnet2_tethered/protenix/8t2h__1__1.A__1.C_1.D_1.E/seed-2793714098_sample-0_ligand.sdf",
+                "reference_ligand": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8t2h__1__1.A__1.C_1.D_1.E/ligand_files/1.C.sdf",
+                "chain_mapping": {
+                    "1.A": "A"
+                },
+                "bs_ref_res": [
+                    "1.A.40.",
+                    "1.A.41.",
+                    "1.A.42.",
+                    "1.A.48.",
+                    "1.A.61.",
+                    "1.A.63.",
+                    "1.A.78.",
+                    "1.A.97.",
+                    "1.A.113.",
+                    "1.A.114.",
+                    "1.A.115.",
+                    "1.A.116.",
+                    "1.A.117.",
+                    "1.A.122.",
+                    "1.A.169.",
+                    "1.A.181.",
+                    "1.A.182."
+                ],
+                "bs_ref_res_mapped": [
+                    "1.A.40.",
+                    "1.A.41.",
+                    "1.A.42.",
+                    "1.A.48.",
+                    "1.A.61.",
+                    "1.A.63.",
+                    "1.A.78.",
+                    "1.A.97.",
+                    "1.A.113.",
+                    "1.A.114.",
+                    "1.A.115.",
+                    "1.A.116.",
+                    "1.A.117.",
+                    "1.A.122.",
+                    "1.A.169.",
+                    "1.A.181.",
+                    "1.A.182."
+                ],
+                "bs_mdl_res_mapped": [
+                    "A.40.",
+                    "A.41.",
+                    "A.42.",
+                    "A.48.",
+                    "A.61.",
+                    "A.63.",
+                    "A.78.",
+                    "A.97.",
+                    "A.113.",
+                    "A.114.",
+                    "A.115.",
+                    "A.116.",
+                    "A.117.",
+                    "A.122.",
+                    "A.169.",
+                    "A.181.",
+                    "A.182."
+                ],
+                "inconsistent_residues": [],
+                "transform": [
+                    [
+                        0.5041437149047852,
+                        -0.8500064611434937,
+                        -0.15273484587669373,
+                        20.21286964416504
+                    ],
+                    [
+                        0.1444738805294037,
+                        -0.09135395288467407,
+                        0.9852826595306396,
+                        13.918024063110352
+                    ],
+                    [
+                        -0.8514497876167297,
+                        -0.5187903642654419,
+                        0.07674798369407654,
+                        17.46342658996582
+                    ],
+                    [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ]
+                ]
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {}
+    },
+    "chem_groups": [
+        [
+            "1.A"
+        ]
+    ],
+    "chem_mapping": [
+        [
+            "A"
+        ]
+    ],
+    "mdl_chains_without_chem_mapping": [],
+    "model_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "reference_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "arguments": {
+        "model": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/pocket_aimnet2_tethered/protenix/8t2h__1__1.A__1.C_1.D_1.E/seed-2793714098_sample-0_receptor.pdb",
+        "model_ligands": [
+            "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/refined/pocket_aimnet2_tethered/protenix/8t2h__1__1.A__1.C_1.D_1.E/seed-2793714098_sample-0_ligand.sdf"
+        ],
+        "reference": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8t2h__1__1.A__1.C_1.D_1.E/receptor.cif",
+        "reference_ligands": [
+            "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ground_truth/8t2h__1__1.A__1.C_1.D_1.E/ligand_files/1.C.sdf"
+        ],
+        "output": "/content/jcim_repo/projects/01_cofold_mlip_refinement/work/test_86_locked/ost_scores/pocket_aimnet2_tethered_protenix_8t2h__1__1.A__1.C_1.D_1.E_s2793714098_p0.json",
+        "model_format": null,
+        "reference_format": null,
+        "output_format": "json",
+        "output_by_model_ligand": false,
+        "csv_extra_header": null,
+        "csv_extra_data": null,
+        "model_biounit": null,
+        "reference_biounit": null,
+        "fault_tolerant": false,
+        "residue_number_alignment": false,
+        "substructure_match": false,
+        "coverage_delta": 0.2,
+        "verbosity": 2,
+        "full_results": false,
+        "lddt_pli": true,
+        "lddt_pli_radius": 6.0,
+        "lddt_pli_add_mdl_contacts": true,
+        "rmsd": true,
+        "radius": 4.0,
+        "lddt_lp_radius": 15.0,
+        "full_bs_search": false,
+        "max_symmetries": 10000.0,
+        "min_pep_length": 6,
+        "min_nuc_length": 4,
+        "chem_group_seqid_thresh": 95.0,
+        "chem_map_seqid_thresh": 70.0,
+        "seqres": null,
+        "trg_seqres_mapping": null
+    },
+    "log": [
+        {
+            "message": "Loading data",
+            "level": "Script"
+        },
+        {
+            "message": "Computing LDDT-PLI scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        },
+        {
+            "message": "Computing BiSyRMSD scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 1 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        }
+    ],
+    "ost_version": "2.12.0",
+    "status": "SUCCESS"
+}
