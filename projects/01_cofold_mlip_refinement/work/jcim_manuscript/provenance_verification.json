@@ -43,6 +43,7 @@
       "match": true
     }
   },
+  "overlap_verification_mode": "live_annotations_csv",
   "dev_test_overlaps": {
     "target": 0,
     "entry_pdb_id": 0,

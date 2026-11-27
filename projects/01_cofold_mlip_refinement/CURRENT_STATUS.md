@@ -1,8 +1,8 @@
 # Project 1 Current Status — Full `dev_310`, Locked `test_86_locked`, & V5 Post-Audit JCIM Manuscript Package
 
 **Updated:** 2026-11-27 IST  
-**Workspace:** `E:\JCIM\projects\01_cofold_mlip_refinement`  
-**Audit State:** Independent **GPT-6.2 Sol V5 Sign-Off Audit** (`audit_2026-11-26/PEER_REVIEW_SOL62_JCIM_V5_SIGNOFF.md`) returned **Minor Revision** with **0 Critical** and **0 Major validity defects** (independently confirming all `1,836` per-copy single-SDF OST JSONs, `20/20` parity checks, 3 disputed rescues, `20/20` heavy-atom vdW clashes, Tables 1–3, exact Holm adjustments, and `30/30` unit tests). All local V5 prose, numerical, figure, bibliography, and manifest polish items (`V5-2` through `V5-6` and manifest additions from `V5-1`) have now been applied; the sole remaining external step prior to JCIM submission is depositing the staged package to a versioned public Zenodo/GitHub release for reviewers.
+**Public Release:** `https://github.com/priyamthakar/cofold-mlip-refinement` (release tag `v1.0.0`, MIT License)  
+**Audit State:** Independent **GPT-6.2 Sol V5 Sign-Off Audit** (`audit_2026-11-26/PEER_REVIEW_SOL62_JCIM_V5_SIGNOFF.md`) returned **Minor Revision** with **0 Critical** and **0 Major validity defects** (independently confirming all `1,836` per-copy single-SDF OST JSONs, `20/20` parity checks, 3 disputed rescues, `20/20` heavy-atom vdW clashes, Tables 1–3, exact Holm adjustments, and `30/30` unit tests). All local V5 polish items and pre-submission retraction-minimization alignment fixes (standalone GitHub clone `30/30` unit test pass, explicit `SUPPORTING_INFORMATION.md`, converged-relaxation strain CSV columns `n=500`/`n=155`, exact Refs `[4]`/`[5]`/`[12]`/`[15]`/`[18]`/`[19]`, updated §6 with omitted multi-GB PDB disclosure, and tagged public GitHub release `v1.0.0`) are complete.
 
 **Colab GPU State:** **`0` active Colab sessions (`0.00 CU/hr`, `712.97` CUs remaining)** — T4 per-copy OST session `jcim-ost-percopy-20261126` (`0.85` CUs for `1,836` OpenStructure `2.12.0` runs) terminated cleanly after SHA-256-verified download.
 
@@ -65,8 +65,9 @@
 ---
 
 ## 3. Key Active Artifacts & Pre-Submission Deliverables
-- **JCIM Manuscript Package (`work/jcim_manuscript/`):**
-  - [`JCIM_MANUSCRIPT_DRAFT.md`](./work/jcim_manuscript/JCIM_MANUSCRIPT_DRAFT.md) — Post-V5 Research Article draft (single-paragraph JCIM abstract, integrated figure captions, 19 verified references, Data & Software Availability Statement)
+- **Manuscript & SI Package (`work/jcim_manuscript/`):**
+  - [`JCIM_MANUSCRIPT_DRAFT.md`](./work/jcim_manuscript/JCIM_MANUSCRIPT_DRAFT.md) — Post-V5 Research Article draft (single-paragraph abstract, integrated figure captions, 19 verified references, live GitHub `v1.0.0` Data & Software Availability Statement)
+  - [`SUPPORTING_INFORMATION.md`](./work/jcim_manuscript/SUPPORTING_INFORMATION.md) — Standalone Supporting Information (Tables S1–S12 index, converged-relaxation strain table, standalone clone verification guide)
   - [`AUDIT_RESOLUTION_MATRIX.md`](./work/jcim_manuscript/AUDIT_RESOLUTION_MATRIX.md) — Point-by-point tracking across Rounds 1–5
   - Provenance, Per-Copy OST, & Env Lock: `provenance_verification.json`, `historical_frozen_v6_primary.json`, `post_audit_manifest.json` (`jcim_post_audit_v4` incl. `source_inputs_sha256` & `environment_scope_note`), `environment_pip_freeze.txt`, `per_copy_ost_scores.csv`, `per_copy_ost_json/` (`1,836` JSONs), `per_copy_ost_json_sha256.json`, `raw_ost_json_sha256.json` (`1,702` JSONs), `scored_results_*_v62_single_copy_paired.csv`, `single_copy_chimera_audit.csv`, `same_copy_trajectory_audit.csv`, `cpu_baselines_sdfs/` (`428` SDFs)
   - 300-DPI Figures (`PNG` + `PDF`): `figures/fig1_protocol_ablation_and_accuracy_cost.*` through `figures/fig5_strain_and_reliability.*`

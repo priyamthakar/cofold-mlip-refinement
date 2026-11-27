@@ -2,7 +2,7 @@
   "schema_version": "jcim_post_audit_v4",
   "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
   "platform": "Windows-11-10.0.26300-SP0",
-  "environment_scope_note": "packages and environment_pip_freeze.txt capture the Windows post-audit host environment; GPU refinement and OpenStructure 2.12.0 runs executed on Linux Colab VMs documented in openstructure_*_meta.json and colab_*.sh.",
+  "environment_scope_note": "packages and environment_pip_freeze.txt capture the Windows post-audit host environment; GPU refinement and OpenStructure 2.12.0 runs executed on Linux Colab VMs documented in cpu_baselines_ost_meta.json, per_copy_ost_meta.json, and colab_*.sh.",
   "packages": {
     "rdkit": "2026.3.3",
     "posebusters": "0.6.5",
@@ -41,12 +41,12 @@
   "posebusters_dock_config_sha256": "4f9a50ee208749b799998834b3104e5e50ab0d0633a038e7025183fc7daea9e7",
   "posebusters_redock_config_sha256": "e668b0d8a758a8053a6595d29344108865d7acee2d3a3252cb5b5b679bdabdf8",
   "post_audit_scripts_sha256": {
-    "jcim_post_audit_suite.py": "49b2b5fcb0f91f3c91c0e6c1f15c2c10d94674f0baf72849b2eb811b50946193",
+    "jcim_post_audit_suite.py": "41ab424b8c92ead2c32c6485e5209af65b6a22776e52a799c18e7aa2baf3ec36",
     "rescore_multicopy_erratum.py": "4507846f8a5e476589dc621430d164fb71f8b3b9236870fd2eea16b9d09a420c",
     "ost_rescore_cpu_baselines.py": "6222cc7c6888099775675e2ffafe85faea9bf17d780a1a7c295efbdca09fe175",
     "ost_rescore_per_copy.py": "4b4876cd232428c1c7cc432959e236ee3f08fdeacc990a19565825f47990dcdf",
     "make_jcim_figures.py": "468e4c1d2ad03f473b4fe6ae625438a5f7c703244ee621253b951d7b73f6a39e",
-    "test_jcim_post_audit.py": "45ee25720b5fa5bba0e51f49a70afe90ccb244df745a596a637fcb15d6640b28"
+    "test_jcim_post_audit.py": "99efe9e00f9dca98fd09cb5b7d3de6dfe5d1b40e03bab77004bc54f8ef55707d"
   },
   "source_inputs_sha256": {
     "work/dev_310/scored_results.csv": "d5999fd30a14e2d5f38871ee7e9637604f5a4cf0fb00589d870df2a8b98e232b",
@@ -60,7 +60,7 @@
   "output_artifacts_sha256": {
     "arm_failure_breakdown.csv": "6371c28096c796b39f9b862594721c044835beea0f15b748e3cbff17325b0857",
     "arm_to_arm_contrasts.csv": "b52916fa4f0627c5c5ed8db3ef40b138d56c59a9bde2f199f26415392ecf6c6e",
-    "AUDIT_RESOLUTION_MATRIX.md": "7cc244064641c1a752e19b995fdf74688a043fa9b57d517c8b2fc58659c0df09",
+    "AUDIT_RESOLUTION_MATRIX.md": "601fc017bd3d9597ea89876a8ba0d38b0750e683803d2c7ba1c554cc0a73f64f",
     "component_inference_summary.csv": "ee96eec79ee94f66174add4e7c91bdebbf868509cf41f7d6c9e99f4ece45d68d",
     "cpu_baseline_artifacts_sha256.json": "f6feec84b7d47c901fb7deb833931987dae0be13e0635ccdf9a8adc81697b390",
     "cpu_baselines_ost_meta.json": "21aa07c957a812d99ca689bae4a660fd0c8a9a561bf559dea66982fb407717e5",
@@ -78,13 +78,13 @@
     "gt_pocket_class_audit.csv": "16042958a2b77954b66658d2d5e8dddafc9a0da457273b2d7e6d66812712e9f2",
     "historical_frozen_v6_primary.json": "541591f87baff73ef0482c7bcfd4d61144d05f9c44b8777a7382cdcc0be2796f",
     "holdout_dock_pb_and_cpu_baselines.csv": "fe340b880f9a4798f6b8d595a43d11234a072cb5f18135843c969478a991add4",
-    "JCIM_MANUSCRIPT_DRAFT.md": "3cce40eb00bd86cbe3fd7a3117eaa94d577eed64cb9d6255e031a26e8afe2372",
+    "JCIM_MANUSCRIPT_DRAFT.md": "63fd8c48309d0156929df73164a3f089ea20b85332da88e0f94d80c29be1db4e",
     "multicopy_erratum_audit.csv": "7ff61b8d15f5c3f91a7adffabf20fd4cd37d81694c500d5f62c87a5c811b089f",
     "multicopy_erratum_summary.json": "7b60f00d317f608acc29097e2d00dac6add431c704c5da7865f980144ba3fc68",
     "per_copy_ost_json_sha256.json": "c1d0f23285f950e5d37969bda290ab924dd027317d29c5ab06be557b7c3d50dc",
     "per_copy_ost_meta.json": "a19b9337ffbd3d6bc740090d9e13f90dbfdff92e36bfe7eb6e4697292d86b878",
     "per_copy_ost_scores.csv": "6e90647ed3e0761ef4eaf8e0e389fd970302284f27e61b1e539137778cd44b78",
-    "provenance_verification.json": "b23bff5284356f77bdf335b558ab171c31980bedb1d7ec8eb6f2badd7167856f",
+    "provenance_verification.json": "713267f8639b8f6e0f9a2841c1f0aea81d62d2108e9dbf2bba39011505faa06a",
     "raw_ost_json_sha256.json": "9d631b70452bc8978ec84a80f3e865a656ae8f93d8139eca6a039129ce9b5683",
     "rescue_overlap_audit.csv": "4fd63cd6a278d02b52e9ed1a03c39549bd0284b6f202b0ef1c8e7e47b042cefc",
     "rescue_overlap_summary.json": "ac4b019c1a399e3ae720c05935d6578844b8ef346d17d22139995197d78511bf",
@@ -96,7 +96,8 @@
     "scored_results_test_86_locked_v62_single_copy_paired.csv": "fc8b4622a91bb12bd3c89a696a54e95f9c83765075a9690efadeb76dd5853f30",
     "single_copy_chimera_audit.csv": "8d0bdefa219f3f5d34a9cf47b80d6ffd65ed292452bd1b10aaa95b0ccb713328",
     "single_copy_chimera_summary.json": "897bf8e639eeb2a8b6c3f2b42ad571b92358b2033251c7dbe84f70a3ce432d1e",
-    "strain_summary_and_matched_sensitivity.csv": "e3dbb32c5a578ac897e039d844173355ccb60e8b2d35c61956aefe193124778d"
+    "strain_summary_and_matched_sensitivity.csv": "fd172080ea36c2cbae7b9ea974bb4c0ac65518bf7d886c05d8c04d8218397035",
+    "SUPPORTING_INFORMATION.md": "a3091f75e624e414fbf055ca9efeafa4ac3b2fe59bdc44104cf482185cecafb0"
   },
   "figure_artifacts_sha256": {
     "figures/fig1_protocol_ablation_and_accuracy_cost.pdf": "727005381f831b7e34966beb3913d0d7b120d1ec83560d9e291809a31d244086",
@@ -111,9 +112,9 @@
     "figures/fig5_strain_and_reliability.png": "83be2457abc3cb1464d7a63d6079b450131177ab9fb583cdeeeb7e991def73c3"
   },
   "top_level_docs_sha256": {
-    "projects/01_cofold_mlip_refinement/CURRENT_STATUS.md": "03ba0aacfafddffb0a42b799b83da94851d4964b98c868b18509e43676ced849",
-    "projects/01_cofold_mlip_refinement/README.md": "fb8a198138975599aa524e79f57506f65bd2309616e5f14c137b924c17f6b3bf",
-    "projects/01_cofold_mlip_refinement/PROJECT_PLAN.md": "51d31075082cf389809e75835fb39bbfbad9e0b948617a562d88e808abdf32a7",
+    "projects/01_cofold_mlip_refinement/CURRENT_STATUS.md": "1535020470603eb200b4cecfdbbc7a3fe97928afc46b65f7ba98b41f5241c803",
+    "projects/01_cofold_mlip_refinement/README.md": "d3b221373ff74ef1354171f088676f37ed2a92af1b10a2a10bd3f8f85d709f3d",
+    "projects/01_cofold_mlip_refinement/PROJECT_PLAN.md": "f23a2086fc6086d33f9f5b7e84724aa2a72638cea86f6935faa329e2f339dda9",
     "projects/01_cofold_mlip_refinement/DEV310_FINDINGS_AND_TEST86_PLAN_2026-11-24.md": "462dbc271b5741a5deb0e20a166df125ace9a1a061ce865ab1d1af6b398ede49",
     "README.md": "1358f943e45efd38e5f5747d27c418a35b909476235f02a21400cebbc830c4c5"
   }

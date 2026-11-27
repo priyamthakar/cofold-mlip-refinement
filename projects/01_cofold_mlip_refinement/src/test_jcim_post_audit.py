@@ -303,6 +303,16 @@ class JCIMPostAuditTests(unittest.TestCase):
         # V5 polish: bicarbonate (BCT) on 8sqg classifies as inorganic_ion_cofactor (holdout 11 organic / 2 inorganic)
         self.assertEqual(gt_by_t.loc["8sqg__1__1.A__1.C_1.D", "gt_pocket_class"], "inorganic_ion_cofactor")
 
+        # Converged-relaxation strain sensitivity stored explicitly in strain_summary_and_matched_sensitivity.csv
+        strain_csv = out_dir / "strain_summary_and_matched_sensitivity.csv"
+        if strain_csv.is_file():
+            st_df = pd.read_csv(strain_csv)
+            self.assertIn("n_converged_relax_matched", st_df.columns)
+            self.assertIn("converged_relax_matched_median_strain_kcal", st_df.columns)
+            st_idx = st_df.set_index(["phase", "arm"])
+            self.assertEqual(int(st_idx.loc[("dev_310", "pocket_aimnet2_tethered"), "n_converged_relax_matched"]), 500)
+            self.assertEqual(int(st_idx.loc[("test_86_locked", "pocket_aimnet2_tethered"), "n_converged_relax_matched"]), 155)
+
     def test_n1_multicopy_copy_idx_regex_and_zero_mismatches_in_v61_tables(self):
         """Regression test for Neon V3 Critical Bug N1 (`_ligand_copy{k}.sdf` vs `_copy_{k}.sdf`)."""
         import rescore_multicopy_erratum as rme

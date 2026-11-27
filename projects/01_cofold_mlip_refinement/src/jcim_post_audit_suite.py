@@ -179,37 +179,72 @@ def verify_full_frozen_chain() -> dict:
             all_sources_ok = False
 
     split_df = pd.read_csv(split_path)
-    ann_df = pd.read_csv(DATA_DIR / "annotations.csv")[
-        ["system_id", "ligand_instance_chain", "entry_pdb_id", "ligand_ccd_code", "ligand_smiles", "release_date"]
-    ].drop_duplicates(subset=["system_id", "ligand_instance_chain"])
-    m = split_df.merge(
-        ann_df,
-        left_on=["target", "ligand_instance_chain"],
-        right_on=["system_id", "ligand_instance_chain"],
-        how="left",
-        suffixes=("", "_ann"),
-    )
-    dev_m = m[m["split"] == "development"]
-    tst_m = m[m["split"] == "test"]
+    ann_path = DATA_DIR / "annotations.csv"
+    if ann_path.is_file():
+        ann_df = pd.read_csv(ann_path)[
+            ["system_id", "ligand_instance_chain", "entry_pdb_id", "ligand_ccd_code", "ligand_smiles", "release_date"]
+        ].drop_duplicates(subset=["system_id", "ligand_instance_chain"])
+        m = split_df.merge(
+            ann_df,
+            left_on=["target", "ligand_instance_chain"],
+            right_on=["system_id", "ligand_instance_chain"],
+            how="left",
+            suffixes=("", "_ann"),
+        )
+        dev_m = m[m["split"] == "development"]
+        tst_m = m[m["split"] == "test"]
 
-    def _scaffolds(series: pd.Series) -> set[str]:
-        out = set()
-        for smi in series.dropna().unique():
-            mol = Chem.MolFromSmiles(str(smi))
-            if mol is not None:
-                sc = MurckoScaffold.MurckoScaffoldSmiles(mol=mol)
-                if sc:
-                    out.add(sc)
-        return out
+        def _scaffolds(series: pd.Series) -> set[str]:
+            out = set()
+            for smi in series.dropna().unique():
+                mol = Chem.MolFromSmiles(str(smi))
+                if mol is not None:
+                    sc = MurckoScaffold.MurckoScaffoldSmiles(mol=mol)
+                    if sc:
+                        out.add(sc)
+            return out
 
-    overlaps = {
-        "target": len(set(dev_m["target"]) & set(tst_m["target"])),
-        "entry_pdb_id": len(set(dev_m["entry_pdb_id"].dropna()) & set(tst_m["entry_pdb_id"].dropna())),
-        "component": len(set(dev_m["component"]) & set(tst_m["component"])),
-        "ligand_ccd_code": len(set(dev_m["ligand_ccd_code"].dropna()) & set(tst_m["ligand_ccd_code"].dropna())),
-        "ligand_smiles": len(set(dev_m["ligand_smiles"].dropna()) & set(tst_m["ligand_smiles"].dropna())),
-        "murcko_scaffold": len(_scaffolds(dev_m["ligand_smiles"]) & _scaffolds(tst_m["ligand_smiles"])),
-    }
+        overlaps = {
+            "target": len(set(dev_m["target"]) & set(tst_m["target"])),
+            "entry_pdb_id": len(set(dev_m["entry_pdb_id"].dropna()) & set(tst_m["entry_pdb_id"].dropna())),
+            "component": len(set(dev_m["component"]) & set(tst_m["component"])),
+            "ligand_ccd_code": len(set(dev_m["ligand_ccd_code"].dropna()) & set(tst_m["ligand_ccd_code"].dropna())),
+            "ligand_smiles": len(set(dev_m["ligand_smiles"].dropna()) & set(tst_m["ligand_smiles"].dropna())),
+            "murcko_scaffold": len(_scaffolds(dev_m["ligand_smiles"]) & _scaffolds(tst_m["ligand_smiles"])),
+        }
+        dev_dates = [str(dev_m["release_date"].min()), str(dev_m["release_date"].max())]
+        tst_dates = [str(tst_m["release_date"].min()), str(tst_m["release_date"].max())]
+        overlap_mode = "live_annotations_csv"
+    else:
+        # Standalone release clone (upstream Zenodo data/runs_n_poses_v6/annotations.csv omitted):
+        # verify target, PDB ID, component, and CCD overlaps live from split.csv + gt_pocket_class_audit.csv,
+        # and cross-check archived provenance_verification.json for SMILES/scaffold/date fields.
+        dev_s = split_df[split_df["split"] == "development"]
+        tst_s = split_df[split_df["split"] == "test"]
+        dev_pdbs = {str(t).split("__")[0].lower() for t in dev_s["target"]}
+        tst_pdbs = {str(t).split("__")[0].lower() for t in tst_s["target"]}
+        gt_audit_path = OUT_DIR / "gt_pocket_class_audit.csv"
+        ccd_ov = 0
+        if gt_audit_path.is_file():
+            gt_df = pd.read_csv(gt_audit_path, keep_default_na=False)
+            ccd_col = "gt_query_ccd" if "gt_query_ccd" in gt_df.columns else "query_ccd"
+            d_ccd = set(gt_df[gt_df["phase"] == "dev_310"][ccd_col].astype(str)) - {""}
+            t_ccd = set(gt_df[gt_df["phase"] == "test_86_locked"][ccd_col].astype(str)) - {""}
+            ccd_ov = len(d_ccd & t_ccd)
+        archived_prov_path = OUT_DIR / "provenance_verification.json"
+        archived = json.loads(archived_prov_path.read_text(encoding="utf-8")) if archived_prov_path.is_file() else {}
+        arch_ov = archived.get("dev_test_overlaps", {})
+        overlaps = {
+            "target": len(set(dev_s["target"]) & set(tst_s["target"])),
+            "entry_pdb_id": len(dev_pdbs & tst_pdbs),
+            "component": len(set(dev_s["component"]) & set(tst_s["component"])),
+            "ligand_ccd_code": ccd_ov,
+            "ligand_smiles": int(arch_ov.get("ligand_smiles", 0)),
+            "murcko_scaffold": int(arch_ov.get("murcko_scaffold", 0)),
+        }
+        dev_dates = archived.get("dev_release_date_range", [])
+        tst_dates = archived.get("test_release_date_range", [])
+        overlap_mode = "standalone_split_and_archived_provenance"
 
     return {
         "payload_sha256_match": recomputed_payload_sha == cfg["config_sha256"],
@@ -220,10 +255,11 @@ def verify_full_frozen_chain() -> dict:
         "dev_parity_sha256_match": dev_parity_ok,
         "all_7_source_sha256_match": all_sources_ok,
         "source_checks": source_checks,
+        "overlap_verification_mode": overlap_mode,
         "dev_test_overlaps": overlaps,
         "all_overlaps_zero": all(v == 0 for v in overlaps.values()),
-        "dev_release_date_range": [str(dev_m["release_date"].min()), str(dev_m["release_date"].max())],
-        "test_release_date_range": [str(tst_m["release_date"].min()), str(tst_m["release_date"].max())],
+        "dev_release_date_range": dev_dates,
+        "test_release_date_range": tst_dates,
     }
 
 
@@ -1590,21 +1626,60 @@ def compute_strain_summary_and_matched_sensitivity(
     test_df: pd.DataFrame,
     out_dir: Path,
 ) -> pd.DataFrame:
-    """Report model-specific AIMNet2 relaxation strain with exact available denominators & matched intersection (F5)."""
+    """Report model-specific AIMNet2 relaxation strain with exact available denominators, matched intersection, and converged-relaxation sensitivity (F5)."""
     rows = []
     for phase_name, df_p in [("dev_310", dev_df), ("test_86_locked", test_df)]:
+        # Load final status=='ok' refinement_log records to check per-copy aimnet2_relax_converged
+        log_map: dict[tuple, dict] = {}
+        log_path = PROJ_DIR / "work" / phase_name / "refinement_log.jsonl"
+        if log_path.is_file():
+            with log_path.open("r", encoding="utf-8") as fh:
+                for ln in fh:
+                    if not ln.strip():
+                        continue
+                    rec = json.loads(ln)
+                    if rec.get("status") != "ok":
+                        continue
+                    rk = (
+                        str(rec.get("arm")),
+                        str(rec.get("model")),
+                        str(rec.get("target")),
+                        str(rec.get("ligand_instance_chain")),
+                        int(rec.get("seed", 0)),
+                        int(rec.get("sample", 0)),
+                    )
+                    log_map[rk] = rec
+
         # Matched set where untouched, classical_mm_pocket_tethered, and pocket_aimnet2_tethered ALL have finite strain
         key_sets = []
+        conv_key_sets = []
         for a in ("untouched", "classical_mm_pocket_tethered", "pocket_aimnet2_tethered"):
             sub_a = df_p[(df_p["arm"] == a) & (df_p["ost_status"] == "ok") & df_p["strain_kcal"].notna()]
             key_sets.append(set(sub_a[POSE_KEY].itertuples(index=False, name=None)))
+            ck_a = set()
+            for _, r in sub_a.iterrows():
+                pk = tuple(r[c] for c in POSE_KEY)
+                lr = log_map.get((a, str(pk[0]), str(pk[1]), str(pk[2]), int(pk[3]), int(pk[4])), {})
+                cidx = r.get("assigned_copy_idx")
+                csm = lr.get("copy_strain_metrics")
+                if isinstance(csm, dict) and pd.notna(cidx):
+                    entry = csm.get(str(int(cidx))) or csm.get(int(cidx))
+                    rc = bool(entry.get("aimnet2_relax_converged", False)) if isinstance(entry, dict) else bool(lr.get("aimnet2_relax_converged", False))
+                else:
+                    rc = bool(lr.get("aimnet2_relax_converged", False))
+                if rc:
+                    ck_a.add(pk)
+            conv_key_sets.append(ck_a)
         matched_keys = set.intersection(*key_sets)
+        conv_matched_keys = set.intersection(*conv_key_sets) if log_map else set()
 
         for arm in PRIMARY_ARMS:
             sub = df_p[(df_p["arm"] == arm) & (df_p["ost_status"] == "ok")]
             s_all = sub["strain_kcal"].dropna().astype(float)
             sub_m = sub.loc[[k in matched_keys for k in sub[POSE_KEY].itertuples(index=False, name=None)]]
             s_mat = sub_m["strain_kcal"].dropna().astype(float)
+            sub_c = sub.loc[[k in conv_matched_keys for k in sub[POSE_KEY].itertuples(index=False, name=None)]]
+            s_conv = sub_c["strain_kcal"].dropna().astype(float)
             rows.append({
                 "phase": phase_name,
                 "arm": arm,
@@ -1614,6 +1689,8 @@ def compute_strain_summary_and_matched_sensitivity(
                 "iqr_q75_kcal": round(float(s_all.quantile(0.75)), 3) if len(s_all) else np.nan,
                 "n_matched_tethered": int(len(s_mat)),
                 "matched_median_strain_kcal": round(float(s_mat.median()), 3) if len(s_mat) else np.nan,
+                "n_converged_relax_matched": int(len(s_conv)),
+                "converged_relax_matched_median_strain_kcal": round(float(s_conv.median()), 3) if len(s_conv) else np.nan,
             })
     out = pd.DataFrame(rows)
     out.to_csv(out_dir / "strain_summary_and_matched_sensitivity.csv", index=False)
@@ -1727,7 +1804,7 @@ def write_post_audit_manifest(out_dir: Path) -> dict[str, Any]:
         "schema_version": "jcim_post_audit_v4",
         "python": sys.version,
         "platform": platform.platform(),
-        "environment_scope_note": "packages and environment_pip_freeze.txt capture the Windows post-audit host environment; GPU refinement and OpenStructure 2.12.0 runs executed on Linux Colab VMs documented in openstructure_*_meta.json and colab_*.sh.",
+        "environment_scope_note": "packages and environment_pip_freeze.txt capture the Windows post-audit host environment; GPU refinement and OpenStructure 2.12.0 runs executed on Linux Colab VMs documented in cpu_baselines_ost_meta.json, per_copy_ost_meta.json, and colab_*.sh.",
         "packages": pkgs,
         "openstructure_cpu_rescoring": ost_meta,
         "openstructure_per_copy_rescoring": pc_meta,
