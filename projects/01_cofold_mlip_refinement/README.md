@@ -1,7 +1,7 @@
 # Project 1: Controlled Physics Refinement of Co-Folded Protein–Ligand Poses
 
-**Status:** **PUBLISHED GITHUB RELEASE `v1.0.0` (`https://github.com/priyamthakar/cofold-mlip-refinement`) — ALL PRE-SUBMISSION ALIGNMENT CHECKS VERIFIED** (`dev_310`: `4,340` planned pose-by-arm records + locked `test_86_locked`: `1,204` records + Protocol v6.2 per-copy single-SDF `OpenStructure 2.12.0` rescoring [`1,836` total archived JSONs: `1,816` multi-copy + `20` parity at `0.00000000 Å`] + `428` persisted CPU SDFs + chemically adjudicated `396`-target GT inventory, exact heavy-atom vdW clash audit, assigned-copy & crystal-free all-copy `dock` sensitivities, full-precision Holm multiplicity control, paired arm-to-arm contrasts, V4 manifest + Windows host `environment_pip_freeze.txt`, 5 rebuilt 300-DPI figures, `SUPPORTING_INFORMATION.md`, and manuscript draft with 19 verified references; `0` active Colab GPU sessions, `712.97` CUs remaining; **`30/30` unit tests passing** in both full workspace and standalone GitHub clone)  
-**Updated:** 2026-11-27 IST  
+**Status:** **PUBLISHED GITHUB RELEASE `v1.0.1` (`https://github.com/priyamthakar/cofold-mlip-refinement`) — ALL PRE-SUBMISSION ALIGNMENT CHECKS VERIFIED** (`dev_310`: `4,340` planned pose-by-arm records + locked `test_86_locked`: `1,204` records + Protocol v6.2 per-copy single-SDF `OpenStructure 2.12.0` rescoring [`1,836` total archived JSONs: `1,816` multi-copy + `20` parity at `0.00000000 Å`] + `428` persisted CPU SDFs + chemically adjudicated `396`-target GT inventory, exact heavy-atom vdW clash audit, assigned-copy & crystal-free all-copy `dock` sensitivities, full-precision Holm multiplicity control, paired arm-to-arm contrasts, V4 manifest + Windows host `environment_pip_freeze.txt`, 5 rebuilt 300-DPI figures, `SUPPORTING_INFORMATION.md`, and manuscript draft with 19 verified references; `0` active Colab GPU sessions, `712.97` CUs remaining; **`30/30` unit tests passing** in both full workspace and standalone GitHub clone)  
+**Updated:** 2026-11-28 IST  
 **Manuscript & SI Package:** [`work/jcim_manuscript/JCIM_MANUSCRIPT_DRAFT.md`](./work/jcim_manuscript/JCIM_MANUSCRIPT_DRAFT.md) · [`work/jcim_manuscript/SUPPORTING_INFORMATION.md`](./work/jcim_manuscript/SUPPORTING_INFORMATION.md) · [`AUDIT_RESOLUTION_MATRIX.md`](./work/jcim_manuscript/AUDIT_RESOLUTION_MATRIX.md)  
 **Live Status & Tables:** [`CURRENT_STATUS.md`](./CURRENT_STATUS.md)  
 **Full Experimental Plan:** [`PROJECT_PLAN.md`](./PROJECT_PLAN.md)  
@@ -15,8 +15,8 @@
 
 ### Core Verified Findings (Protocol v6.2 Single-Copy Paired + Frozen Historical v6 Primary)
 
-1. **Frozen primary holdout policy is inconclusive (`p₂ = 0.2500`), and tethered refinement rescues `0/79` wrong holdout poses:**
-   - **Pre-specified primary (`orig_clean_pockets`, `N=113, K=36`, frozen `redock` gate on `pocket_aimnet2_tethered`):** `50/113 → 53/113` (`44.25% → 46.90%`, `+3` single-copy rescues across `3/36` components, post-audit sign-flip `p₂ = 0.2500`, companion Raw Acc net `0`; identical under v6.2 paired scoring; GT-clean `N=112, K=36`: `44.64% → 47.32%`, `+3`, `p₂ = 0.2500`).
+1. **Historical frozen Protocol v6 holdout policy is inconclusive (`p₂ = 0.2500`), and tethered refinement rescues `0/79` wrong holdout poses:**
+   - **Historical frozen primary (`orig_clean_pockets`, `N=113, K=36`, archived `redock` gate on `pocket_aimnet2_tethered` in `work/dev_310/frozen_gate_config.json`; public history verifies digest, not lock timing relative to holdout unblinding):** `50/113 → 53/113` (`44.25% → 46.90%`, `+3` single-copy rescues across `3/36` components, post-audit sign-flip `p₂ = 0.2500`, companion Raw Acc net `0`; identical under v6.2 paired scoring; GT-clean `N=112, K=36`: `44.64% → 47.32%`, `+3`, `p₂ = 0.2500`).
    - Across all `79` inaccurate holdout poses (`34` local `<3.0 Å` near-misses), **both tethered arms rescue `0/79`** into crystal accuracy, while **untethered arms rescue only `1–2/79` raw poses (`0–1/79` Joint `redock`: `classical_mm` on `protenix:8i2n`) at the cost of `14–28` raw regressions** (`7.56–15.70 pp` net raw accuracy loss on holdout; `1.74–15.70 pp` across all six unconditional arms; `5.01–17.63 pp` on development).
 2. **Tethered pocket protocols mitigate accuracy loss, and classical tethered MM matches or numerically leads AIMNet2 on holdout:**
    - **Development (`dev_310`, ITT v6.2; `2` `8t1q` shared prep fails; `618` scorable poses):** GT-clean (`N=402, K=25`): `untouched` `37.06%` → `classical_mm_pocket_tethered` **`43.53%`** vs `pocket_aimnet2_tethered` `41.79%`; all scorable (`N=618`): `40.45%` → `44.66%` vs `45.15%`.
@@ -38,7 +38,8 @@
 # Run full unit test suite (30 tests: 17 frozen Protocol v6 pipeline tests + 13 V4/V5 post-audit tests)
 python -m unittest discover -s src -p "test_*.py" -v
 
-# Re-apply Protocol v6.2 paired single-copy endpoint from archived per-copy OST scores (1,836 JSONs)
+# Regenerate Protocol v6.2 paired single-copy tables & same-copy PoseBusters sensitivity
+# (requires omitted prepared receptor/ligand coordinates + ground-truth structures; rewrites derived files and per_copy_ost_json_sha256.json)
 python -u src/ost_rescore_per_copy.py --apply-v62
 
 # Run full V4 post-audit suite (7/7 frozen source SHA-256, 396-target GT inventory, heavy-atom vdW clash audit,

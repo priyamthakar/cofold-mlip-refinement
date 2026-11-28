@@ -78,7 +78,7 @@
     "gt_pocket_class_audit.csv": "16042958a2b77954b66658d2d5e8dddafc9a0da457273b2d7e6d66812712e9f2",
     "historical_frozen_v6_primary.json": "541591f87baff73ef0482c7bcfd4d61144d05f9c44b8777a7382cdcc0be2796f",
     "holdout_dock_pb_and_cpu_baselines.csv": "fe340b880f9a4798f6b8d595a43d11234a072cb5f18135843c969478a991add4",
-    "JCIM_MANUSCRIPT_DRAFT.md": "63fd8c48309d0156929df73164a3f089ea20b85332da88e0f94d80c29be1db4e",
+    "JCIM_MANUSCRIPT_DRAFT.md": "27af7a139b5368beb712633d1adc9486e799f93ed9740ab85ed331fc1cb20a33",
     "multicopy_erratum_audit.csv": "7ff61b8d15f5c3f91a7adffabf20fd4cd37d81694c500d5f62c87a5c811b089f",
     "multicopy_erratum_summary.json": "7b60f00d317f608acc29097e2d00dac6add431c704c5da7865f980144ba3fc68",
     "per_copy_ost_json_sha256.json": "c1d0f23285f950e5d37969bda290ab924dd027317d29c5ab06be557b7c3d50dc",
@@ -97,7 +97,7 @@
     "single_copy_chimera_audit.csv": "8d0bdefa219f3f5d34a9cf47b80d6ffd65ed292452bd1b10aaa95b0ccb713328",
     "single_copy_chimera_summary.json": "897bf8e639eeb2a8b6c3f2b42ad571b92358b2033251c7dbe84f70a3ce432d1e",
     "strain_summary_and_matched_sensitivity.csv": "fd172080ea36c2cbae7b9ea974bb4c0ac65518bf7d886c05d8c04d8218397035",
-    "SUPPORTING_INFORMATION.md": "a3091f75e624e414fbf055ca9efeafa4ac3b2fe59bdc44104cf482185cecafb0"
+    "SUPPORTING_INFORMATION.md": "930b08d59c3ba143594c1852574eb2d23f145a61b14bbccd7c15bb5bde73e051"
   },
   "figure_artifacts_sha256": {
     "figures/fig1_protocol_ablation_and_accuracy_cost.pdf": "727005381f831b7e34966beb3913d0d7b120d1ec83560d9e291809a31d244086",
@@ -112,10 +112,10 @@
     "figures/fig5_strain_and_reliability.png": "83be2457abc3cb1464d7a63d6079b450131177ab9fb583cdeeeb7e991def73c3"
   },
   "top_level_docs_sha256": {
-    "projects/01_cofold_mlip_refinement/CURRENT_STATUS.md": "1535020470603eb200b4cecfdbbc7a3fe97928afc46b65f7ba98b41f5241c803",
-    "projects/01_cofold_mlip_refinement/README.md": "d3b221373ff74ef1354171f088676f37ed2a92af1b10a2a10bd3f8f85d709f3d",
+    "projects/01_cofold_mlip_refinement/CURRENT_STATUS.md": "5c1b9533e46a4dad4ebf5dfe5afb611d8e9365ca287b0919a47cdde526f991d8",
+    "projects/01_cofold_mlip_refinement/README.md": "872dba3dad98d9bb02d4c301ad90b5686c146fedef14398fac2642d7d228d6f7",
     "projects/01_cofold_mlip_refinement/PROJECT_PLAN.md": "f23a2086fc6086d33f9f5b7e84724aa2a72638cea86f6935faa329e2f339dda9",
-    "projects/01_cofold_mlip_refinement/DEV310_FINDINGS_AND_TEST86_PLAN_2026-11-24.md": "462dbc271b5741a5deb0e20a166df125ace9a1a061ce865ab1d1af6b398ede49",
-    "README.md": "1358f943e45efd38e5f5747d27c418a35b909476235f02a21400cebbc830c4c5"
+    "projects/01_cofold_mlip_refinement/DEV310_FINDINGS_AND_TEST86_PLAN_2026-11-24.md": "846435106f9697feb7bd2d43bdac10ed2d692cba85aa740e8da6d372ea1fd8fb",
+    "README.md": "ef012c99dfb96532f1be05f1f280fb1a3bd41fadde14ea1978782796fc668cda"
   }
 }
